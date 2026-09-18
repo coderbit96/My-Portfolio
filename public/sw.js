@@ -1,6 +1,6 @@
 /* global caches, fetch, self, URL */
 
-const CACHE_NAME = "joydip-portfolio-v2";
+const CACHE_NAME = "joydip-portfolio-v3";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/favicon-192.png", "/icons/favicon-512.png", "/images/logo-180.png"];
 
 self.addEventListener("install", (event) => {
@@ -46,6 +46,22 @@ const cacheFirst = async (request) => {
   return cachedResponse || putInCache(request, await fetch(request));
 };
 
+/**
+ * Serve from cache for speed, but always refresh the entry in the
+ * background. Used for code and styles: those are rebuilt on every deploy,
+ * and a pure cache-first strategy would pin whatever chunk was cached first
+ * and never revalidate it — leaving the browser running stale JavaScript
+ * against fresh HTML, which surfaces as "module factory is not available".
+ */
+const staleWhileRevalidate = async (request) => {
+  const cachedResponse = await caches.match(request);
+  const networkPromise = fetch(request)
+    .then((response) => putInCache(request, response))
+    .catch(() => cachedResponse);
+
+  return cachedResponse || networkPromise;
+};
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
@@ -59,7 +75,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (["font", "image", "script", "style"].includes(request.destination)) {
+  // Fonts and images are content-addressed or long-lived, so cache-first is
+  // safe. Scripts and styles change on every deploy and must revalidate.
+  if (["font", "image"].includes(request.destination)) {
     event.respondWith(cacheFirst(request));
+    return;
+  }
+
+  if (["script", "style"].includes(request.destination)) {
+    event.respondWith(staleWhileRevalidate(request));
   }
 });

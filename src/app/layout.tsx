@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import type { ReactNode } from "react";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -227,10 +226,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <body>
-        <Script
-          id="portfolio-json-ld"
+        {/*
+          * Plain <script> rather than next/script: JSON-LD is inert data
+          * that only needs to be present in the markup for crawlers. React
+          * warns ("Encountered a script tag while rendering React
+          * component") when next/script's beforeInteractive strategy is
+          * rendered this way, and the strategy buys nothing for a tag that
+          * is never executed.
+          */}
+        <script
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
         <Analytics />

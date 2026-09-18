@@ -371,6 +371,19 @@ main > section:not(#home) {
   contain-intrinsic-size: auto 900px;
 }
 
+/*
+ * The projects showcase reserves a tall scroll runway (its own child is
+ * several viewports high) so the card rail can be driven horizontally.
+ * `content-visibility: auto` would stop laying that child out and report
+ * the placeholder `contain-intrinsic-size` instead, collapsing the section
+ * to ~900px and destroying the scroll distance the rail depends on.
+ * Scoped to this one section; every other section keeps the optimisation.
+ */
+main > section#projects {
+  content-visibility: visible;
+  contain-intrinsic-size: auto;
+}
+
 main > section:not(#home)::before {
   pointer-events: none;
   content: "";
@@ -4025,4 +4038,757 @@ a.contact-details__item:focus-visible {
   border-color: rgba(59, 130, 246, 0.38);
   background: rgba(59, 130, 246, 0.1);
   color: #25467a;
+}
+
+/* ==========================================================================
+   Projects - cinematic horizontal showcase
+   The track is a plain, natively scrollable list by default. GSAP pins the
+   stage and drives the X translation only on desktop pointers with motion
+   allowed, so touch, keyboard and reduced-motion users keep normal scrolling.
+   ========================================================================== */
+
+.projects-showcase {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.08), transparent 28rem),
+    radial-gradient(circle at 78% 34%, rgba(217, 70, 239, 0.1), transparent 34rem),
+    linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.34));
+}
+
+.projects-showcase__pin {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-block: clamp(72px, 10vw, 132px);
+}
+
+/*
+ * Desktop reserves the scroll runway up front, under exactly the conditions
+ * that enable the pin (fine pointer, motion allowed). The pin's spacer is
+ * one stage height plus the track's overflow, and the track is
+ * `count * (card + gap)` wide, so that total is derivable in CSS before any
+ * JavaScript runs. Holding it here means GSAP's spacer replaces height the
+ * section already had, instead of adding it at pin time and pushing every
+ * later section down — which is what would register as a layout shift.
+ */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /*
+   * The stage is exactly one viewport tall before GSAP loads, which is the
+   * same height it keeps while pinned. Matching the two means the pin swaps
+   * in a spacer of identical height, so no later section moves and the
+   * effect costs no layout shift.
+   */
+  /*
+   * Reserve the pin runway before GSAP builds its spacer: one viewport for
+   * the stage plus one slot-width of scroll per additional card. A browser
+   * refreshed deep inside the section restores its scroll position against
+   * the document height available at that moment, so without this the page
+   * is short at restore time and the position gets clamped. GSAP's spacer
+   * then replaces height that already existed.
+   */
+  .projects-showcase {
+    min-height: calc(
+      100svh + (var(--showcase-count, 6) - 1) *
+        (clamp(720px, 74vw, 1100px) + clamp(1.5rem, 2.4vw, 2.5rem))
+    );
+  }
+
+  .projects-showcase__pin {
+    height: 100svh;
+    min-height: 40rem;
+    /* Top clears the fixed navbar; bottom clears the fixed assistant
+       trigger so the counter/progress readout is never sat on top of. */
+    padding-block: 5.5rem 3.25rem;
+    overflow: hidden;
+  }
+}
+
+/*
+ * Desktop pinned state. ScrollTrigger pins this element (position: fixed)
+ * while the section's reserved min-height supplies the scroll runway, so
+ * the document height does not change when the effect initialises.
+ */
+.projects-showcase__pin.is-pinned {
+  height: 100svh;
+  min-height: 40rem;
+  /* Clear the fixed navbar so the eyebrow badge is not hidden behind it. */
+  padding-block: 5.5rem 0;
+  overflow: hidden;
+}
+
+.projects-showcase__inner {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.projects-showcase__header {
+  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
+  margin-inline: auto;
+  text-align: center;
+}
+
+.projects-showcase__heading {
+  margin-top: 1.25rem;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.projects-showcase__lead {
+  margin-inline: auto;
+  margin-top: 1.15rem;
+  max-width: 44rem;
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+.projects-showcase__hint {
+  margin-top: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* --- Track ---------------------------------------------------------- */
+
+.projects-showcase__viewport {
+  width: 100%;
+  min-width: 0;
+}
+
+.projects-showcase__track {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0.75rem clamp(16px, 5vw, 32px);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.4) transparent;
+}
+
+.projects-showcase__track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.projects-showcase__track::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.4);
+}
+
+/* When GSAP drives the track, native scrolling is handed over to the pin. */
+.is-pinned .projects-showcase__track {
+  overflow-x: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.projects-showcase__item {
+  flex: 0 0 auto;
+  width: min(26rem, 84vw);
+  scroll-snap-align: center;
+}
+
+/*
+ * Trailing gutter, applied as padding on a final flex item rather than as
+ * margin: browsers exclude a last child's margin-right from the parent's
+ * scrollWidth, so a margin here would not lengthen the travel distance and
+ * the final card would come to rest flush against the viewport edge.
+ * Padding is counted, so `scrollWidth - viewport.clientWidth` stays the
+ * exact travel distance and the card still lands inset.
+ */
+.projects-showcase__item:last-child {
+  padding-right: clamp(16px, 5vw, 32px);
+}
+
+/* --- Card ----------------------------------------------------------- */
+
+.showcase-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(24, 33, 45, 0.94), rgba(19, 26, 36, 0.9));
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    transform 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase-card:hover,
+  .showcase-card:focus-within {
+    border-color: rgba(34, 211, 238, 0.6);
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.22),
+      0 22px 52px rgba(34, 211, 238, 0.16);
+    transform: translateY(-4px);
+  }
+
+  .showcase-card:hover .showcase-card__image,
+  .showcase-card:focus-within .showcase-card__image {
+    transform: scale(1.04);
+  }
+}
+
+.showcase-card__media {
+  position: relative;
+  display: flex;
+  aspect-ratio: 16 / 10;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.showcase-card__image-backdrop {
+  object-fit: cover;
+  filter: blur(14px) saturate(0.8) brightness(0.55);
+  transform: scale(1.1);
+}
+
+.showcase-card__image {
+  object-fit: contain;
+  object-position: center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-card__media-fallback {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(148, 163, 184, 0.34);
+}
+
+.showcase-card__index {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 0.85rem;
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-shadow: 0 2px 10px rgba(8, 11, 16, 0.9);
+}
+
+.showcase-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+
+.showcase-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.showcase-card__category {
+  color: var(--accent-cyan);
+}
+
+.showcase-card__status {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.showcase-card__status--live {
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--success);
+}
+
+.showcase-card__status--repo {
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+}
+
+.showcase-card__title {
+  margin-top: 0.7rem;
+  font-size: 1.32rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.showcase-card__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.showcase-card__title-link:hover,
+.showcase-card__title-link:focus-visible {
+  color: var(--accent-cyan);
+}
+
+/* Enlarge the title hit area to the whole card without trapping the nested
+   action links, which sit above it on the z-axis. */
+.showcase-card__title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.showcase-card__description {
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.showcase-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase-card__tech li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(59, 130, 246, 0.1);
+  padding: 0.28rem 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.showcase-card__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.showcase-card__link {
+  display: inline-flex;
+  min-height: 2.3rem;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding-inline: 0.8rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.showcase-card__link:hover,
+.showcase-card__link:focus-visible {
+  border-color: rgba(34, 211, 238, 0.6);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--text-primary);
+}
+
+.showcase-card__link--primary {
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--text-primary);
+}
+
+/* --- Progress and fallback controls ---------------------------------- */
+
+/*
+ * Progress indicator: first number, rail, marker, last number. Both the
+ * fill and the marker animate with transforms only (scaleX / translateX),
+ * never width or left, so the browser can keep them on the compositor and
+ * they stay locked to the counter and the card rail.
+ */
+.projects-showcase__progress {
+  display: flex;
+  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
+  align-items: center;
+  gap: 0.7rem;
+  margin-inline: auto;
+}
+
+.projects-showcase__progress-cap {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.projects-showcase__progress-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+/*
+ * Free travel for the dot. `left` is set once from the progress variable
+ * and `translateX(-50%)` centres the dot on that point; the moving part is
+ * still the transform, and the inset keeps the dot inside the track at both
+ * ends instead of overhanging.
+ */
+.projects-showcase__progress-marker {
+  --marker-progress: 0;
+  left: calc(0.3rem + (100% - 0.6rem) * var(--marker-progress));
+  transform: translateX(-50%);
+}
+
+.projects-showcase__progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-blue), var(--accent-cyan), var(--accent-purple));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/*
+ * The marker rides the head of the fill. It is the width of the dot, so a
+ * translateX percentage is a percentage of the DOT, not the track — the
+ * inset wrapper below converts scroll progress into track distance while
+ * keeping the dot from overhanging either end.
+ */
+.projects-showcase__progress-marker {
+  position: absolute;
+  top: 50%;
+  height: 0.6rem;
+  width: 0.6rem;
+  margin-top: -0.3rem;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 0 12px rgba(34, 211, 238, 0.55);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.projects-showcase__controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.projects-showcase__control {
+  display: grid;
+  height: 2.6rem;
+  width: 2.6rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(19, 26, 36, 0.7);
+  color: var(--text-secondary);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.projects-showcase__control:hover,
+.projects-showcase__control:focus-visible {
+  border-color: rgba(34, 211, 238, 0.6);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card,
+  .showcase-card__image,
+  .projects-showcase__progress-bar {
+    transition: none !important;
+  }
+
+  .showcase-card:hover {
+    transform: none;
+  }
+}
+
+:root[data-theme="light"] .projects-showcase {
+  background:
+    radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.07), transparent 28rem),
+    linear-gradient(180deg, transparent, rgba(226, 232, 240, 0.5));
+}
+
+:root[data-theme="light"] .showcase-card {
+  background: var(--card);
+}
+
+:root[data-theme="light"] .showcase-card__media {
+  background: rgba(226, 232, 240, 0.6);
+}
+
+/* Counter + progress readout, both driven by the single ScrollTrigger
+   progress value so they can never disagree with the rail's position. */
+
+.projects-showcase__readout {
+  display: flex;
+  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
+  align-items: center;
+  gap: 1rem;
+  margin-inline: auto;
+}
+
+/* The assistant trigger is fixed at bottom-left; indent the readout past
+   it so the counter is never covered. */
+@media (min-width: 768px) {
+  .projects-showcase__readout {
+    padding-left: 11rem;
+  }
+}
+
+.projects-showcase__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.projects-showcase__counter-current {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.projects-showcase__counter-total {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.projects-showcase__readout .projects-showcase__progress {
+  width: auto;
+  flex: 1 1 auto;
+  margin-inline: 0;
+}
+
+/* Emphasis for the card the rail is currently resting on. Kept subtle so
+   it reads as focus rather than a state change, and disabled outright
+   under reduced motion. */
+.showcase-card[data-active="true"] {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.2),
+    0 22px 52px rgba(34, 211, 238, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card[data-active="true"] {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* ==========================================================================
+   Cinematic rail — desktop only
+   The active card becomes the dominant element while its neighbours stay
+   partly visible on either side, giving the [prev] [ACTIVE] [next] reading
+   without adding literal prev/next controls. Everything here is scoped to
+   the same media query that enables the pin, so the mobile/reduced-motion
+   list keeps its compact cards.
+   ========================================================================== */
+
+
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projects-showcase__track {
+    /* Centre the rail so the first and last cards sit mid-viewport with
+       their neighbours peeking in, rather than starting flush left. */
+    align-items: center;
+    gap: 0;
+    /*
+     * Half the surplus between the viewport and one slot, so the first
+     * slot starts centred (and the last ends centred). Without it every
+     * card settles left of centre by the same amount.
+     */
+    padding-inline: calc(
+      (100vw - (clamp(720px, 74vw, 1100px) + clamp(1.5rem, 2.4vw, 2.5rem))) / 2
+    );
+  }
+
+  /*
+   * Slot = card + gap. Keeping the slot narrower than the viewport is what
+   * leaves the previous and next cards partly on screen either side of the
+   * active one, giving the [prev] [ACTIVE] [next] reading. Each card still
+   * settles dead-centre because the rail is measured centre-to-centre, so
+   * the step and the slot are the same distance.
+   */
+  .projects-showcase__item {
+    display: flex;
+    width: calc(clamp(720px, 74vw, 1100px) + clamp(1.5rem, 2.4vw, 2.5rem));
+    justify-content: center;
+  }
+
+  .projects-showcase__item > .showcase-card {
+    width: clamp(720px, 74vw, 1100px);
+  }
+
+  .projects-showcase__item:last-child {
+    padding-right: 0;
+  }
+
+  /* --- Card becomes a horizontal split at rail size ------------------- */
+
+  .showcase-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    height: auto;
+    min-height: clamp(21rem, 42vh, 27rem);
+    /* Resting state. The active card is lifted back to full presence by
+       the GSAP timeline, so these are the "neighbour" values.
+
+       Scoped to .is-pinned, which React only adds once GSAP has loaded and
+       taken over: without JavaScript the cards must stay at full opacity,
+       otherwise every project's text would be delivered dimmed with
+       nothing able to restore it. */
+    will-change: transform, opacity;
+  }
+
+  .is-pinned .showcase-card {
+    opacity: 0.6;
+    transform: scale(0.94) translateY(12px);
+  }
+
+  .showcase-card__media {
+    aspect-ratio: auto;
+    height: 100%;
+    border-right: 1px solid rgba(96, 165, 250, 0.2);
+    border-bottom: none;
+  }
+
+  .showcase-card__body {
+    justify-content: center;
+    padding: clamp(1.5rem, 2.6vw, 2.4rem);
+  }
+
+  .showcase-card__title {
+    font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+  }
+
+  .showcase-card__description {
+    max-width: 34ch;
+    font-size: 0.95rem;
+  }
+
+  /* The index is the project number reveal: understated until active. */
+  .showcase-card__index {
+    top: auto;
+    bottom: 0.9rem;
+    left: 1.1rem;
+    font-size: 0.78rem;
+    opacity: 0.45;
+    transition: opacity 320ms ease;
+  }
+
+  .showcase-card[data-active="true"] .showcase-card__index {
+    opacity: 1;
+  }
+
+  /* Accent lift for the active card. Border and glow only — the scale and
+     opacity are owned by GSAP so the two never fight. */
+  .showcase-card[data-active="true"] {
+    border-color: rgba(34, 211, 238, 0.6);
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.22),
+      0 28px 64px rgba(34, 211, 238, 0.18);
+  }
+
+  /* Hover lift is redundant once proximity drives emphasis, and it would
+     compete with the GSAP transform on the same element. */
+  .showcase-card:hover,
+  .showcase-card:focus-within {
+    transform: none;
+  }
+
+  .showcase-card__image {
+    /* Parallax headroom: the image is slightly oversized so GSAP can drift
+       it without exposing an edge. */
+    scale: 1.08;
+    will-change: transform;
+  }
+}
+
+/*
+ * Tablet tier (768-1199px): the same cinematic rail at lower intensity.
+ * Narrower cards and a tighter gap shorten the run, which in turn shortens
+ * the pin, because travel is measured from the real card geometry.
+ */
+@media (min-width: 768px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projects-showcase__item {
+    width: calc(clamp(420px, 78vw, 680px) + clamp(1rem, 1.8vw, 1.5rem));
+  }
+
+  .projects-showcase__item > .showcase-card {
+    width: clamp(420px, 78vw, 680px);
+  }
+
+  .projects-showcase__track {
+    padding-inline: calc(
+      (100vw - (clamp(420px, 78vw, 680px) + clamp(1rem, 1.8vw, 1.5rem))) / 2
+    );
+  }
+
+  /* Stack media over copy at tablet width: the split layout needs more
+     horizontal room than 680px to keep the description readable. */
+  .showcase-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .showcase-card__media {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+  }
+
+  .showcase-card__title {
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  }
+
+  .showcase-card__description {
+    max-width: none;
+    font-size: 0.88rem;
+  }
+
+  .projects-showcase__pin {
+    padding-block: 5rem 3rem;
+  }
 }

@@ -5,6 +5,31 @@ export function serializeJsonLd(data: object) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+/**
+ * ItemList for the Projects showcase. The cards are laid out horizontally,
+ * so this restates their order explicitly for crawlers and points each entry
+ * at its own case-study URL.
+ */
+export function createProjectListJsonLd(items: Project[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${siteConfig.url}/#projects-list`,
+    name: "Full Stack Development Projects by Joydip Ghosh",
+    description:
+      "Web development projects built with React, Next.js, TypeScript and the MERN stack.",
+    numberOfItems: items.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    itemListElement: items.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: project.title,
+      description: project.shortDescription,
+      url: `${siteConfig.url}/projects/${project.slug}`
+    }))
+  };
+}
+
 export function createProjectJsonLd(project: Project) {
   const projectUrl = `${siteConfig.url}/projects/${project.slug}`;
   const image = project.thumbnail ? `${siteConfig.url}${project.thumbnail}` : `${siteConfig.url}/opengraph-image`;
