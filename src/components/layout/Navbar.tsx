@@ -126,10 +126,10 @@ export default function Navbar() {
             href={resumeHref}
             download="Joydip-Ghosh-Resume.pdf"
             className="navbar-cv-link"
-            aria-label="Download Joydip Ghosh CV"
+            aria-label="Download Joydip Ghosh resume"
           >
             <FaDownload aria-hidden="true" />
-            Download CV
+            Download Resume
           </a>
         </div>
 
@@ -185,10 +185,10 @@ export default function Navbar() {
               download="Joydip-Ghosh-Resume.pdf"
               onClick={closeMobileMenu}
               className="mobile-navbar-cv"
-              aria-label="Download Joydip Ghosh CV"
+              aria-label="Download Joydip Ghosh resume"
             >
               <FaDownload aria-hidden="true" />
-              Download CV
+              Download Resume
             </a>
             <button
               type="button"

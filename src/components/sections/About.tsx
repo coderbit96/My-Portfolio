@@ -101,11 +101,11 @@ export default function About() {
               href={resumeHref}
               download="Joydip-Ghosh-Resume.pdf"
               className="about-resume-link"
-              aria-label="Download Joydip Ghosh CV as a PDF"
+              aria-label="Download Joydip Ghosh resume as a PDF"
               data-cursor="link"
             >
               <FaDownload aria-hidden="true" />
-              Download CV
+              Download Resume
             </a>
             <a
               href="/resume"

@@ -79,7 +79,7 @@ export default function ResumePage() {
                 aria-label="Download Joydip Ghosh resume PDF"
                 data-cursor="link"
               >
-                Download CV
+                Download Resume
                 <FaDownload aria-hidden="true" />
               </a>
               <a
