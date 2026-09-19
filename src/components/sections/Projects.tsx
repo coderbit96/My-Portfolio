@@ -252,10 +252,7 @@ export default function Projects() {
 
       const buildRail = (intensity: {
         scrub: number;
-        lift: number;
-        tilt: number;
         parallax: number;
-        scale: number;
       }) => {
         // Horizontal travel measured from real DOM dimensions, never from
         // window.innerWidth: the rail's visible area is the viewport
@@ -332,12 +329,11 @@ export default function Projects() {
          * frame; measuring there would read the previous frame's layout and
          * leave the settled card stuck at its resting values.
          *
-         * Values are deliberately narrow: a card at rest is 0.82 opacity /
-         * 0.94 scale and reaches 1 / 1 at centre, with a <=1deg tilt and a
-         * small image drift. Only the card and its image are touched; the
-         * text inside rides along rather than animating per element, so
-         * the emphasis must resolve to whole values at centre to keep that
-         * text sharp.
+         * Keep text-bearing cards at full opacity and a 1:1 scale. Applying
+         * fractional opacity, scale, or rotation to a whole card makes the
+         * browser resample its text, which reads as hazy on nearby cards.
+         * Image parallax remains independent below, so the rail still has
+         * motion without reducing copy clarity.
          */
         const cards = Array.from(
           track.querySelectorAll<HTMLElement>(".showcase-card")
@@ -354,27 +350,20 @@ export default function Projects() {
             const cardBounds = card.getBoundingClientRect();
             const offset = cardBounds.left + cardBounds.width / 2 - centre;
             const rawDistance = Math.min(1, Math.abs(offset) / falloff);
-            /*
-             * Snap the centred card to exact resting values. A fractional
-             * scale/rotate resamples the card's text off the pixel grid,
-             * which reads as blur rather than depth, so the focused card
-             * must land on scale 1 / rotate 0 instead of approaching them
-             * asymptotically. Cards outside the deadzone are remapped so
-             * the falloff stays smooth rather than stepping at the edge.
-             */
+            /* Preserve the distance calculation for image parallax while
+             * keeping text at pixel-aligned values throughout the rail. */
             const deadzone = 0.12;
             const distance =
               rawDistance <= deadzone
                 ? 0
                 : (rawDistance - deadzone) / (1 - deadzone);
-            const proximity = 1 - distance;
             const direction = distance === 0 ? 0 : Math.sign(offset);
 
             gsap.set(card, {
-              opacity: 0.82 + proximity * 0.18,
-              scale: 1 - intensity.scale + proximity * intensity.scale,
-              y: distance * intensity.lift,
-              rotateZ: direction * distance * intensity.tilt,
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              rotateZ: 0,
               transformOrigin: "50% 60%"
             });
 
@@ -405,10 +394,8 @@ export default function Projects() {
         setHorizontalEnabled(true);
         const teardown = buildRail({
           scrub: 0.8,
-          lift: 12,
-          tilt: 0.9,
-          parallax: 3,
-          scale: 0.06
+          // Keep the entire thumbnail inside its panel while scrolling.
+          parallax: 0
         });
         return () => {
           teardown();
@@ -427,10 +414,7 @@ export default function Projects() {
         setHorizontalEnabled(true);
         const teardown = buildRail({
           scrub: 0.6,
-          lift: 6,
-          tilt: 0,
-          parallax: 0,
-          scale: 0.03
+          parallax: 0
         });
         return () => {
           teardown();

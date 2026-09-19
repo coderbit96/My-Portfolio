@@ -1,11 +1,11 @@
 import Script from "next/script";
 
 /**
- * Optional analytics hook. Add NEXT_PUBLIC_GA_MEASUREMENT_ID in the deployment
- * environment to enable Google Analytics 4 without committing an identifier.
+ * Site-wide Google Analytics 4 tag. The public measurement ID can be
+ * overridden with NEXT_PUBLIC_GA_MEASUREMENT_ID in the deployment environment.
  */
 export default function Analytics() {
-  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-7YW359204R";
 
   if (!measurementId) return null;
 

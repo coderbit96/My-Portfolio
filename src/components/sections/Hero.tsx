@@ -152,7 +152,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           <motion.h1
             variants={fadeUp}
             data-hero-entry="heading"
-            className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-black leading-[0.95] tracking-[-0.055em] text-white"
+            className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-white"
           >
             <span className="inline-block whitespace-nowrap">I Create Modern</span>{" "}
             <GradientText className="inline-block whitespace-nowrap">Web Experiences.</GradientText>

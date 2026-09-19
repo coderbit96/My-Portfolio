@@ -90,7 +90,7 @@ export default function Navbar() {
               className="h-full w-full object-cover"
             />
           </span>
-          <span className="block truncate text-[0.86rem] font-black uppercase tracking-[0.16em] text-white sm:text-[1rem] sm:tracking-[0.22em]">
+          <span className="block truncate text-[0.86rem] font-semibold uppercase tracking-[0.16em] text-white sm:text-[1rem] sm:tracking-[0.22em]">
             Joydip Ghosh
           </span>
         </a>

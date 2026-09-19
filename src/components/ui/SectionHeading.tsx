@@ -15,7 +15,7 @@ export default function SectionHeading({ eyebrow, title, description }: SectionH
       <Badge className="mb-5">
         <TextReveal text={eyebrow} mode="scramble" />
       </Badge>
-      <h2 className="text-balance font-display text-[clamp(1.9rem,6vw,3.4rem)] font-black leading-[1.03] tracking-[-0.04em] text-white">
+      <h2 className="text-balance font-display text-[clamp(1.9rem,6vw,3.4rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-white">
         <GradientText>
           <TextReveal text={title} mode="words" />
         </GradientText>

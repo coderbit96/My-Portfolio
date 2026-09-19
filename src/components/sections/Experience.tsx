@@ -31,7 +31,7 @@ export default function Experience() {
           </motion.div>
           <motion.h2
             variants={fadeUp}
-            className="mt-5 text-balance font-display text-[clamp(2.2rem,7vw,5rem)] font-black leading-[1.02] tracking-[-0.06em] text-white"
+            className="mt-5 text-balance font-display text-[clamp(2.2rem,7vw,5rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-white"
           >
             <GradientText>My Professional Journey</GradientText>
           </motion.h2>

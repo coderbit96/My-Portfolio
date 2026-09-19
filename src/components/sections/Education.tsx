@@ -171,7 +171,7 @@ export default function Education() {
           </motion.div>
           <motion.h2
             variants={fadeUp}
-            className="mt-5 text-balance font-display text-[clamp(2rem,6vw,4.1rem)] font-black leading-[1.05] tracking-[-0.055em] text-white"
+            className="mt-5 text-balance font-display text-[clamp(2rem,6vw,4.1rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-white"
           >
             <GradientText>Education Foundation</GradientText>
           </motion.h2>

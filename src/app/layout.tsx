@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -6,6 +7,13 @@ import AppProviders from "@/providers/AppProviders";
 import Analytics from "@/components/seo/Analytics";
 import { siteConfig } from "@/data/site";
 import { serializeJsonLd } from "@/lib/structuredData";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+  display: "swap"
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -72,7 +80,7 @@ export const metadata: Metadata = {
     }
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "y1tGGG4kCFBYlbF0lUjUDKjyfume8COGwtX0Fx_meng",
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined
@@ -225,7 +233,7 @@ const structuredData = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <body>
+      <body className={poppins.variable}>
         {/*
           * Plain <script> rather than next/script: JSON-LD is inert data
           * that only needs to be present in the markup for crawlers. React

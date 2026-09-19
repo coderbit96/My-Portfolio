@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          "Inter",
+          "var(--font-poppins)",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -14,8 +14,7 @@ export default {
           "sans-serif"
         ],
         display: [
-          "Satoshi",
-          "Inter",
+          "var(--font-poppins)",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"

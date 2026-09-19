@@ -14,6 +14,7 @@
  */
 :root {
   color-scheme: dark;
+  --font-display: var(--font-poppins);
   --bg: #0f172a;
   --surface: #0f172a;
   --surface-raised: #0f172a;
@@ -160,7 +161,7 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: background-color 240ms ease, color 240ms ease;
 }
 
@@ -254,8 +255,8 @@ body::selection {
   align-items: center;
   margin: 0;
   color: var(--text-primary);
-  font-family: var(--font-display, Inter, sans-serif);
-  font-weight: 900;
+  font-family: var(--font-display, var(--font-poppins), sans-serif);
+  font-weight: 700;
   line-height: 1;
   text-shadow: none;
 }
@@ -974,7 +975,7 @@ textarea,
   border: 1px solid rgba(59, 130, 246, 0.52) !important;
   padding-inline: 1rem;
   color: var(--text-primary) !important;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   box-shadow: none !important;
   transition:
@@ -1180,7 +1181,7 @@ a:focus-visible {
   padding-inline: 0.95rem;
   color: #f8fafc;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
   transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
@@ -1251,7 +1252,7 @@ a:focus-visible {
   background: rgba(59, 130, 246, 0.12);
   color: var(--text-primary);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   min-height: 2.5rem;
   padding-inline: 0.95rem;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
@@ -1284,7 +1285,7 @@ a:focus-visible {
   margin-top: 0.5rem;
   gap: 0.5rem;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .theme-toggle--mobile:hover,
@@ -1437,7 +1438,7 @@ a:focus-visible {
   padding-inline: 0.95rem;
   color: var(--text-secondary);
   font-size: 0.95rem;
-  font-weight: 750;
+  font-weight: 500;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
@@ -1534,12 +1535,13 @@ a:focus-visible {
     0 0 28px rgba(59, 130, 246, 0.14);
 }
 
-.availability-indicator {
-  animation: availability-blink 1.6s ease-in-out infinite;
+/* Override the shared muted slate colour for the availability label. */
+.hero-v2 [data-hero-entry="links"] > .text-slate-200 {
+  color: var(--text-primary) !important;
 }
 
-.hero-social-links {
-  animation: social-links-blink 2.1s ease-in-out infinite;
+.availability-indicator {
+  animation: availability-blink 1.6s ease-in-out infinite;
 }
 
 @keyframes availability-blink {
@@ -1552,19 +1554,6 @@ a:focus-visible {
   50% {
     opacity: 0.36;
     box-shadow: 0 0 2px rgba(34, 197, 94, 0.12);
-  }
-}
-
-@keyframes social-links-blink {
-  0%,
-  100% {
-    opacity: 1;
-    filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0));
-  }
-
-  50% {
-    opacity: 0.72;
-    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.26));
   }
 }
 
@@ -1624,7 +1613,7 @@ a:focus-visible {
   border: 1px solid var(--border);
   background: rgba(19, 26, 36, 0.5);
   padding-inline: 0.85rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-weight: 700;
   box-shadow:
     0 0 10px rgba(34, 211, 238, 0.24),
@@ -1637,7 +1626,7 @@ a:focus-visible {
 .hero-social-link:focus-visible {
   border-color: rgba(74, 222, 128, 0.7);
   background: rgba(74, 222, 128, 0.12);
-  color: #dcfce7;
+  color: var(--text-primary);
   box-shadow:
     0 0 14px rgba(34, 211, 238, 0.5),
     0 0 30px rgba(74, 222, 128, 0.42);
@@ -1886,7 +1875,7 @@ a:focus-visible {
 .about-capability-item:hover {
   z-index: 1;
   background: rgba(34, 197, 94, 0.06);
-  box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.34), 0 0 22px rgba(34, 197, 94, 0.16);
+  box-shadow: 0 0 22px rgba(34, 197, 94, 0.16);
   transform: translateY(-2px);
 }
 
@@ -2792,7 +2781,7 @@ a:focus-visible {
   padding-inline: 0.9rem;
   color: var(--text-secondary);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 500;
   transition:
     color 180ms ease,
     border-color 180ms ease,
@@ -2823,7 +2812,7 @@ a:focus-visible {
   background: rgba(255, 255, 255, 0.04);
   color: rgba(226, 232, 240, 0.88);
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .project-tech-list span {
@@ -2840,7 +2829,7 @@ a:focus-visible {
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 0.86rem;
-  font-weight: 900;
+  font-weight: 600;
   will-change: transform;
   transform: translate(var(--magnetic-x, 0px), var(--magnetic-y, 0px));
   transition:
@@ -3092,7 +3081,7 @@ a:focus-visible {
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 7vw, 5.5rem);
-  font-weight: 950;
+  font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.95;
 }
@@ -3147,7 +3136,7 @@ a:focus-visible {
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.035em;
 }
 
@@ -4090,7 +4079,7 @@ a.contact-details__item:focus-visible {
   .projects-showcase {
     min-height: calc(
       100svh + (var(--showcase-count, 6) - 1) *
-        (clamp(720px, 74vw, 1100px) + clamp(1.5rem, 2.4vw, 2.5rem))
+        (clamp(504px, 51.8vw, 770px) + clamp(1.5rem, 2.4vw, 2.5rem))
     );
   }
 
@@ -4133,7 +4122,7 @@ a.contact-details__item:focus-visible {
 .projects-showcase__heading {
   margin-top: 1.25rem;
   font-size: clamp(2rem, 6vw, 3.6rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.03;
   letter-spacing: -0.045em;
   color: var(--text-primary);
@@ -4153,7 +4142,7 @@ a.contact-details__item:focus-visible {
   margin-top: 1.1rem;
   color: var(--text-muted);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -4224,20 +4213,28 @@ a.contact-details__item:focus-visible {
   border-radius: var(--radius-lg);
   background: linear-gradient(165deg, rgba(24, 33, 45, 0.94), rgba(19, 26, 36, 0.9));
   box-shadow: var(--shadow-card);
-  /*
-   * The rail scales and tilts these cards on scroll, and GSAP writes that
-   * transform inline. Hinting the layer here keeps the card's text
-   * re-rendered at the transformed size instead of resampled from a
-   * cached bitmap, which is what reads as blur. `will-change` rather than
-   * a `translateZ(0)` hack: the transform property itself has to stay
-   * free for GSAP and for the hover lift below.
-   */
-  will-change: transform, opacity;
-  backface-visibility: hidden;
+  /* Keep copy on the normal text-rendering path. Compositing a whole card
+   * for transforms or opacity can make its glyphs look soft. */
+  will-change: auto;
   transition:
     border-color 260ms ease,
     box-shadow 260ms ease,
     transform 260ms ease;
+}
+
+/* Project copy is primary content, not decoration. Keep it fully opaque,
+ * unfiltered, and high-contrast across every card state. */
+.showcase-card,
+.project-card,
+.project-secondary-card {
+  opacity: 1;
+  filter: none;
+}
+
+.showcase-card :is(h1, h2, h3, p, span, a, li),
+.project-card :is(h1, h2, h3, p, span, a, li),
+.project-secondary-card :is(h1, h2, h3, p, span, a, li) {
+  text-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -4250,10 +4247,6 @@ a.contact-details__item:focus-visible {
     transform: translateY(-4px);
   }
 
-  .showcase-card:hover .showcase-card__image,
-  .showcase-card:focus-within .showcase-card__image {
-    transform: scale(1.04);
-  }
 }
 
 .showcase-card__media {
@@ -4268,15 +4261,13 @@ a.contact-details__item:focus-visible {
 }
 
 .showcase-card__image-backdrop {
-  object-fit: cover;
-  filter: blur(14px) saturate(0.8) brightness(0.55);
-  transform: scale(1.1);
+  display: none;
 }
 
 .showcase-card__image {
+  /* Show the complete thumbnail at its original proportions. */
   object-fit: contain;
   object-position: center;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .showcase-card__media-fallback {
@@ -4309,9 +4300,9 @@ a.contact-details__item:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  color: var(--text-muted);
+  color: var(--text-primary);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -4325,6 +4316,7 @@ a.contact-details__item:focus-visible {
   border-radius: 999px;
   padding: 0.2rem 0.5rem;
   font-size: 0.62rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
 }
 
@@ -4343,7 +4335,7 @@ a.contact-details__item:focus-visible {
 .showcase-card__title {
   margin-top: 0.7rem;
   font-size: 1.32rem;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.035em;
   color: var(--text-primary);
@@ -4371,8 +4363,9 @@ a.contact-details__item:focus-visible {
 
 .showcase-card__description {
   margin-top: 0.6rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 0.88rem;
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -4390,9 +4383,9 @@ a.contact-details__item:focus-visible {
   border-radius: var(--radius-sm);
   background: rgba(59, 130, 246, 0.1);
   padding: 0.28rem 0.5rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .showcase-card__actions {
@@ -4413,9 +4406,9 @@ a.contact-details__item:focus-visible {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding-inline: 0.8rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
   transition:
     color 180ms ease,
@@ -4648,7 +4641,7 @@ a.contact-details__item:focus-visible {
      * card settles left of centre by the same amount.
      */
     padding-inline: calc(
-      (100vw - (clamp(720px, 74vw, 1100px) + clamp(1.5rem, 2.4vw, 2.5rem))) / 2
+      (100vw - (clamp(504px, 51.8vw, 770px) + clamp(1.5rem, 2.4vw, 2.5rem))) / 2
     );
   }
 
@@ -4661,12 +4654,14 @@ a.contact-details__item:focus-visible {
    */
   .projects-showcase__item {
     display: flex;
-    width: calc(clamp(720px, 74vw, 1100px) + clamp(1.5rem, 2.4vw, 2.5rem));
+    width: calc(clamp(504px, 51.8vw, 770px) + clamp(1.5rem, 2.4vw, 2.5rem));
+    height: clamp(21rem, 42vh, 27rem);
     justify-content: center;
   }
 
   .projects-showcase__item > .showcase-card {
-    width: clamp(720px, 74vw, 1100px);
+    width: clamp(504px, 51.8vw, 770px);
+    height: 100%;
   }
 
   .projects-showcase__item:last-child {
@@ -4678,8 +4673,7 @@ a.contact-details__item:focus-visible {
   .showcase-card {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    height: auto;
-    min-height: clamp(21rem, 42vh, 27rem);
+    min-height: 0;
     /* Resting state. The active card is lifted back to full presence by
        the GSAP timeline, so these are the "neighbour" values.
 
@@ -4691,8 +4685,8 @@ a.contact-details__item:focus-visible {
   }
 
   .is-pinned .showcase-card {
-    opacity: 0.6;
-    transform: scale(0.94) translateY(12px);
+    opacity: 1;
+    transform: none;
   }
 
   .showcase-card__media {
@@ -4746,12 +4740,6 @@ a.contact-details__item:focus-visible {
     transform: none;
   }
 
-  .showcase-card__image {
-    /* Parallax headroom: the image is slightly oversized so GSAP can drift
-       it without exposing an edge. */
-    scale: 1.08;
-    will-change: transform;
-  }
 }
 
 /*

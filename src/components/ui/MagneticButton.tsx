@@ -66,7 +66,7 @@ export default function MagneticButton({
   }, []);
 
   const baseClass =
-    "magnetic-target group inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-[12px] border border-brandBlue/50 bg-brandBlue px-5 py-3 text-center text-sm font-bold text-white transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6";
+    "magnetic-target group inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-[12px] border border-brandBlue/50 bg-brandBlue px-5 py-3 text-center text-sm font-semibold text-white transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6";
 
   const content = (
     <span
