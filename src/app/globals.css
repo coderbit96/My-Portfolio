@@ -4224,6 +4224,16 @@ a.contact-details__item:focus-visible {
   border-radius: var(--radius-lg);
   background: linear-gradient(165deg, rgba(24, 33, 45, 0.94), rgba(19, 26, 36, 0.9));
   box-shadow: var(--shadow-card);
+  /*
+   * The rail scales and tilts these cards on scroll, and GSAP writes that
+   * transform inline. Hinting the layer here keeps the card's text
+   * re-rendered at the transformed size instead of resampled from a
+   * cached bitmap, which is what reads as blur. `will-change` rather than
+   * a `translateZ(0)` hack: the transform property itself has to stay
+   * free for GSAP and for the hover lift below.
+   */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
   transition:
     border-color 260ms ease,
     box-shadow 260ms ease,

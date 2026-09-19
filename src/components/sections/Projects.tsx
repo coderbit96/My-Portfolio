@@ -332,10 +332,12 @@ export default function Projects() {
          * frame; measuring there would read the previous frame's layout and
          * leave the settled card stuck at its resting values.
          *
-         * Values are deliberately narrow: a card at rest is 0.6 opacity /
+         * Values are deliberately narrow: a card at rest is 0.82 opacity /
          * 0.94 scale and reaches 1 / 1 at centre, with a <=1deg tilt and a
          * small image drift. Only the card and its image are touched; the
-         * text inside rides along rather than animating per element.
+         * text inside rides along rather than animating per element, so
+         * the emphasis must resolve to whole values at centre to keep that
+         * text sharp.
          */
         const cards = Array.from(
           track.querySelectorAll<HTMLElement>(".showcase-card")
@@ -351,12 +353,25 @@ export default function Projects() {
           cards.forEach((card) => {
             const cardBounds = card.getBoundingClientRect();
             const offset = cardBounds.left + cardBounds.width / 2 - centre;
-            const distance = Math.min(1, Math.abs(offset) / falloff);
+            const rawDistance = Math.min(1, Math.abs(offset) / falloff);
+            /*
+             * Snap the centred card to exact resting values. A fractional
+             * scale/rotate resamples the card's text off the pixel grid,
+             * which reads as blur rather than depth, so the focused card
+             * must land on scale 1 / rotate 0 instead of approaching them
+             * asymptotically. Cards outside the deadzone are remapped so
+             * the falloff stays smooth rather than stepping at the edge.
+             */
+            const deadzone = 0.12;
+            const distance =
+              rawDistance <= deadzone
+                ? 0
+                : (rawDistance - deadzone) / (1 - deadzone);
             const proximity = 1 - distance;
-            const direction = Math.sign(offset);
+            const direction = distance === 0 ? 0 : Math.sign(offset);
 
             gsap.set(card, {
-              opacity: 0.6 + proximity * 0.4,
+              opacity: 0.82 + proximity * 0.18,
               scale: 1 - intensity.scale + proximity * intensity.scale,
               y: distance * intensity.lift,
               rotateZ: direction * distance * intensity.tilt,
