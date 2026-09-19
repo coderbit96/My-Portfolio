@@ -14,5 +14,5 @@ export const socials: SocialLink[] = [
     href: "https://www.linkedin.com/in/joydip-ghosh-83073033a/",
     icon: FaLinkedinIn
   },
-  { label: "Instagram", href: "https://www.instagram.com/joydip.69?igsi=MW16NDJmOGQzaHc1Yg==", icon: FaInstagram }
+  { label: "Instagram", href: "https://www.instagram.com/joydip.88?igsi=MW16NDJmOGQzaHc1Yg==", icon: FaInstagram }
 ];
