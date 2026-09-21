@@ -170,6 +170,81 @@ body::selection {
   color: var(--bg);
 }
 
+.motion-section-glow {
+  position: fixed;
+  z-index: 0;
+  top: 20%;
+  left: 50%;
+  width: min(52rem, 92vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--motion-glow, var(--brand-blue)) 18%, transparent), transparent 68%);
+  filter: blur(24px);
+}
+
+.motion-nav-pill {
+  position: absolute;
+  z-index: 0;
+  top: 0.2rem;
+  left: 0;
+  height: calc(100% - 0.4rem);
+  border-radius: var(--radius-md);
+  background: rgba(59, 130, 246, 0.12);
+  pointer-events: none;
+}
+
+[data-motion-nav-link] {
+  z-index: 1;
+}
+
+.motion-cursor {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% -50%;
+}
+
+.motion-cursor--ring {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--accent-cyan);
+  border-radius: 999px;
+  color: var(--background);
+}
+
+.motion-cursor--ring span {
+  opacity: 0;
+  font-size: 0.44rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.motion-cursor--dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+}
+
+html[data-motion-cursor="true"] a,
+html[data-motion-cursor="true"] button {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .motion-cursor,
+  .motion-section-glow {
+    display: none;
+  }
+}
+
 .premium-loader {
   position: fixed;
   inset: 0;

@@ -72,6 +72,7 @@ export default function Navbar() {
       <nav
         data-scrolled={scrolled}
         className="site-navbar mx-auto flex h-14 w-full max-w-[1180px] items-center justify-between px-3 sm:px-4"
+        data-motion-nav
         aria-label="Primary navigation"
       >
         <a
@@ -95,7 +96,8 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="relative hidden items-center gap-1 lg:flex">
+          <span className="motion-nav-pill" data-motion-nav-pill aria-hidden="true" />
           {navbarItems.map((item) => {
             const isActive = activeHref === item.href;
 
@@ -105,6 +107,7 @@ export default function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={`navbar-link ${isActive ? "navbar-link--active" : ""}`}
+                data-motion-nav-link
               >
                 {item.label}
               </a>
