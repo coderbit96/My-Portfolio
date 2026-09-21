@@ -54,10 +54,12 @@ function ProjectCard({
   return (
     <article
       className="showcase-card"
+      data-motion-project-card
+      data-cursor="view"
       data-active={isActive ? "true" : undefined}
       aria-labelledby={`showcase-card-title-${project.slug}`}
     >
-      <div className="showcase-card__media">
+      <div className="showcase-card__media" data-motion-project-image>
         {hasThumbnail ? (
           <>
             <Image
@@ -118,7 +120,7 @@ function ProjectCard({
           </ul>
         ) : null}
 
-        <div className="showcase-card__actions">
+        <div className="showcase-card__actions" data-motion-project-actions>
           <Link
             href={`/projects/${project.slug}`}
             className="showcase-card__link showcase-card__link--primary"

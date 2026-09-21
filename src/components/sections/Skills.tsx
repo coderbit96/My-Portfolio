@@ -119,7 +119,7 @@ export default function Skills() {
   }, []);
 
   return (
-    <section className="skills-v2 relative overflow-hidden">
+    <section className="skills-v2 relative overflow-hidden" data-motion-skills>
       <SkillsWebGLBackground reducedMotion={shouldReduceMotion} />
       <div className="section-shell">
         <Reveal stagger amount={0.2} className="mx-auto max-w-3xl text-center">
@@ -140,9 +140,11 @@ export default function Skills() {
               aria-pressed={!soundMuted}
               aria-label={soundMuted ? "Unmute skill hover sounds" : "Mute skill hover sounds"}
               title={soundMuted ? "Unmute skill hover sounds" : "Mute skill hover sounds"}
+              data-motion-sound-toggle
             >
               {soundMuted ? <FaVolumeMute aria-hidden="true" /> : <FaVolumeUp aria-hidden="true" />}
               <span>{soundMuted ? "Sound Off" : "Sound On"}</span>
+              <span className="motion-equalizer" data-motion-equalizer aria-hidden="true"><i /><i /><i /><i /></span>
             </button>
           </motion.div>
           <motion.p variants={fadeUp} className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
@@ -156,6 +158,7 @@ export default function Skills() {
           amount={0.1}
           staggerDelay={0.02}
           className="mt-10 grid grid-cols-2 gap-x-2 gap-y-5 sm:grid-cols-4 sm:gap-x-4 lg:grid-cols-7"
+          data-motion-skills-grid
         >
           {skills.map((skill, skillIndex) => {
             const Icon = skill.icon;
@@ -165,6 +168,7 @@ export default function Skills() {
                 key={skill.name}
                 variants={fadeUp}
                 className="skill-card-v2__item"
+                data-motion-skill-tile
               >
                 <Card
                   as="article"
@@ -183,6 +187,10 @@ export default function Skills() {
             );
           })}
         </Reveal>
+        <div className="motion-skills-marquee" data-motion-skills-marquee aria-hidden="true">
+          <div className="motion-skills-marquee__track">React&nbsp;&nbsp; Next.js&nbsp;&nbsp; TypeScript&nbsp;&nbsp; Node.js&nbsp;&nbsp; MongoDB&nbsp;&nbsp; React&nbsp;&nbsp; Next.js&nbsp;&nbsp; TypeScript&nbsp;&nbsp; Node.js&nbsp;&nbsp; MongoDB</div>
+          <div className="motion-skills-marquee__track motion-skills-marquee__track--reverse">Frontend&nbsp;&nbsp; Backend&nbsp;&nbsp; APIs&nbsp;&nbsp; Deployment&nbsp;&nbsp; UI Engineering&nbsp;&nbsp; Frontend&nbsp;&nbsp; Backend&nbsp;&nbsp; APIs&nbsp;&nbsp; Deployment&nbsp;&nbsp; UI Engineering</div>
+        </div>
       </div>
     </section>
   );

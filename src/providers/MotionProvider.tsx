@@ -203,6 +203,56 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       }
     }
 
+    if (motion.skillsMarquee) {
+      const skills = document.querySelector<HTMLElement>("[data-motion-skills]");
+      if (skills) {
+        const tiles = Array.from(skills.querySelectorAll<HTMLElement>("[data-motion-skill-tile]"));
+        const tracks = Array.from(skills.querySelectorAll<HTMLElement>(".motion-skills-marquee__track"));
+        const bars = Array.from(skills.querySelectorAll<HTMLElement>("[data-motion-equalizer] i"));
+        const soundToggle = skills.querySelector<HTMLButtonElement>("[data-motion-sound-toggle]");
+        if (tiles.length) {
+          gsap.from(tiles, { scale: 0.4, y: 24, rotation: () => gsap.utils.random(-10, 10), duration: 0.7, stagger: { each: 0.035, from: "center", grid: "auto" }, ease: "back.out(2.2)", scrollTrigger: { trigger: skills, start: "top 72%", toggleActions: "play none none reset" } });
+          tiles.forEach((tile) => {
+            const icon = tile.querySelector<HTMLElement>(".skill-card-v2__icon");
+            const enter = () => icon && gsap.to(icon, { y: -5, rotation: -7, scale: 1.14, duration: 0.5, ease: "back.out(3)", overwrite: "auto" });
+            const leave = () => icon && gsap.to(icon, { y: 0, rotation: 0, scale: 1, duration: 0.35, ease: "power3.out", overwrite: "auto" });
+            tile.addEventListener("pointerenter", enter);
+            tile.addEventListener("pointerleave", leave);
+            cleanup.push(() => { tile.removeEventListener("pointerenter", enter); tile.removeEventListener("pointerleave", leave); });
+          });
+        }
+        tracks.forEach((track, index) => gsap.to(track, { xPercent: index ? 10 : -10, duration: 18, repeat: -1, yoyo: true, ease: "none" }));
+        if (bars.length) {
+          const equalizer = gsap.to(bars, { scaleY: () => gsap.utils.random(0.25, 1), duration: 0.32, repeat: -1, repeatRefresh: true, yoyo: true, stagger: 0.07, ease: "sine.inOut" });
+          const syncEqualizer = () => soundToggle?.getAttribute("aria-pressed") === "false" ? equalizer.pause() : equalizer.play();
+          soundToggle?.addEventListener("click", syncEqualizer);
+          cleanup.push(() => soundToggle?.removeEventListener("click", syncEqualizer));
+        }
+      }
+    }
+
+    if (motion.projectsStack) {
+      const projectCards = Array.from(document.querySelectorAll<HTMLElement>("[data-motion-project-card]"));
+      projectCards.forEach((card) => {
+        const image = card.querySelector<HTMLElement>("[data-motion-project-image]");
+        const actions = card.querySelector<HTMLElement>("[data-motion-project-actions]");
+        if (image) {
+          gsap.from(image, { clipPath: "inset(100% 0 0 0)", duration: 1.1, ease: "power4.inOut", scrollTrigger: { trigger: card, start: "top 82%", toggleActions: "play none none reset" } });
+          const imageElement = image.querySelector<HTMLElement>(".showcase-card__image");
+          const enter = () => imageElement && gsap.to(imageElement, { scale: 1.07, duration: 0.5, ease: "power3.out", overwrite: "auto" });
+          const leave = () => imageElement && gsap.to(imageElement, { scale: 1, duration: 0.45, ease: "power3.out", overwrite: "auto" });
+          card.addEventListener("pointerenter", enter);
+          card.addEventListener("pointerleave", leave);
+          cleanup.push(() => { card.removeEventListener("pointerenter", enter); card.removeEventListener("pointerleave", leave); });
+        }
+        if (actions) {
+          const wave = () => gsap.from(actions.children, { y: 9, duration: 0.45, stagger: 0.05, ease: "back.out(3)", overwrite: "auto" });
+          card.addEventListener("pointerenter", wave);
+          cleanup.push(() => card.removeEventListener("pointerenter", wave));
+        }
+      });
+    }
+
     const refresh = () => ScrollTrigger.refresh();
     void document.fonts?.ready.then(refresh).catch(() => undefined);
     window.addEventListener("load", refresh, { once: true });
