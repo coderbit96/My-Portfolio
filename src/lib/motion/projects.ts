@@ -20,7 +20,12 @@ export function initProjectStack(section: HTMLElement) {
 
   const context = gsap.context(() => {
     const media = gsap.matchMedia();
-    media.add("(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)", (matchContext) => {
+    /*
+     * Phones stack too. The floor is 360px wide / 480px tall so the very
+     * smallest and shortest viewports still fall back to a plain list,
+     * where a pinned card would leave no room to read it.
+     */
+    media.add("(min-width: 360px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)", (matchContext) => {
       const cards = Array.from(stack.querySelectorAll<HTMLElement>("[data-motion-project-card]"));
       const slots = Array.from(stack.querySelectorAll<HTMLElement>(".showcase-card__slot"));
       const inners = cards.map((card) => card.querySelector<HTMLElement>("[data-motion-project-inner]")!);
@@ -33,9 +38,14 @@ export function initProjectStack(section: HTMLElement) {
       const measure = () => {
         const nav = document.querySelector<HTMLElement>("[data-motion-nav]");
         const navTop = nav ? parseFloat(getComputedStyle(nav).marginTop) || 0 : 0;
-        baseTop = Math.max(72, (nav?.offsetHeight ?? 56) + navTop + 24);
-        // Total fan stays within 40px even if more projects are added.
-        edgeStep = Math.min(window.innerWidth < 1024 ? 5 : 8, 40 / Math.max(1, cards.length - 1));
+        const compact = window.innerWidth < 768;
+        // Phones get a tighter gap under the nav so the card keeps more of
+        // the short viewport for its own content.
+        baseTop = Math.max(compact ? 56 : 72, (nav?.offsetHeight ?? 56) + navTop + (compact ? 12 : 24));
+        // Total fan stays within 40px (24px on phones) however many
+        // projects there are, so the deck never runs off a small screen.
+        const fan = compact ? 24 : 40;
+        edgeStep = Math.min(compact ? 4 : window.innerWidth < 1024 ? 5 : 8, fan / Math.max(1, cards.length - 1));
         const height = Math.max(...cards.map((card) => card.offsetHeight));
         stack.style.setProperty("--project-scroll-step", `${Math.max(height + 32, window.innerHeight - baseTop + 48)}px`);
       };

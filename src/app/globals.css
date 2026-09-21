@@ -4634,7 +4634,43 @@ main > section#projects {
    must fall back to a plain vertical list. The breakpoint has to match that
    gate exactly: any band covered by neither leaves the cards at a fixed
    height with no stacking, which clips their content. */
-@media (max-width: 767px), (max-height: 599px) {
+/* Phones stack as well, with a shorter card so the pinned panel still
+   leaves room for its own content on a small viewport. */
+@media (max-width: 767px) {
+  .showcase-card {
+    height: min(430px, calc(100svh - 110px));
+    padding-bottom: 1rem;
+  }
+
+  .showcase-card__inner {
+    gap: 0.7rem;
+    padding: 0.7rem;
+  }
+
+  .showcase-card__media {
+    flex: 1 1 8rem;
+    min-height: 6.5rem;
+  }
+
+  .showcase-card__body {
+    gap: 0.5rem;
+    padding: 0 0.15rem 0.15rem;
+  }
+
+  .showcase-card__description {
+    -webkit-line-clamp: 2;
+  }
+
+  .showcase-card__link {
+    height: 2.2rem;
+    padding-inline: 0.75rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* Below the pin's floor (see lib/motion/projects.ts) nothing stacks, so the
+   cards must read as a plain vertical list at their natural height. */
+@media (max-width: 359px), (max-height: 479px) {
   .showcase-card {
     position: static;
     height: auto;
