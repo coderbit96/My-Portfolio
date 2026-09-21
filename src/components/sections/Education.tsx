@@ -11,7 +11,7 @@ import { useRef, type PointerEvent } from "react";
 import { FaExternalLinkAlt, FaGraduationCap } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
 import EducationWebGLBackground from "@/components/animations/EducationWebGLBackground";
-import Badge from "@/components/ui/Badge";
+import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GradientText from "@/components/ui/GradientText";
 import { education } from "@/data/education";
 import type { EducationItem } from "@/types/portfolio";
@@ -165,17 +165,15 @@ export default function Education() {
     <section className="education-v2 relative overflow-hidden" data-motion-education>
       <EducationWebGLBackground reducedMotion={shouldReduceMotion} />
       <div className="section-shell">
-        <Reveal stagger amount={0.24} className="mx-auto max-w-3xl text-center">
+        <Reveal stagger amount={0.24} className="max-w-3xl text-left">
           <motion.div variants={fadeUp}>
-            <Badge>Education</Badge>
+            <SectionEyebrow>Education</SectionEyebrow>
           </motion.div>
-          <motion.h2
-            variants={fadeUp}
-            className="mt-5 text-balance font-display text-[clamp(2rem,6vw,4.1rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-white"
-          >
-            <GradientText>Education Foundation</GradientText>
+          <motion.h2 variants={fadeUp} className="section-heading mt-6">
+            <span>Education </span>
+            <GradientText>Foundation</GradientText>
           </motion.h2>
-          <motion.p variants={fadeUp} className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
+          <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
             Academic documents preserved from the original portfolio, kept compact
             and easy to verify.
           </motion.p>

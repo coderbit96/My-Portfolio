@@ -81,45 +81,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    if (motion.cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const ring = document.querySelector<HTMLElement>("[data-motion-cursor-ring]");
-      const dot = document.querySelector<HTMLElement>("[data-motion-cursor-dot]");
-      const label = document.querySelector<HTMLElement>("[data-motion-cursor-label]");
-      if (ring && dot && label) {
-        document.documentElement.dataset.motionCursor = "true";
-        const ringX = gsap.quickTo(ring, "x", { duration: 0.4, ease: "power3.out" });
-        const ringY = gsap.quickTo(ring, "y", { duration: 0.4, ease: "power3.out" });
-        const dotX = gsap.quickTo(dot, "x", { duration: 0.1, ease: "power2.out" });
-        const dotY = gsap.quickTo(dot, "y", { duration: 0.1, ease: "power2.out" });
-        const move = (event: PointerEvent) => {
-          if (event.pointerType !== "mouse") return;
-          ringX(event.clientX);
-          ringY(event.clientY);
-          dotX(event.clientX);
-          dotY(event.clientY);
-          gsap.to([ring, dot], { opacity: 1, duration: 0.3, overwrite: "auto" });
-        };
-        const over = (event: PointerEvent) => {
-          const target = (event.target as HTMLElement | null)?.closest("[data-cursor], a, button");
-          const view = target?.getAttribute("data-cursor") === "view";
-          const link = Boolean(target);
-          gsap.to(ring, { scale: view ? 2.5 : link ? 1.6 : 1, duration: 0.4, overwrite: "auto" });
-          gsap.to(label, { opacity: view ? 1 : 0, duration: 0.3, overwrite: "auto" });
-          gsap.to(dot, { scale: view ? 0 : 1, duration: 0.25, overwrite: "auto" });
-        };
-        const leave = () => gsap.to([ring, dot], { opacity: 0, duration: 0.25, overwrite: "auto" });
-        window.addEventListener("pointermove", move, { passive: true });
-        document.addEventListener("pointerover", over);
-        document.documentElement.addEventListener("pointerleave", leave);
-        cleanup.push(() => {
-          window.removeEventListener("pointermove", move);
-          document.removeEventListener("pointerover", over);
-          document.documentElement.removeEventListener("pointerleave", leave);
-          delete document.documentElement.dataset.motionCursor;
-        });
-      }
-    }
-
     if (motion.sectionGlow) {
       const glow = document.querySelector<HTMLElement>("[data-motion-section-glow]");
       if (glow) {
@@ -140,46 +101,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    if (motion.heroIntro) {
-      const hero = document.querySelector<HTMLElement>("[data-motion-hero]");
-      const heading = hero?.querySelector<HTMLElement>("[data-motion-hero-heading]");
-      const lede = hero?.querySelector<HTMLElement>("[data-motion-hero-lede]");
-      const actions = hero?.querySelector<HTMLElement>("[data-motion-hero-actions]");
-      const socials = hero?.querySelector<HTMLElement>("[data-motion-hero-socials]");
-      const photo = hero?.querySelector<HTMLElement>("[data-motion-hero-photo]");
-      const photoImage = hero?.querySelector<HTMLElement>("[data-motion-hero-photo-image]");
-      const chips = hero ? Array.from(hero.querySelectorAll<HTMLElement>(".hero-tech-card")) : [];
-      const availability = hero?.querySelector<HTMLElement>(".availability-indicator");
-      let split: InstanceType<typeof SplitText> | undefined;
-      let played = false;
-
-      const playHero = () => {
-        if (played || !hero || !heading) return;
-        played = true;
-        split = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
-        const timeline = gsap.timeline({ defaults: { overwrite: "auto" } });
-        timeline.from(split.lines, { yPercent: 118, rotation: 3, transformOrigin: "0% 100%", duration: 1.15, stagger: 0.13, ease: "power4.out" });
-        if (lede) timeline.from(lede, { y: 22, opacity: 0, duration: 0.7, ease: "power4.out" }, "<0.15");
-        if (actions) timeline.from(actions, { y: 18, opacity: 0, duration: 0.6, ease: "power4.out" }, "<0.08");
-        if (socials) timeline.from(socials.children, { y: 14, opacity: 0, duration: 0.5, stagger: 0.07, ease: "power4.out" }, "<0.1");
-        if (photo) timeline.from(photo, { clipPath: "inset(100% 0 0 0 round 1.5rem)", duration: 1.3, ease: "power4.inOut" }, "<0.05");
-        if (photoImage) timeline.from(photoImage, { scale: 1.35, duration: 1.7, ease: "power4.out" }, "<");
-        if (chips.length) timeline.from(chips, { scale: 0, duration: 0.6, stagger: 0.09, ease: "back.out(2.4)" }, "<0.2");
-        if (availability) {
-          gsap.to(availability, { scale: 3.4, opacity: 0, duration: 1.6, repeat: -1, ease: "power2.out" });
-        }
-      };
-
-      const ready = () => void document.fonts?.ready.then(playHero).catch(playHero);
-      window.addEventListener("portfolio:hero-ready", ready, { once: true });
-      const fallback = window.setTimeout(ready, 4200);
-      cleanup.push(() => {
-        window.removeEventListener("portfolio:hero-ready", ready);
-        window.clearTimeout(fallback);
-        split?.revert();
-      });
-    }
-
     if (motion.aboutScrub) {
       const about = document.querySelector<HTMLElement>("[data-motion-about]");
       if (about) {
@@ -188,7 +109,13 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
         const copy = about.querySelector<HTMLElement>("[data-motion-about-copy]");
         const features = Array.from(about.querySelectorAll<HTMLElement>("[data-motion-about-feature]"));
         let copySplit: InstanceType<typeof SplitText> | undefined;
-        if (eyebrow) gsap.from(eyebrow, { scaleX: 0, transformOrigin: "50% 50%", duration: 1, ease: "power4.inOut", scrollTrigger: { trigger: eyebrow, start: "top 86%", toggleActions: "play none none reset" } });
+        const eyebrowLine = eyebrow?.querySelector<HTMLElement>(".about-reference-eyebrow__line") ?? eyebrow;
+        const eyebrowLabel = eyebrow?.querySelector<HTMLElement>("[data-motion-about-eyebrow-label]");
+        if (eyebrowLine) {
+          const eyebrowTimeline = gsap.timeline({ scrollTrigger: { trigger: eyebrow, start: "top 90%", toggleActions: "play none none reset" } });
+          eyebrowTimeline.from(eyebrowLine, { scaleX: 0, transformOrigin: "0% 50%", duration: 1, ease: "power4.inOut" });
+          if (eyebrowLabel) eyebrowTimeline.from(eyebrowLabel, { x: -16, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.15);
+        }
         if (heading) {
           const headingSplit = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
           cleanup.push(() => headingSplit.revert());
@@ -196,9 +123,56 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
         }
         if (copy) {
           copySplit = new SplitText(copy, { type: "words" });
-          gsap.fromTo(copySplit.words, { opacity: 0.14 }, { opacity: 1, duration: 1, stagger: 0.035, ease: "none", scrollTrigger: { trigger: copy, start: "top 82%", end: "bottom 52%", scrub: 0.6 } });
+          // Reference timing: a long per-word stagger so the paragraph fills in
+          // sequentially across the scrub rather than brightening all at once.
+          gsap.fromTo(copySplit.words, { opacity: 0.14 }, { opacity: 1, duration: 1, stagger: 0.35, ease: "none", scrollTrigger: { trigger: copy, start: "top 82%", end: "bottom 52%", scrub: 0.6 } });
         }
-        if (features.length) gsap.from(features, { y: 40, opacity: 0, duration: 0.7, stagger: 0.12, ease: "power4.out", scrollTrigger: { trigger: about, start: "top 72%", toggleActions: "play none none reset" } });
+        if (features.length) {
+          const featureList = about.querySelector<HTMLElement>("[data-motion-about-features]") ?? about;
+          const featureLines = about.querySelectorAll<HTMLElement>("[data-motion-about-line]");
+          // Rows rise while their hairlines draw out from the left, on one timeline
+          // so the two stay locked together the way the reference does.
+          const featureTimeline = gsap.timeline({ scrollTrigger: { trigger: featureList, start: "top 84%", toggleActions: "play none none reset" } });
+          featureTimeline.from(features, { y: 40, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" }, 0);
+          featureTimeline.from(featureLines, { scaleX: 0, transformOrigin: "0% 50%", duration: 1.1, stagger: 0.12, ease: "power4.inOut" }, 0);
+        }
+
+        const aboutButtons = Array.from(about.querySelectorAll<HTMLElement>("[data-motion-about-button]"));
+        aboutButtons.forEach((button) => {
+          const fill = button.querySelector<HTMLElement>(".about-resume-link__fill");
+          if (!fill) return;
+          gsap.set(fill, { yPercent: 101, visibility: "visible" });
+          const enter = () => {
+            button.classList.add("is-filled");
+            gsap.to(fill, { yPercent: 0, duration: 0.45, ease: "power3.out", overwrite: "auto" });
+          };
+          const leave = () => {
+            button.classList.remove("is-filled");
+            gsap.to(fill, {
+              yPercent: -101,
+              duration: 0.45,
+              ease: "power3.inOut",
+              overwrite: "auto",
+              onComplete: () => gsap.set(fill, { yPercent: 101 })
+            });
+          };
+          const press = () => gsap.to(button, { scale: 0.95, duration: 0.15, overwrite: "auto" });
+          const release = () => gsap.to(button, { scale: 1, duration: 0.5, ease: "back.out(3)", overwrite: "auto" });
+          button.addEventListener("pointerenter", enter);
+          button.addEventListener("pointerleave", leave);
+          button.addEventListener("pointercancel", leave);
+          button.addEventListener("pointerdown", press);
+          button.addEventListener("pointerup", release);
+          button.addEventListener("pointerleave", release);
+          cleanup.push(() => {
+            button.removeEventListener("pointerenter", enter);
+            button.removeEventListener("pointerleave", leave);
+            button.removeEventListener("pointercancel", leave);
+            button.removeEventListener("pointerdown", press);
+            button.removeEventListener("pointerup", release);
+            button.removeEventListener("pointerleave", release);
+          });
+        });
         cleanup.push(() => copySplit?.revert());
       }
     }
@@ -221,7 +195,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
             cleanup.push(() => { tile.removeEventListener("pointerenter", enter); tile.removeEventListener("pointerleave", leave); });
           });
         }
-        tracks.forEach((track, index) => gsap.to(track, { xPercent: index ? 10 : -10, duration: 18, repeat: -1, yoyo: true, ease: "none" }));
+        tracks.forEach((track) => gsap.to(track, { xPercent: -33.333, duration: 22, repeat: -1, ease: "none" }));
         if (bars.length) {
           const equalizer = gsap.to(bars, { scaleY: () => gsap.utils.random(0.25, 1), duration: 0.32, repeat: -1, repeatRefresh: true, yoyo: true, stagger: 0.07, ease: "sine.inOut" });
           const syncEqualizer = () => soundToggle?.getAttribute("aria-pressed") === "false" ? equalizer.pause() : equalizer.play();
@@ -232,25 +206,120 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
     }
 
     if (motion.projectsStack) {
-      const projectCards = Array.from(document.querySelectorAll<HTMLElement>("[data-motion-project-card]"));
-      projectCards.forEach((card) => {
-        const image = card.querySelector<HTMLElement>("[data-motion-project-image]");
-        const actions = card.querySelector<HTMLElement>("[data-motion-project-actions]");
-        if (image) {
-          gsap.from(image, { clipPath: "inset(100% 0 0 0)", duration: 1.1, ease: "power4.inOut", scrollTrigger: { trigger: card, start: "top 82%", toggleActions: "play none none reset" } });
-          const imageElement = image.querySelector<HTMLElement>(".showcase-card__image");
-          const enter = () => imageElement && gsap.to(imageElement, { scale: 1.07, duration: 0.5, ease: "power3.out", overwrite: "auto" });
-          const leave = () => imageElement && gsap.to(imageElement, { scale: 1, duration: 0.45, ease: "power3.out", overwrite: "auto" });
-          card.addEventListener("pointerenter", enter);
-          card.addEventListener("pointerleave", leave);
-          cleanup.push(() => { card.removeEventListener("pointerenter", enter); card.removeEventListener("pointerleave", leave); });
-        }
-        if (actions) {
-          const wave = () => gsap.from(actions.children, { y: 9, duration: 0.45, stagger: 0.05, ease: "back.out(3)", overwrite: "auto" });
-          card.addEventListener("pointerenter", wave);
-          cleanup.push(() => card.removeEventListener("pointerenter", wave));
-        }
-      });
+      const stack = document.querySelector<HTMLElement>("[data-motion-project-stack]");
+      const anchors = stack ? Array.from(stack.querySelectorAll<HTMLElement>("[data-motion-project-anchor]")) : [];
+      const cards = stack
+        ? Array.from(stack.querySelectorAll<HTMLElement>("[data-motion-project-card]")).map((el, index) => ({
+            el,
+            anchor: anchors[index],
+            inner: el.querySelector<HTMLElement>("[data-motion-project-inner]"),
+            dim: el.querySelector<HTMLElement>("[data-motion-project-dim]"),
+            media: el.querySelector<HTMLElement>("[data-motion-project-image]"),
+            parallax: el.querySelector<HTMLElement>("[data-motion-project-parallax]")
+          }))
+        : [];
+
+      if (cards.length) {
+        // How far each card has been covered by the one after it. Read back
+        // on every update so a card's scale reflects everything stacked above.
+        const covered = cards.map(() => 0);
+        const stickyTop = (card: HTMLElement) => parseFloat(getComputedStyle(card).top) || 0;
+
+        /*
+         * Depth is clamped so the deck reads as ~3 visible layers however
+         * many projects there are: past that the transforms stop growing,
+         * which keeps the oldest cards from shrinking away to nothing and
+         * avoids a fan of card edges down the screen.
+         */
+        const MAX_DEPTH = 3;
+        const SCALE_STEP = 0.018;
+        const LIFT_STEP = 10;
+
+        const render = () => {
+          cards.forEach((card, index) => {
+            if (!card.inner) return;
+            let depth = 0;
+            for (let next = index + 1; next < cards.length; next += 1) depth += covered[next];
+            const clamped = Math.min(depth, MAX_DEPTH);
+            gsap.set(card.inner, {
+              scale: 1 - clamped * SCALE_STEP,
+              y: -clamped * LIFT_STEP,
+              transformOrigin: "50% 0%",
+              force3D: true
+            });
+            if (card.dim) card.dim.style.opacity = Math.min(0.68, clamped * 0.26).toFixed(3);
+          });
+        };
+
+        cards.forEach((card, index) => {
+          // The first card is never covered from below, so it needs no progress
+          // trigger of its own — only the ones that can be buried do.
+          if (index > 0 && card.anchor) {
+            const update = (self: { progress: number }) => {
+              covered[index] = self.progress;
+              render();
+            };
+            ScrollTrigger.create({
+              trigger: card.anchor,
+              start: "top bottom",
+              end: () => `top ${stickyTop(card.el)}`,
+              onUpdate: update,
+              onRefresh: update
+            });
+          }
+
+          const next = cards[index + 1];
+          if (card.parallax && card.anchor) {
+            gsap.fromTo(
+              card.parallax,
+              { yPercent: -8 },
+              {
+                yPercent: 8,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card.anchor,
+                  start: "top bottom",
+                  endTrigger: next?.anchor ?? stack ?? card.anchor,
+                  end: next?.anchor ? () => `top ${stickyTop(next.el)}` : "bottom bottom",
+                  scrub: true
+                }
+              }
+            );
+          }
+
+          if (card.media && card.anchor) {
+            gsap.fromTo(
+              card.media,
+              { clipPath: "inset(100% 0% 0% 0% round 1.15rem)" },
+              {
+                clipPath: "inset(0% 0% 0% 0% round 1.15rem)",
+                duration: 1.1,
+                ease: "power4.inOut",
+                scrollTrigger: { trigger: card.anchor, start: "top 88%", toggleActions: "play none none reset" }
+              }
+            );
+          }
+
+          const wave = Array.from(card.el.querySelectorAll<HTMLElement>(".showcase-card__tech li, .showcase-card__link"));
+          const enter = () => {
+            if (card.parallax) gsap.to(card.parallax, { scale: 1.07, duration: 0.9, ease: "power3.out", overwrite: "auto" });
+            if (wave.length) gsap.fromTo(wave, { y: 9 }, { y: 0, stagger: 0.05, duration: 0.6, ease: "back.out(3)", overwrite: "auto" });
+          };
+          const leave = () => {
+            if (card.parallax) gsap.to(card.parallax, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" });
+          };
+          card.el.addEventListener("pointerenter", enter);
+          card.el.addEventListener("pointerleave", leave);
+          card.el.addEventListener("pointercancel", leave);
+          cleanup.push(() => {
+            card.el.removeEventListener("pointerenter", enter);
+            card.el.removeEventListener("pointerleave", leave);
+            card.el.removeEventListener("pointercancel", leave);
+          });
+        });
+
+        render();
+      }
     }
 
     if (motion.experienceTimeline) {
@@ -301,9 +370,37 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       if (whatsappRings?.length) gsap.to(whatsappRings, { scale: 2.1, opacity: 0, duration: 2, repeat: -1, stagger: 0.75, ease: "power2.out" });
     }
 
+    /*
+     * Sticky offsets and the stack's scroll distance are measured, so they
+     * have to be re-measured after late layout shifts. Resize is debounced
+     * because ScrollTrigger.refresh() is expensive and fires continuously
+     * while a window is being dragged.
+     */
     const refresh = () => ScrollTrigger.refresh();
+    let resizeTimer: number | undefined;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(refresh, 180);
+    };
+
     void document.fonts?.ready.then(refresh).catch(() => undefined);
     window.addEventListener("load", refresh, { once: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    cleanup.push(() => {
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+    });
+
+    // Images inside the project cards change the stack height as they load.
+    const stackImages = Array.from(
+      document.querySelectorAll<HTMLImageElement>("[data-motion-project-stack] img")
+    );
+    stackImages.forEach((image) => {
+      if (image.complete) return;
+      image.addEventListener("load", refresh, { once: true });
+      cleanup.push(() => image.removeEventListener("load", refresh));
+    });
+
     return () => cleanup.forEach((fn) => fn());
   });
 
@@ -311,8 +408,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
     <>
       {children}
       <div className="motion-section-glow" data-motion-section-glow aria-hidden="true" />
-      <div className="motion-cursor motion-cursor--ring" data-motion-cursor-ring aria-hidden="true"><span data-motion-cursor-label>View</span></div>
-      <div className="motion-cursor motion-cursor--dot" data-motion-cursor-dot aria-hidden="true" />
     </>
   );
 }

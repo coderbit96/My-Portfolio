@@ -45,7 +45,8 @@ export default function Contact() {
       <div className="section-shell">
         <SectionHeading
           eyebrow="Contact"
-          title="Have an Idea? Let's Build It."
+          title="Have an Idea?"
+          accent="Let's Build It."
           description="Open to job opportunities, collaboration, freelance projects, and technical conversations — share a few details and I'll get back to you soon."
         />
         <div className="mx-auto max-w-2xl">

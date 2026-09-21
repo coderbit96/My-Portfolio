@@ -27,9 +27,22 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /*
+   * Restore the saved choice on mount. The markup ships data-theme="dark",
+   * so without this a visitor who picked light mode lands back on dark
+   * after every reload.
+   */
   useEffect(() => {
-    setTheme("dark");
-    document.documentElement.dataset.theme = "dark";
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("theme");
+    } catch {
+      // Private-mode / blocked storage: fall back to the default theme.
+    }
+
+    const next = saved === "light" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
   }, []);
 
   useEffect(() => {
@@ -58,6 +71,12 @@ export default function Navbar() {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
+
+    try {
+      window.localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Storage unavailable; the theme still applies for this session.
+    }
   };
 
   const themeToggleLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";

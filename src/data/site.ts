@@ -13,13 +13,15 @@ export const siteConfig = {
     "https://github.com/coderbit96",
     "https://www.linkedin.com/in/joydip-ghosh-83073033a/",
     "https://www.facebook.com/share/1DSUQ3Mw93/",
-    "https://www.instagram.com/joydip.69?igsi=MW16NDJmOGQzaHc1Yg=="
+    "https://www.instagram.com/joydip.88?igsi=MW16NDJmOGQzaHc1Yg=="
   ],
   locale: "en_US",
   themeColor: "#080B10",
   location: "Kolkata, West Bengal, India",
   keywords: [
     "Joydip Ghosh",
+    "joydip ghosh",
+    "joydipghosh",
     "Joydip Ghosh Developer",
     "Joydip Ghosh Full Stack Developer",
     "Joydip Ghosh AI Full Stack Developer",

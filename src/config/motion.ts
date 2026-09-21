@@ -1,6 +1,6 @@
 export const motion = {
   preloader: false,
-  heroIntro: true,
+  heroIntro: false,
   navPill: true,
   scrollProgress: true,
   cursor: true,

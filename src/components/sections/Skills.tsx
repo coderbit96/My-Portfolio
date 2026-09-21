@@ -6,7 +6,7 @@ import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
 import SkillsWebGLBackground from "@/components/animations/SkillsWebGLBackground";
 import { skills } from "@/data/skills";
-import Badge from "@/components/ui/Badge";
+import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import Card from "@/components/ui/Card";
 import GradientText from "@/components/ui/GradientText";
 import useReducedMotion from "@/hooks/useReducedMotion";
@@ -122,16 +122,17 @@ export default function Skills() {
     <section className="skills-v2 relative overflow-hidden" data-motion-skills>
       <SkillsWebGLBackground reducedMotion={shouldReduceMotion} />
       <div className="section-shell">
-        <Reveal stagger amount={0.2} className="mx-auto max-w-3xl text-center">
+        <Reveal stagger amount={0.2} className="max-w-3xl text-left">
           <motion.div variants={fadeUp}>
-            <Badge>Skills</Badge>
+            <SectionEyebrow>Skills</SectionEyebrow>
           </motion.div>
           <motion.div
             variants={fadeUp}
-            className="skills-heading-row mt-5"
+            className="skills-heading-row mt-6"
           >
-            <h2 className="text-balance font-display text-[clamp(2.15rem,7vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-white">
-              <GradientText>Technologies I Work With</GradientText>
+            <h2 className="section-heading">
+              <span>Technologies </span>
+              <GradientText>I Work With</GradientText>
             </h2>
             <button
               type="button"
@@ -147,7 +148,7 @@ export default function Skills() {
               <span className="motion-equalizer" data-motion-equalizer aria-hidden="true"><i /><i /><i /><i /></span>
             </button>
           </motion.div>
-          <motion.p variants={fadeUp} className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
+          <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
             A practical full-stack toolkit grouped by how I use it across interfaces,
             APIs, databases, deployments, and day-to-day engineering workflow.
           </motion.p>
@@ -187,10 +188,9 @@ export default function Skills() {
             );
           })}
         </Reveal>
-        <div className="motion-skills-marquee" data-motion-skills-marquee aria-hidden="true">
-          <div className="motion-skills-marquee__track">React&nbsp;&nbsp; Next.js&nbsp;&nbsp; TypeScript&nbsp;&nbsp; Node.js&nbsp;&nbsp; MongoDB&nbsp;&nbsp; React&nbsp;&nbsp; Next.js&nbsp;&nbsp; TypeScript&nbsp;&nbsp; Node.js&nbsp;&nbsp; MongoDB</div>
-          <div className="motion-skills-marquee__track motion-skills-marquee__track--reverse">Frontend&nbsp;&nbsp; Backend&nbsp;&nbsp; APIs&nbsp;&nbsp; Deployment&nbsp;&nbsp; UI Engineering&nbsp;&nbsp; Frontend&nbsp;&nbsp; Backend&nbsp;&nbsp; APIs&nbsp;&nbsp; Deployment&nbsp;&nbsp; UI Engineering</div>
-        </div>
+      </div>
+      <div className="motion-skills-marquee" data-motion-skills-marquee aria-hidden="true">
+        <div className="motion-skills-marquee__track">React&nbsp;&nbsp; • &nbsp;&nbsp;Next.js&nbsp;&nbsp; • &nbsp;&nbsp;TypeScript&nbsp;&nbsp; • &nbsp;&nbsp;Node.js&nbsp;&nbsp; • &nbsp;&nbsp;MongoDB&nbsp;&nbsp; • &nbsp;&nbsp;Frontend&nbsp;&nbsp; • &nbsp;&nbsp;Backend&nbsp;&nbsp; • &nbsp;&nbsp;APIs&nbsp;&nbsp; • &nbsp;&nbsp;Deployment&nbsp;&nbsp; • &nbsp;&nbsp;UI Engineering&nbsp;&nbsp; • &nbsp;&nbsp;React&nbsp;&nbsp; • &nbsp;&nbsp;Next.js&nbsp;&nbsp; • &nbsp;&nbsp;TypeScript&nbsp;&nbsp; • &nbsp;&nbsp;Node.js&nbsp;&nbsp; • &nbsp;&nbsp;MongoDB&nbsp;&nbsp; • &nbsp;&nbsp;Frontend&nbsp;&nbsp; • &nbsp;&nbsp;Backend&nbsp;&nbsp; • &nbsp;&nbsp;APIs&nbsp;&nbsp; • &nbsp;&nbsp;Deployment&nbsp;&nbsp; • &nbsp;&nbsp;UI Engineering&nbsp;&nbsp; • &nbsp;&nbsp;React&nbsp;&nbsp; • &nbsp;&nbsp;Next.js&nbsp;&nbsp; • &nbsp;&nbsp;TypeScript&nbsp;&nbsp; • &nbsp;&nbsp;Node.js&nbsp;&nbsp; • &nbsp;&nbsp;MongoDB&nbsp;&nbsp; • &nbsp;&nbsp;Frontend&nbsp;&nbsp; • &nbsp;&nbsp;Backend&nbsp;&nbsp; • &nbsp;&nbsp;APIs&nbsp;&nbsp; • &nbsp;&nbsp;Deployment&nbsp;&nbsp; • &nbsp;&nbsp;UI Engineering&nbsp;&nbsp; •</div>
       </div>
     </section>
   );

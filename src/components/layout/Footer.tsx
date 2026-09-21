@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute -right-20 top-10 h-56 w-56 rounded-full bg-cyanGlow/10 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-4 pb-7 pt-14 sm:px-6" data-motion-footer-inner>
-        <div className="grid gap-10 border-b border-cyanGlow/30 pb-10 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-14">
+        <div className="grid gap-10 border-b border-cyanGlow/30 pb-6 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-14">
           <section aria-labelledby="footer-brand-title">
             <div className="flex items-center gap-4">
               <span className="grid h-[5rem] w-[5rem] shrink-0 place-items-center overflow-hidden rounded-2xl border border-goldGlow/80 bg-transparent shadow-neon">
@@ -25,11 +25,11 @@ export default function Footer() {
                 />
               </span>
               <div>
-                <h2 id="footer-brand-title" className="text-[1.8rem] font-black text-white sm:text-[2.15rem]">Joydip Ghosh</h2>
+                <h2 id="footer-brand-title" className="text-[1.8rem] font-extrabold text-white sm:text-[2.15rem]">Joydip Ghosh</h2>
               </div>
             </div>
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-300">
-              <span className="footer-role-badge inline-block rounded-md border border-goldGlow/60 bg-cyanGlow/30 px-2 py-0.5 font-black tracking-wide text-goldGlow">
+              <span className="footer-role-badge inline-block rounded-md border border-goldGlow/60 bg-cyanGlow/30 px-2 py-0.5 font-extrabold tracking-wide text-goldGlow">
                 AI Full Stack Developer
               </span>
             </p>
@@ -79,7 +79,7 @@ export default function Footer() {
           </section>
         </div>
 
-        <div className="footer-meta flex flex-col gap-3 pb-20 pt-6 text-xs font-semibold text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:pb-0">
+        <div className="footer-meta flex flex-col gap-3 pb-20 pt-4 text-xs font-semibold text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:pb-0">
           <p>© {new Date().getFullYear()} Joydip Ghosh. All rights reserved.</p>
           <a
             href="#home"
@@ -96,7 +96,7 @@ export default function Footer() {
           href="https://wa.me/919641212416"
           target="_blank"
           rel="noreferrer"
-          className="group relative grid h-14 w-14 place-items-center rounded-full border border-goldGlow/60 bg-goldGlow text-[1.85rem] text-ink shadow-[0_0_28px_rgba(244,244,244,0.42)] transition duration-300 hover:scale-110 hover:shadow-[0_0_38px_rgba(244,244,244,0.62)] focus:outline-none focus:ring-2 focus:ring-goldGlow focus:ring-offset-2 focus:ring-offset-ink sm:h-16 sm:w-16"
+          className="group relative grid h-14 w-14 place-items-center rounded-full border border-goldGlow/60 bg-goldGlow text-[1.85rem] text-ink shadow-[0_0_28px_rgba(255,194,26,0.45)] transition duration-300 hover:scale-110 hover:shadow-[0_0_38px_rgba(255,194,26,0.65)] focus:outline-none focus:ring-2 focus:ring-goldGlow focus:ring-offset-2 focus:ring-offset-ink sm:h-16 sm:w-16"
           aria-label="Chat with Joydip on WhatsApp"
           title="Chat on WhatsApp"
           data-cursor="link"

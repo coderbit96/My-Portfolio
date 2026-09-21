@@ -1,8 +1,29 @@
 "use client";
 
-import { ReactLenis } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LenisOptions } from "lenis";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/**
+ * Keeps ScrollTrigger in step with Lenis. Lenis drives scroll on its own
+ * rAF loop, so without this ScrollTrigger reads stale scroll positions and
+ * scrubbed animations lag behind the page. It has to live inside the
+ * ReactLenis subtree for `useLenis` to see the instance, and it must be
+ * unconditional — the sticky project stack runs on tablets too, not just on
+ * the desktop-pointer path that already had its own sync.
+ */
+function LenisScrollTriggerSync() {
+  const lenis = useLenis(() => ScrollTrigger.update());
+
+  useEffect(() => {
+    if (!lenis) return undefined;
+    ScrollTrigger.refresh();
+    return undefined;
+  }, [lenis]);
+
+  return null;
+}
 
 interface ScrollPreferences {
   mounted: boolean;
@@ -92,6 +113,7 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
 
   return (
     <ReactLenis root key="desktop-lenis-scroll" options={lenisOptions}>
+      <LenisScrollTriggerSync />
       {children}
     </ReactLenis>
   );
