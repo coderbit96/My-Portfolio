@@ -41,7 +41,7 @@ const contactDetails = [
 
 export default function Contact() {
   return (
-    <section className="contact-v2 relative overflow-hidden">
+    <section className="contact-v2 relative overflow-hidden" data-motion-contact>
       <div className="section-shell">
         <SectionHeading
           eyebrow="Contact"

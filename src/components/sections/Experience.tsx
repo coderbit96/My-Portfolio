@@ -22,7 +22,7 @@ export default function Experience() {
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section className="experience-v2 relative overflow-hidden">
+    <section className="experience-v2 relative overflow-hidden" data-motion-experience>
       <ExperienceWebGLBackground reducedMotion={shouldReduceMotion} />
       <div className="section-shell">
         <Reveal stagger amount={0.22} className="mx-auto max-w-3xl text-center">
@@ -41,7 +41,7 @@ export default function Experience() {
           </motion.p>
         </Reveal>
 
-        <div ref={timelineRef} className="experience-timeline">
+        <div ref={timelineRef} className="experience-timeline" data-motion-experience-timeline>
           <div className="experience-timeline__rail" aria-hidden="true">
             <motion.span style={{ scaleY: shouldReduceMotion ? 1 : lineScale }} />
           </div>
@@ -51,6 +51,7 @@ export default function Experience() {
               <motion.article
                 key={`${item.role}-${item.period}`}
                 className="experience-timeline-item"
+                data-motion-experience-item
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.35 }}
@@ -81,14 +82,14 @@ export default function Experience() {
 
                   <p className="experience-timeline-card__description">{item.description}</p>
 
-                  <ul className="experience-responsibility-list">
+                  <ul className="experience-responsibility-list" data-motion-experience-bullets>
                     {item.responsibilities.map((responsibility) => (
                       <li key={responsibility}>{responsibility}</li>
                     ))}
                   </ul>
 
                   <div className="experience-timeline-card__footer">
-                    <div className="experience-tag-list">
+                    <div className="experience-tag-list" data-motion-experience-tags>
                       {item.tags.map((tag) => (
                         <span key={tag}>{tag}</span>
                       ))}

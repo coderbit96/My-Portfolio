@@ -237,6 +237,9 @@ body::selection {
 .motion-equalizer i { width: 2px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; }
 .motion-skills-marquee { display: grid; gap: 0.45rem; margin-top: 2.75rem; overflow: hidden; color: var(--text-muted); font-size: clamp(0.75rem, 1.4vw, 0.95rem); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
 .motion-skills-marquee__track { width: max-content; will-change: transform; }
+.motion-back-to-top-ring { width: 1rem; height: 1rem; transform: rotate(-90deg); }
+.motion-back-to-top-ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.motion-footer-name { pointer-events: none; margin: 0; padding: 0 1rem; color: color-mix(in srgb, var(--accent-cyan) 12%, transparent); font-size: clamp(2.2rem, 10vw, 8rem); font-weight: 800; line-height: .75; letter-spacing: -.07em; text-align: center; white-space: nowrap; }
 
 html[data-motion-cursor="true"] a,
 html[data-motion-cursor="true"] button {

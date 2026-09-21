@@ -253,6 +253,54 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       });
     }
 
+    if (motion.experienceTimeline) {
+      const experience = document.querySelector<HTMLElement>("[data-motion-experience]");
+      const timeline = experience?.querySelector<HTMLElement>("[data-motion-experience-timeline]");
+      if (experience && timeline) {
+        const items = Array.from(experience.querySelectorAll<HTMLElement>("[data-motion-experience-item]"));
+        items.forEach((item) => {
+          const point = item.querySelector<HTMLElement>(".experience-timeline-item__point");
+          const bullets = item.querySelectorAll<HTMLElement>("[data-motion-experience-bullets] li");
+          const tags = item.querySelectorAll<HTMLElement>("[data-motion-experience-tags] span");
+          const timeline = gsap.timeline({ scrollTrigger: { trigger: item, start: "top 68%", toggleActions: "play none none reset" } });
+          if (point) timeline.from(point, { scale: 0, duration: 0.5, ease: "back.out(3.4)" });
+          timeline.from(bullets, { x: -18, opacity: 0, duration: 0.45, stagger: 0.09, ease: "power3.out" }, "<0.1");
+          timeline.from(tags, { scale: 0.6, opacity: 0, duration: 0.4, stagger: 0.06, ease: "back.out(2)" }, "<");
+        });
+      }
+    }
+
+    if (motion.educationFan) {
+      const education = document.querySelector<HTMLElement>("[data-motion-education]");
+      const cards = education ? Array.from(education.querySelectorAll<HTMLElement>("[data-motion-education-card]")) : [];
+      if (education && cards.length) gsap.from(cards, { y: 90, rotationX: (index) => [-5, 0, 5][index % 3], transformOrigin: "50% 100%", transformPerspective: 800, duration: 1.1, stagger: 0.14, ease: "back.out(1.5)", scrollTrigger: { trigger: education, start: "top 72%", toggleActions: "play none none reset" } });
+    }
+
+    if (motion.contactMotion) {
+      const contact = document.querySelector<HTMLElement>("[data-motion-contact]");
+      if (contact) {
+        const fields = contact.querySelectorAll<HTMLElement>("[data-motion-contact-field]");
+        if (fields.length) gsap.from(fields, { y: 34, opacity: 0, duration: 0.65, stagger: 0.1, ease: "power4.out", scrollTrigger: { trigger: contact, start: "top 75%", toggleActions: "play none none reset" } });
+      }
+    }
+
+    if (motion.footerReveal) {
+      const footer = document.querySelector<HTMLElement>("[data-motion-footer]");
+      const footerInner = footer?.querySelector<HTMLElement>("[data-motion-footer-inner]");
+      const footerName = footer?.querySelector<HTMLElement>("[data-motion-footer-name]");
+      const backToTop = footer?.querySelector<HTMLElement>("[data-motion-back-to-top]");
+      const ring = footer?.querySelector<SVGCircleElement>("[data-motion-back-to-top-ring]");
+      if (footer && footerInner) gsap.from(footerInner, { yPercent: -26, ease: "none", scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: true } });
+      if (footerName) gsap.from(footerName, { yPercent: 118, duration: 1, ease: "power4.out", scrollTrigger: { trigger: footer, start: "top 80%", toggleActions: "play none none reset" } });
+      if (backToTop && ring) {
+        gsap.set(ring, { strokeDasharray: 1, strokeDashoffset: 1 });
+        ScrollTrigger.create({ start: 0, end: "max", onUpdate: (self) => gsap.set(ring, { strokeDashoffset: 1 - self.progress }) });
+        ScrollTrigger.create({ start: 500, onEnter: () => gsap.fromTo(backToTop, { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)" }), onLeaveBack: () => gsap.to(backToTop, { scale: 0, duration: 0.25 }) });
+      }
+      const whatsappRings = footer?.querySelectorAll<HTMLElement>(".whatsapp-pulse");
+      if (whatsappRings?.length) gsap.to(whatsappRings, { scale: 2.1, opacity: 0, duration: 2, repeat: -1, stagger: 0.75, ease: "power2.out" });
+    }
+
     const refresh = () => ScrollTrigger.refresh();
     void document.fonts?.ready.then(refresh).catch(() => undefined);
     window.addEventListener("load", refresh, { once: true });

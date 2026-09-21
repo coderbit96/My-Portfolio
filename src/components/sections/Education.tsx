@@ -162,7 +162,7 @@ export default function Education() {
   };
 
   return (
-    <section className="education-v2 relative overflow-hidden">
+    <section className="education-v2 relative overflow-hidden" data-motion-education>
       <EducationWebGLBackground reducedMotion={shouldReduceMotion} />
       <div className="section-shell">
         <Reveal stagger amount={0.24} className="mx-auto max-w-3xl text-center">
@@ -183,7 +183,7 @@ export default function Education() {
 
         <Reveal stagger amount={0.18} className="education-grid mt-10">
           {education.map((item) => (
-            <motion.div key={item.degree} variants={fadeUp}>
+            <motion.div key={item.degree} variants={fadeUp} data-motion-education-card>
               <EducationCard
                 item={item}
                 shouldReduceMotion={shouldReduceMotion}
