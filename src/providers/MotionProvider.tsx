@@ -101,6 +101,47 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       }
     }
 
+    if (motion.headingReveal) {
+      /*
+       * Masked line reveal on every section heading. About already had its
+       * own copy of this, so it is skipped here to avoid splitting the same
+       * element twice.
+       *
+       * toggleActions replays in both directions: "play" on the way down,
+       * "reverse" when scrolling back up past the start, and "restart" when
+       * it is re-entered from above — so the reveal plays each time the
+       * heading comes into view, whichever way the user is scrolling.
+       */
+      const headings = Array.from(
+        document.querySelectorAll<HTMLElement>(".section-heading")
+      ).filter(
+        (heading) =>
+          // About runs its own copy of this below.
+          !heading.hasAttribute("data-motion-about-heading") &&
+          // SectionHeading (Contact) already animates its words with Framer
+          // Motion; splitting it as well would leave two systems fighting
+          // over the same transforms.
+          !heading.querySelector("[data-text-reveal]")
+      );
+
+      headings.forEach((heading) => {
+        const split = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
+        cleanup.push(() => split.revert());
+        gsap.from(split.lines, {
+          yPercent: 118,
+          duration: 0.95,
+          stagger: 0.11,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 88%",
+            end: "bottom 12%",
+            toggleActions: "restart reverse restart reverse"
+          }
+        });
+      });
+    }
+
     if (motion.aboutScrub) {
       const about = document.querySelector<HTMLElement>("[data-motion-about]");
       if (about) {
@@ -119,7 +160,9 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
         if (heading) {
           const headingSplit = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
           cleanup.push(() => headingSplit.revert());
-          gsap.from(headingSplit.lines, { yPercent: 118, duration: 0.95, stagger: 0.11, ease: "power4.out", scrollTrigger: { trigger: heading, start: "top 86%", toggleActions: "play none none reset" } });
+          // Same toggleActions as the other section headings, so About
+          // replays on scroll-up rather than only on first entry.
+          gsap.from(headingSplit.lines, { yPercent: 118, duration: 0.95, stagger: 0.11, ease: "power4.out", scrollTrigger: { trigger: heading, start: "top 88%", end: "bottom 12%", toggleActions: "restart reverse restart reverse" } });
         }
         if (copy) {
           copySplit = new SplitText(copy, { type: "words" });
@@ -205,122 +248,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    if (motion.projectsStack) {
-      const stack = document.querySelector<HTMLElement>("[data-motion-project-stack]");
-      const anchors = stack ? Array.from(stack.querySelectorAll<HTMLElement>("[data-motion-project-anchor]")) : [];
-      const cards = stack
-        ? Array.from(stack.querySelectorAll<HTMLElement>("[data-motion-project-card]")).map((el, index) => ({
-            el,
-            anchor: anchors[index],
-            inner: el.querySelector<HTMLElement>("[data-motion-project-inner]"),
-            dim: el.querySelector<HTMLElement>("[data-motion-project-dim]"),
-            media: el.querySelector<HTMLElement>("[data-motion-project-image]"),
-            parallax: el.querySelector<HTMLElement>("[data-motion-project-parallax]")
-          }))
-        : [];
-
-      if (cards.length) {
-        // How far each card has been covered by the one after it. Read back
-        // on every update so a card's scale reflects everything stacked above.
-        const covered = cards.map(() => 0);
-        const stickyTop = (card: HTMLElement) => parseFloat(getComputedStyle(card).top) || 0;
-
-        /*
-         * Depth is clamped so the deck reads as ~3 visible layers however
-         * many projects there are: past that the transforms stop growing,
-         * which keeps the oldest cards from shrinking away to nothing and
-         * avoids a fan of card edges down the screen.
-         */
-        const MAX_DEPTH = 3;
-        const SCALE_STEP = 0.018;
-        const LIFT_STEP = 10;
-
-        const render = () => {
-          cards.forEach((card, index) => {
-            if (!card.inner) return;
-            let depth = 0;
-            for (let next = index + 1; next < cards.length; next += 1) depth += covered[next];
-            const clamped = Math.min(depth, MAX_DEPTH);
-            gsap.set(card.inner, {
-              scale: 1 - clamped * SCALE_STEP,
-              y: -clamped * LIFT_STEP,
-              transformOrigin: "50% 0%",
-              force3D: true
-            });
-            if (card.dim) card.dim.style.opacity = Math.min(0.68, clamped * 0.26).toFixed(3);
-          });
-        };
-
-        cards.forEach((card, index) => {
-          // The first card is never covered from below, so it needs no progress
-          // trigger of its own — only the ones that can be buried do.
-          if (index > 0 && card.anchor) {
-            const update = (self: { progress: number }) => {
-              covered[index] = self.progress;
-              render();
-            };
-            ScrollTrigger.create({
-              trigger: card.anchor,
-              start: "top bottom",
-              end: () => `top ${stickyTop(card.el)}`,
-              onUpdate: update,
-              onRefresh: update
-            });
-          }
-
-          const next = cards[index + 1];
-          if (card.parallax && card.anchor) {
-            gsap.fromTo(
-              card.parallax,
-              { yPercent: -8 },
-              {
-                yPercent: 8,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card.anchor,
-                  start: "top bottom",
-                  endTrigger: next?.anchor ?? stack ?? card.anchor,
-                  end: next?.anchor ? () => `top ${stickyTop(next.el)}` : "bottom bottom",
-                  scrub: true
-                }
-              }
-            );
-          }
-
-          if (card.media && card.anchor) {
-            gsap.fromTo(
-              card.media,
-              { clipPath: "inset(100% 0% 0% 0% round 1.15rem)" },
-              {
-                clipPath: "inset(0% 0% 0% 0% round 1.15rem)",
-                duration: 1.1,
-                ease: "power4.inOut",
-                scrollTrigger: { trigger: card.anchor, start: "top 88%", toggleActions: "play none none reset" }
-              }
-            );
-          }
-
-          const wave = Array.from(card.el.querySelectorAll<HTMLElement>(".showcase-card__tech li, .showcase-card__link"));
-          const enter = () => {
-            if (card.parallax) gsap.to(card.parallax, { scale: 1.07, duration: 0.9, ease: "power3.out", overwrite: "auto" });
-            if (wave.length) gsap.fromTo(wave, { y: 9 }, { y: 0, stagger: 0.05, duration: 0.6, ease: "back.out(3)", overwrite: "auto" });
-          };
-          const leave = () => {
-            if (card.parallax) gsap.to(card.parallax, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" });
-          };
-          card.el.addEventListener("pointerenter", enter);
-          card.el.addEventListener("pointerleave", leave);
-          card.el.addEventListener("pointercancel", leave);
-          cleanup.push(() => {
-            card.el.removeEventListener("pointerenter", enter);
-            card.el.removeEventListener("pointerleave", leave);
-            card.el.removeEventListener("pointercancel", leave);
-          });
-        });
-
-        render();
-      }
-    }
 
     if (motion.experienceTimeline) {
       const experience = document.querySelector<HTMLElement>("[data-motion-experience]");

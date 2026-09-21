@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GradientText from "@/components/ui/GradientText";
 import { projects, type Project } from "@/data/projects";
 import { createProjectListJsonLd, serializeJsonLd } from "@/lib/structuredData";
+import { initProjectStack } from "@/lib/motion/projects";
 
 /*
  * Header entrance. Deliberately does not animate opacity: Framer Motion
@@ -168,8 +169,15 @@ function ProjectCard({
 }
 
 export default function Projects() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (sectionRef.current) return initProjectStack(sectionRef.current);
+  }, []);
+
   return (
     <div
+      ref={sectionRef}
       className="projects-showcase-section projects-showcase"
       role="region"
       aria-labelledby="projects-heading"
@@ -223,7 +231,7 @@ export default function Projects() {
 
         <div className="projects-showcase__stack" data-motion-project-stack>
           {showcaseProjects.map((project, index) => (
-            <Fragment key={project.id}>
+            <div className="showcase-card__slot" key={project.id}>
               {/*
                 * Zero-height anchor above each card. The card itself is
                 * sticky, so its own position stops tracking the scroll once
@@ -236,7 +244,7 @@ export default function Projects() {
                 index={index}
                 total={showcaseProjects.length}
               />
-            </Fragment>
+            </div>
           ))}
         </div>
       </div>

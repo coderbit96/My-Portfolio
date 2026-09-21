@@ -252,7 +252,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             <div className="hero-photo-shell">
               <div className="hero-photo-frame">
                 <Image
-                  src="/images/joydip-ghosh-profile.png?v=20260901"
+                  src="/images/joydip-ghosh-profile.jpeg"
                   alt="Joydip Ghosh"
                   width={520}
                   height={650}

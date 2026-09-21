@@ -35,11 +35,14 @@ function WordStaggerReveal({ text, className }: { text: string; className: strin
   const shouldReduceMotion = useReducedMotion();
   const words = text.split(" ");
 
-  if (shouldReduceMotion) return <span className={className}>{text}</span>;
+  if (shouldReduceMotion) return <span className={className} data-text-reveal>{text}</span>;
 
   return (
     <motion.span
       className={className}
+      /* Marks this subtree as already animated, so the global heading
+         SplitText reveal skips it instead of double-animating the words. */
+      data-text-reveal
       aria-label={text}
       initial="hidden"
       whileInView="visible"

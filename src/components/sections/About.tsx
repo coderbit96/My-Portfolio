@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
@@ -49,17 +50,36 @@ export default function About() {
             <GradientText>Innovative Solutions.</GradientText>
           </motion.h2>
 
-          <motion.p
-            variants={fadeUp}
-            data-motion-about-copy
-            className="mt-9 max-w-[21em] text-left text-[clamp(1.15rem,3vw,1.65rem)] leading-[1.28] text-slate-300"
-          >
-            I&apos;m Joydip Ghosh, an AI Full Stack Developer focused on turning clear
-            ideas into responsive, maintainable web applications. My work
-            blends frontend polish with practical backend thinking across
-            React, Next.js, TypeScript, Node.js, MongoDB, WordPress, and SEO-aware
-            delivery.
-          </motion.p>
+          {/* Copy on the left, cover on the right from 860px; stacked below. */}
+          <div className="about-intro-row">
+            <motion.p
+              variants={fadeUp}
+              data-motion-about-copy
+              className="max-w-[21em] text-left text-[clamp(1.15rem,3vw,1.65rem)] leading-[1.28] text-primary"
+            >
+              I&apos;m Joydip Ghosh, an AI Full Stack Developer focused on turning clear
+              ideas into responsive, maintainable web applications. My work
+              blends frontend polish with practical backend thinking across
+              React, Next.js, TypeScript, Node.js, MongoDB, WordPress, and SEO-aware
+              delivery.
+            </motion.p>
+
+            {/*
+              * 16:9 cover. The wrapper owns the aspect ratio so the frame
+              * reserves its space before the file loads — without that the
+              * rows below jump once it arrives, and the pinned Projects
+              * stack further down re-measures against a stale height.
+              */}
+            <motion.figure variants={fadeUp} className="about-cover">
+              <Image
+                src="/images/about-cover.jpg"
+                alt="Joydip Ghosh at his desk in front of a code editor"
+                fill
+                sizes="(min-width: 860px) 26rem, 100vw"
+                className="about-cover__image"
+              />
+            </motion.figure>
+          </div>
 
           <motion.div
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}

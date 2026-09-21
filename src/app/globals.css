@@ -240,6 +240,46 @@ body::selection {
 .about-reference-layout { max-width: 43rem; }
 .about-reference-eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--text-secondary); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 .about-reference-eyebrow__line { display: block; width: 2.5rem; height: 1px; background: var(--accent-cyan); }
+
+/* Intro copy and the cover image sit side by side on desktop. */
+.about-intro-row {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+/* Cover beside the intro copy, matching the source image's 3:2 so nothing
+   is cropped. aspect-ratio reserves the box up front, so nothing below
+   shifts as the image loads. */
+.about-cover {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+@media (min-width: 860px) {
+  .about-intro-row {
+    /* Copy keeps the wider column; the image stays deliberately small. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    align-items: start;
+  }
+
+  .about-cover {
+    /* Nudged down so its top edge lines up with the copy's first line
+       rather than its bounding box. */
+    margin-top: 0.4rem;
+  }
+}
+
+.about-cover__image {
+  object-fit: cover;
+  object-position: center;
+}
 /* Editorial feature rows: a single stacked list of hairline-separated rows.
    These are the only rules for the list, so nothing later can reintroduce the
    old two-up card grid. */
@@ -457,10 +497,9 @@ body::selection {
 }
 
 .premium-loader__word {
-  background: linear-gradient(135deg, #bbf7d0 0%, #4ade80 35%, var(--success) 58%, var(--yellow-accent) 82%, var(--accent-cyan) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Flat green rather than a gradient: the sweep ran green into yellow and
+     gold, so only the first half of the name read as green. */
+  color: var(--success);
   min-width: 6.5ch;
   margin-top: 1.25rem;
   font-size: clamp(1.5rem, 6vw, 4.5rem);
@@ -473,8 +512,9 @@ body::selection {
   width: 0.08em;
   height: 0.92em;
   margin-left: 0.14em;
-  background: linear-gradient(180deg, #bbf7d0, var(--success), var(--yellow-accent));
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.8), 0 0 28px rgba(34, 197, 94, 0.58);
+  /* Flat green to match the name it sits beside. */
+  background: var(--success);
+  box-shadow: 0 0 12px rgba(61, 220, 151, 0.8), 0 0 28px rgba(61, 220, 151, 0.58);
   animation: loader-cursor 700ms steps(1, end) infinite;
 }
 
@@ -4176,6 +4216,21 @@ a.contact-details__item:focus-visible {
   isolation: isolate;
 }
 
+/* Sticky cards must be relative to the page scroll container. The global
+   section rule uses overflow-x:hidden (which creates a scrolling ancestor
+   in browsers), so it silently turns this deck into a normal vertical list.
+   This exception is intentionally scoped to Projects only. */
+main > section#projects {
+  /* `content-visibility:auto` implies layout containment. Along with the
+     generic section overflow rule it makes a sticky child use the section
+     as its scroll box, which looks like an ordinary list. Projects is the
+     one intentional exception: its cards must stick to the page viewport. */
+  overflow: visible;
+  contain: none;
+  content-visibility: visible;
+  contain-intrinsic-size: auto;
+}
+
 /* Width matches .section-shell so the stack lines up with every other
    section. The top padding is deliberately tighter than the shell's: the
    skills marquee above already ends with its own whitespace, so the full
@@ -4184,7 +4239,7 @@ a.contact-details__item:focus-visible {
   position: relative;
   /* Above the section's ::before/::after vignette layers. */
   z-index: 1;
-  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
+  width: min(1040px, calc(100% - clamp(24px, 5vw, 32px)));
   min-width: 0;
   margin-inline: auto;
   padding-block: clamp(32px, 4.5vw, 60px) 0;
@@ -4228,17 +4283,17 @@ a.contact-details__item:focus-visible {
 }
 
 .showcase-card {
-  position: sticky;
+  position: relative;
   /* Later cards stack above earlier ones. Derived from the card's index so
      it stays correct however many projects there are, rather than relying
      on DOM order once transforms create stacking contexts. */
   z-index: calc(var(--card-index, 0) + 1);
   /* Each successive card parks 12px lower, which is what leaves the top
      edge of every buried card visible behind the one in front. */
-  top: calc(1.5rem + var(--card-index, 0) * 12px);
+  top: auto;
   /* Height tracks the park offset, so raising the cards gives them the
      freed space instead of leaving a gap under the stack. */
-  height: min(620px, calc(100svh - 110px));
+  height: min(510px, calc(100svh - 170px));
   padding-bottom: 1.6rem;
 }
 
@@ -4256,8 +4311,28 @@ a.contact-details__item:focus-visible {
   background: linear-gradient(170deg, rgb(19, 27, 40), rgb(13, 19, 28));
   padding: 0.9rem;
   box-shadow: var(--shadow-card);
-  /* Scaled by GSAP as cards stack; promoting it keeps that off the main thread. */
+}
+
+/* Slots retain native scroll distance while GSAP pins each article.
+   Only the hydrated enhancement reserves the extra reading time. */
+.projects-showcase__stack[data-projects-pinned] {
+  padding-bottom: 25svh;
+}
+
+.projects-showcase__stack[data-projects-pinned] .showcase-card__slot {
+  min-height: var(--project-scroll-step);
+}
+
+.projects-showcase__stack[data-projects-pinned] .showcase-card__inner {
   will-change: transform;
+}
+
+.projects-showcase__stack:not([data-projects-pinned]) .showcase-card {
+  height: auto;
+}
+
+.projects-showcase__stack:not([data-projects-pinned]) .showcase-card__media {
+  min-height: 12rem;
 }
 
 .showcase-card__dim {
@@ -4501,7 +4576,7 @@ a.contact-details__item:focus-visible {
 
 @media (min-width: 860px) {
   .showcase-card {
-    height: min(560px, calc(100svh - 170px));
+    height: min(480px, calc(100svh - 200px));
   }
 
   .showcase-card__inner {
@@ -4547,5 +4622,35 @@ a.contact-details__item:focus-visible {
 
   .showcase-card__status--live i::after {
     animation: none;
+  }
+}
+
+/*
+ * Phones fall back to a plain vertical list. A pinned 600px card under the
+ * nav leaves too little room to read the copy and reach the buttons, so the
+ * stacking is dropped below 640px while the card styling is kept intact.
+ */
+/* Below 768px the JS never pins (see lib/motion/projects.ts), so the cards
+   must fall back to a plain vertical list. The breakpoint has to match that
+   gate exactly: any band covered by neither leaves the cards at a fixed
+   height with no stacking, which clips their content. */
+@media (max-width: 767px), (max-height: 599px) {
+  .showcase-card {
+    position: static;
+    height: auto;
+    padding-bottom: 1.25rem;
+  }
+
+  .showcase-card__media {
+    min-height: 11rem;
+  }
+
+  .projects-showcase__stack {
+    padding-bottom: 2rem;
+  }
+
+  /* Nothing can stack on top, so the dim veil would only mute the card. */
+  .showcase-card__dim {
+    display: none;
   }
 }

@@ -5,6 +5,7 @@ export const motion = {
   scrollProgress: true,
   cursor: true,
   aboutScrub: true,
+  headingReveal: true,
   skillsMarquee: true,
   projectsStack: true,
   experienceTimeline: true,

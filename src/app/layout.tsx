@@ -138,7 +138,7 @@ const structuredData = {
       alternateName: ["joydip ghosh", "joydipghosh"],
       url: siteConfig.url,
       email: `mailto:${siteConfig.email}`,
-      image: `${siteConfig.url}/images/joydip-ghosh-profile.png`,
+      image: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
       description:
         "Joydip Ghosh is a Full Stack Developer in Kolkata, India, specialising in AI-enabled web applications.",
       jobTitle: "Full Stack Developer",
