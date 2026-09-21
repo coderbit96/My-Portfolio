@@ -120,6 +120,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
     <section
       ref={heroRef}
       data-cinematic-hero
+      data-motion-hero
       className="hero-v2 cinematic-hero relative flex min-h-[100svh] w-full max-w-full items-center overflow-hidden pt-16 sm:pt-20 lg:pt-16 xl:pt-14"
       style={heroStyle}
       onPointerMove={handlePointerMove}
@@ -145,13 +146,14 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           animate="visible"
           className="relative z-10 max-w-3xl"
         >
-          <motion.div variants={fadeUp}>
+          <motion.div variants={fadeUp} data-motion-hero-role>
             <AnimatedRole shouldReduceMotion={shouldReduceMotion} />
           </motion.div>
 
           <motion.h1
             variants={fadeUp}
             data-hero-entry="heading"
+            data-motion-hero-heading
             className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-white"
           >
             <span className="inline-block whitespace-nowrap">I Create Modern</span>{" "}
@@ -161,6 +163,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           <motion.p
             variants={fadeUp}
             data-hero-entry="subtitle"
+            data-motion-hero-lede
             className="hero-description mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg"
           >
             I design and develop modern web applications with Next.js, React,
@@ -171,9 +174,10 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           <motion.div
             variants={fadeUp}
             data-hero-entry="actions"
+            data-motion-hero-actions
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Button href="#contact" size="lg" className="group">
+            <Button href="#contact" size="lg" className="group" data-motion-magnetic>
               Contact Me
               <FaArrowRight className="text-sm transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Button>
@@ -189,7 +193,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
               Available for opportunities
             </div>
 
-            <div className="hero-social-links flex flex-wrap items-center gap-3">
+            <div className="hero-social-links flex flex-wrap items-center gap-3" data-motion-hero-socials>
               {heroSocials.map((item) => {
                 const Icon = item.icon;
 
@@ -249,8 +253,8 @@ export default function Hero({ nextSectionRef }: HeroProps) {
               );
             })}
 
-            <div className="hero-photo-shell">
-              <div className="hero-photo-frame">
+            <div className="hero-photo-shell" data-motion-hero-photo>
+              <div className="hero-photo-frame" data-motion-hero-photo-frame>
                 <Image
                   src="/images/joydip-ghosh-profile.png?v=20260901"
                   alt="Joydip Ghosh"
@@ -261,6 +265,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
                   unoptimized
                   sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 78vw"
                   className="profile-image h-full w-full object-cover object-center"
+                  data-motion-hero-photo-image
                 />
               </div>
             </div>

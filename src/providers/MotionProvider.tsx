@@ -9,7 +9,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
   useGSAP(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
-    const { gsap, ScrollTrigger } = getGsap();
+    const { gsap, ScrollTrigger, SplitText } = getGsap();
     const cleanup: Array<() => void> = [];
 
     if (motion.navPill) {
@@ -137,6 +137,69 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
             })
           });
         });
+      }
+    }
+
+    if (motion.heroIntro) {
+      const hero = document.querySelector<HTMLElement>("[data-motion-hero]");
+      const heading = hero?.querySelector<HTMLElement>("[data-motion-hero-heading]");
+      const lede = hero?.querySelector<HTMLElement>("[data-motion-hero-lede]");
+      const actions = hero?.querySelector<HTMLElement>("[data-motion-hero-actions]");
+      const socials = hero?.querySelector<HTMLElement>("[data-motion-hero-socials]");
+      const photo = hero?.querySelector<HTMLElement>("[data-motion-hero-photo]");
+      const photoImage = hero?.querySelector<HTMLElement>("[data-motion-hero-photo-image]");
+      const chips = hero ? Array.from(hero.querySelectorAll<HTMLElement>(".hero-tech-card")) : [];
+      const availability = hero?.querySelector<HTMLElement>(".availability-indicator");
+      let split: InstanceType<typeof SplitText> | undefined;
+      let played = false;
+
+      const playHero = () => {
+        if (played || !hero || !heading) return;
+        played = true;
+        split = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
+        const timeline = gsap.timeline({ defaults: { overwrite: "auto" } });
+        timeline.from(split.lines, { yPercent: 118, rotation: 3, transformOrigin: "0% 100%", duration: 1.15, stagger: 0.13, ease: "power4.out" });
+        if (lede) timeline.from(lede, { y: 22, opacity: 0, duration: 0.7, ease: "power4.out" }, "<0.15");
+        if (actions) timeline.from(actions, { y: 18, opacity: 0, duration: 0.6, ease: "power4.out" }, "<0.08");
+        if (socials) timeline.from(socials.children, { y: 14, opacity: 0, duration: 0.5, stagger: 0.07, ease: "power4.out" }, "<0.1");
+        if (photo) timeline.from(photo, { clipPath: "inset(100% 0 0 0 round 1.5rem)", duration: 1.3, ease: "power4.inOut" }, "<0.05");
+        if (photoImage) timeline.from(photoImage, { scale: 1.35, duration: 1.7, ease: "power4.out" }, "<");
+        if (chips.length) timeline.from(chips, { scale: 0, duration: 0.6, stagger: 0.09, ease: "back.out(2.4)" }, "<0.2");
+        if (availability) {
+          gsap.to(availability, { scale: 3.4, opacity: 0, duration: 1.6, repeat: -1, ease: "power2.out" });
+        }
+      };
+
+      const ready = () => void document.fonts?.ready.then(playHero).catch(playHero);
+      window.addEventListener("portfolio:hero-ready", ready, { once: true });
+      const fallback = window.setTimeout(ready, 4200);
+      cleanup.push(() => {
+        window.removeEventListener("portfolio:hero-ready", ready);
+        window.clearTimeout(fallback);
+        split?.revert();
+      });
+    }
+
+    if (motion.aboutScrub) {
+      const about = document.querySelector<HTMLElement>("[data-motion-about]");
+      if (about) {
+        const eyebrow = about.querySelector<HTMLElement>("[data-motion-about-eyebrow]");
+        const heading = about.querySelector<HTMLElement>("[data-motion-about-heading]");
+        const copy = about.querySelector<HTMLElement>("[data-motion-about-copy]");
+        const features = Array.from(about.querySelectorAll<HTMLElement>("[data-motion-about-feature]"));
+        let copySplit: InstanceType<typeof SplitText> | undefined;
+        if (eyebrow) gsap.from(eyebrow, { scaleX: 0, transformOrigin: "50% 50%", duration: 1, ease: "power4.inOut", scrollTrigger: { trigger: eyebrow, start: "top 86%", toggleActions: "play none none reset" } });
+        if (heading) {
+          const headingSplit = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
+          cleanup.push(() => headingSplit.revert());
+          gsap.from(headingSplit.lines, { yPercent: 118, duration: 0.95, stagger: 0.11, ease: "power4.out", scrollTrigger: { trigger: heading, start: "top 86%", toggleActions: "play none none reset" } });
+        }
+        if (copy) {
+          copySplit = new SplitText(copy, { type: "words" });
+          gsap.fromTo(copySplit.words, { opacity: 0.14 }, { opacity: 1, duration: 1, stagger: 0.035, ease: "none", scrollTrigger: { trigger: copy, start: "top 82%", end: "bottom 52%", scrub: 0.6 } });
+        }
+        if (features.length) gsap.from(features, { y: 40, opacity: 0, duration: 0.7, stagger: 0.12, ease: "power4.out", scrollTrigger: { trigger: about, start: "top 72%", toggleActions: "play none none reset" } });
+        cleanup.push(() => copySplit?.revert());
       }
     }
 

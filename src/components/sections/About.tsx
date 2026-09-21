@@ -43,10 +43,10 @@ const capabilities = [
 
 export default function About() {
   return (
-    <section className="about-v2 relative overflow-hidden">
+    <section className="about-v2 relative overflow-hidden" data-motion-about>
       <AboutLinkedParticlesBackground />
       <div className="section-shell">
-        <Reveal amount={0.28} className="relative z-10 mb-8 flex justify-center">
+        <Reveal amount={0.28} className="relative z-10 mb-8 flex justify-center" data-motion-about-eyebrow>
           <Badge>ABOUT ME</Badge>
         </Reveal>
 
@@ -54,6 +54,7 @@ export default function About() {
         <Reveal stagger amount={0.28} className="relative z-10">
           <motion.h2
             variants={fadeUp}
+            data-motion-about-heading
             className="mx-auto text-center font-display text-[clamp(1.65rem,7vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:whitespace-nowrap sm:text-[clamp(0.9rem,3.15vw,3.1rem)] sm:leading-[1.02]"
           >
             <span>Passionate about building </span>
@@ -62,6 +63,7 @@ export default function About() {
 
           <motion.p
             variants={fadeUp}
+            data-motion-about-copy
             className="mx-auto mt-6 max-w-2xl text-center text-base leading-8 text-slate-300 sm:text-lg"
           >
             I&apos;m Joydip Ghosh, an AI Full Stack Developer focused on turning clear
@@ -75,13 +77,13 @@ export default function About() {
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}
             className="mt-8"
           >
-            <Card className="about-capability-card">
+            <Card className="about-capability-card" data-motion-about-features>
               <ul className="about-capability-list">
                 {capabilities.map((capability) => {
                   const Icon = capability.icon;
 
                   return (
-                    <li key={capability.title} className="about-capability-item">
+                    <li key={capability.title} className="about-capability-item" data-motion-about-feature>
                       <span className="about-capability-icon">
                         <Icon aria-hidden="true" />
                       </span>
