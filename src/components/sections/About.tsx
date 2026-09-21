@@ -1,17 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  FaCloudUploadAlt,
-  FaCode,
-  FaDownload,
-  FaLayerGroup,
-  FaServer
-} from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
-import AboutLinkedParticlesBackground from "@/components/animations/AboutLinkedParticlesBackground";
-import Badge from "@/components/ui/Badge";
-import Card from "@/components/ui/Card";
 import GradientText from "@/components/ui/GradientText";
 import { publicAssetUrl } from "@/lib/publicAssetUrl";
 
@@ -21,104 +13,116 @@ const resumeHref = publicAssetUrl("resume/Joydip-Ghosh-Resume.pdf");
 const capabilities = [
   {
     title: "MERN Stack Development",
-    description: "Full-stack application flows with MongoDB, Express, React, and Node.js.",
-    icon: FaLayerGroup
+    description: "Full-stack application flows with MongoDB, Express, React, and Node.js."
   },
   {
     title: "Next.js & TypeScript",
-    description: "Typed, component-led interfaces with scalable frontend architecture.",
-    icon: FaCode
+    description: "Typed, component-led interfaces with scalable frontend architecture."
   },
   {
     title: "REST API Development",
-    description: "Clean backend endpoints for practical product and dashboard needs.",
-    icon: FaServer
+    description: "Clean backend endpoints for practical product and dashboard needs."
   },
   {
     title: "Deployment & Optimization",
-    description: "Responsive delivery, performance awareness, and production-ready polish.",
-    icon: FaCloudUploadAlt
+    description: "Responsive delivery, performance awareness, and production-ready polish."
   }
 ];
 
 export default function About() {
   return (
-    <section className="about-v2 relative overflow-hidden">
-      <AboutLinkedParticlesBackground />
+    <section className="about-v2 relative overflow-hidden" data-motion-about>
       <div className="section-shell">
-        <Reveal amount={0.28} className="relative z-10 mb-8 flex justify-center">
-          <Badge>ABOUT ME</Badge>
+        <Reveal amount={0.28} className="relative z-10 mb-8 flex justify-start" data-motion-about-eyebrow>
+          <div className="about-reference-eyebrow">
+            <i className="about-reference-eyebrow__line" aria-hidden="true" />
+            <span data-motion-about-eyebrow-label>About me</span>
+          </div>
         </Reveal>
 
-        <div className="grid items-center">
-        <Reveal stagger amount={0.28} className="relative z-10">
+        <Reveal stagger amount={0.28} className="relative z-10 about-reference-layout">
           <motion.h2
             variants={fadeUp}
-            className="mx-auto text-center font-display text-[clamp(1.65rem,7vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:whitespace-nowrap sm:text-[clamp(0.9rem,3.15vw,3.1rem)] sm:leading-[1.02]"
+            data-motion-about-heading
+            className="section-heading about-reference-heading text-left"
           >
             <span>Passionate about building </span>
             <GradientText>Innovative Solutions.</GradientText>
           </motion.h2>
 
-          <motion.p
-            variants={fadeUp}
-            className="mx-auto mt-6 max-w-2xl text-center text-base leading-8 text-slate-300 sm:text-lg"
-          >
-            I&apos;m Joydip Ghosh, an AI Full Stack Developer focused on turning clear
-            ideas into responsive, maintainable web applications. My work
-            blends frontend polish with practical backend thinking across
-            React, Next.js, TypeScript, Node.js, MongoDB, WordPress, and SEO-aware
-            delivery.
-          </motion.p>
+          {/* Copy on the left, cover on the right from 860px; stacked below. */}
+          <div className="about-intro-row">
+            <motion.p
+              variants={fadeUp}
+              data-motion-about-copy
+              className="max-w-[21em] text-left text-[clamp(1.15rem,3vw,1.65rem)] leading-[1.28] text-primary"
+            >
+              I&apos;m Joydip Ghosh, an AI Full Stack Developer focused on turning clear
+              ideas into responsive, maintainable web applications. My work
+              blends frontend polish with practical backend thinking across
+              React, Next.js, TypeScript, Node.js, MongoDB, WordPress, and SEO-aware
+              delivery.
+            </motion.p>
+
+            {/*
+              * 16:9 cover. The wrapper owns the aspect ratio so the frame
+              * reserves its space before the file loads — without that the
+              * rows below jump once it arrives, and the pinned Projects
+              * stack further down re-measures against a stale height.
+              */}
+            <motion.figure variants={fadeUp} className="about-cover">
+              <Image
+                src="/images/about-cover.jpg"
+                alt="Joydip Ghosh at his desk in front of a code editor"
+                fill
+                sizes="(min-width: 860px) 26rem, 100vw"
+                className="about-cover__image"
+              />
+            </motion.figure>
+          </div>
 
           <motion.div
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}
-            className="mt-8"
+            className="mt-14"
           >
-            <Card className="about-capability-card">
-              <ul className="about-capability-list">
-                {capabilities.map((capability) => {
-                  const Icon = capability.icon;
-
-                  return (
-                    <li key={capability.title} className="about-capability-item">
-                      <span className="about-capability-icon">
-                        <Icon aria-hidden="true" />
-                      </span>
-                      <span className="about-capability-copy">
-                        <strong>{capability.title}</strong>
-                        <small>{capability.description}</small>
-                      </span>
-                    </li>
-                  );
-                })}
+              <ul className="about-capability-list" data-motion-about-features>
+                {capabilities.map((capability) => (
+                  <li key={capability.title} className="about-capability-item" data-motion-about-feature>
+                    <i className="about-capability-line" data-motion-about-line aria-hidden="true" />
+                    <h3 className="about-capability-title">{capability.title}</h3>
+                    <p className="about-capability-description">{capability.description}</p>
+                  </li>
+                ))}
               </ul>
-            </Card>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="mt-8 flex flex-wrap justify-center gap-3">
+          <motion.div variants={fadeUp} className="mt-10 flex flex-wrap justify-start gap-3">
             <a
               href={resumeHref}
               download="Joydip-Ghosh-Resume.pdf"
               className="about-resume-link"
               aria-label="Download Joydip Ghosh resume as a PDF"
               data-cursor="link"
+              data-motion-about-button
             >
-              <FaDownload aria-hidden="true" />
-              Download Resume
+              <span className="about-resume-link__fill" aria-hidden="true" />
+              <span className="about-resume-link__label">
+                <FaDownload aria-hidden="true" />
+                Download Resume
+              </span>
             </a>
             <a
               href="/resume"
               className="about-resume-link about-resume-link--secondary"
               aria-label="Preview Joydip Ghosh resume in the browser"
               data-cursor="link"
+              data-motion-about-button
             >
-              Preview resume
+              <span className="about-resume-link__fill" aria-hidden="true" />
+              <span className="about-resume-link__label">Preview resume</span>
             </a>
           </motion.div>
         </Reveal>
-
-        </div>
       </div>
     </section>
   );

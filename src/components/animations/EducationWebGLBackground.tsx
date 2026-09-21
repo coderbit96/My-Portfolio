@@ -65,8 +65,8 @@ export default function EducationWebGLBackground({ reducedMotion }: EducationWeb
           lightA: { value: lightA },
           lightB: { value: lightB },
           lightC: { value: lightC },
-          colorA: { value: new THREE.Color(0x22d3ee) },
-          colorB: { value: new THREE.Color(0x3b82f6) },
+          colorA: { value: new THREE.Color(0xffc21a) },
+          colorB: { value: new THREE.Color(0xffd469) },
           colorC: { value: new THREE.Color(0x22c55e) }
         },
         vertexShader: `

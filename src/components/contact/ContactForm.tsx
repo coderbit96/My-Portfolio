@@ -64,9 +64,9 @@ export default function ContactForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-3">
+    <form onSubmit={onSubmit} noValidate className="grid gap-3" data-motion-contact-form>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-2 text-sm font-semibold text-slate-200">
+        <label className="grid gap-2 text-sm font-semibold text-slate-200" data-motion-contact-field>
           Name
           <input
             {...register("name")}
@@ -82,7 +82,7 @@ export default function ContactForm() {
             </span>
           ) : null}
         </label>
-        <label className="grid gap-2 text-sm font-semibold text-slate-200">
+        <label className="grid gap-2 text-sm font-semibold text-slate-200" data-motion-contact-field>
           Email
           <input
             {...register("email")}
@@ -100,7 +100,7 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <label className="grid gap-2 text-sm font-semibold text-slate-200">
+      <label className="grid gap-2 text-sm font-semibold text-slate-200" data-motion-contact-field>
         Subject
         <input
           {...register("subject")}
@@ -116,7 +116,7 @@ export default function ContactForm() {
         ) : null}
       </label>
 
-      <label className="grid gap-2 text-sm font-semibold text-slate-200">
+      <label className="grid gap-2 text-sm font-semibold text-slate-200" data-motion-contact-field>
         Message
         <textarea
           {...register("message")}

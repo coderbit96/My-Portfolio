@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import type { ReactNode } from "react";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -8,10 +8,16 @@ import Analytics from "@/components/seo/Analytics";
 import { siteConfig } from "@/data/site";
 import { serializeJsonLd } from "@/lib/structuredData";
 
-const poppins = Poppins({
+/*
+ * Variable font: loading the wght axis as a range rather than fixed weights
+ * ships one file for every weight the site uses. The wdth axis comes with
+ * it, which is what lets display type condense via font-stretch.
+ */
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-poppins",
+  weight: "variable",
+  axes: ["wdth", "opsz"],
+  variable: "--font-bricolage",
   display: "swap"
 });
 
@@ -129,9 +135,10 @@ const structuredData = {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: siteConfig.author,
+      alternateName: ["joydip ghosh", "joydipghosh"],
       url: siteConfig.url,
       email: `mailto:${siteConfig.email}`,
-      image: `${siteConfig.url}/images/joydip-ghosh-profile.png`,
+      image: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
       description:
         "Joydip Ghosh is a Full Stack Developer in Kolkata, India, specialising in AI-enabled web applications.",
       jobTitle: "Full Stack Developer",
@@ -183,6 +190,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       name: siteConfig.name,
+      alternateName: ["Joydip Ghosh", "joydipghosh"],
       url: siteConfig.url,
       description: siteConfig.description,
       inLanguage: "en",
@@ -198,6 +206,7 @@ const structuredData = {
       "@id": `${siteConfig.url}/#profile`,
       url: siteConfig.url,
       name: "Joydip Ghosh | Full Stack Developer",
+      alternateName: ["joydip ghosh", "joydipghosh"],
       mainEntity: {
         "@id": `${siteConfig.url}/#person`
       },
@@ -233,7 +242,21 @@ const structuredData = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <body className={poppins.variable}>
+      <head>
+        {/*
+          * Applies the saved theme before first paint. Without it a visitor
+          * who chose light mode sees a flash of the dark default on every
+          * navigation, because the markup ships data-theme="dark" and React
+          * only corrects it after hydration.
+          */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}'
+          }}
+        />
+      </head>
+      <body className={bricolage.variable}>
         {/*
           * Plain <script> rather than next/script: JSON-LD is inert data
           * that only needs to be present in the markup for crawlers. React

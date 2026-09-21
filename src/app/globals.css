@@ -14,34 +14,7 @@
  */
 :root {
   color-scheme: dark;
-  --font-display: var(--font-poppins);
-  --bg: #0f172a;
-  --surface: #0f172a;
-  --surface-raised: #0f172a;
-  --text: #f4f4f4;
-  --muted: #64748b;
-  --border: rgba(34, 211, 238, 0.32);
-  --blue: #22d3ee;
-  --blue-light: #64748b;
-  --yellow: #f4f4f4;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f4f4f4;
-  --surface: #f4f4f4;
-  --surface-raised: #f4f4f4;
-  --text: #0f172a;
-  /*
-   * The cool gray and cyan palette tokens work as decorative accents on a
-   * dark surface, but neither has enough contrast for body copy on the
-   * near-white light surface.  Use navy for readable light-theme text.
-   */
-  --muted: #0f172a;
-  --border: #0f172a;
-  --blue: #0f172a;
-  --blue-light: #0f172a;
-  --yellow: #0f172a;
+  --font-display: var(--font-bricolage);
 }
 
 /*
@@ -54,20 +27,50 @@
   color-scheme: dark;
 
   --background: #080B10;
-  --section: #0D121A;
-  --card: #131A24;
-  --card-elevated: #18212D;
-  --border: #222C3A;
+  --section: #0B1017;
+  --card: #0F151E;
+  --card-elevated: #141B26;
+  --border: rgba(238, 241, 246, 0.11);
 
-  --text-primary: #F5F7FA;
-  --text-secondary: #9AA6B5;
-  --text-muted: #697586;
+  --text-primary: #EEF1F6;
+  --text-secondary: #97A3B6;
+  /* Lightened from the original muted grey, which fell to 4.3:1 on the
+     raised card surface and missed AA. */
+  --text-muted: #7C8A9C;
 
-  --brand-blue: #3B82F6;
-  --accent-cyan: #22D3EE;
-  --accent-purple: #8B5CF6;
-  --success: #22C55E;
-  --brand-gradient: linear-gradient(135deg, #3B82F6 0%, #22D3EE 50%, #8B5CF6 100%);
+  /*
+   * Single accent. The yellow is identical in both themes and always
+   * carries dark navy labels; only `--accent-text`, used where the yellow
+   * itself becomes text, deepens on light to stay readable.
+   */
+  --yellow-accent: #FFC21A;
+  --yellow-ink: #0B1220;
+  --accent-text: #FFC21A;
+
+  /*
+   * Fixed light/dark values that do NOT flip with the theme. Some surfaces
+   * stay dark navy in both modes (the nav, project visuals, `.dark-surface`),
+   * so text on them must stay near-white — `--text-primary` would invert to
+   * navy on light and disappear.
+   */
+  --on-dark: #EEF1F6;
+  --on-dark-muted: #97A3B6;
+
+  /* Success used as text. The bright mint reads well on dark but is only
+     1.6:1 on the light surface, so light mode uses a deep green. */
+  --success-text: #3DDC97;
+
+  /* RGB channels so rgb()/color-mix can build the many translucent
+     borders, glows and fills from the one accent value. */
+  --accent-rgb: 255, 194, 26;
+
+  --brand-blue: #FFC21A;
+  --accent-cyan: #FFC21A;
+  --accent-purple: #FFC21A;
+  --success: #3DDC97;
+  /* Warm gold sweep for accent words in headings: deeper amber at the
+     edges, brighter in the middle, so long phrases keep some movement. */
+  --brand-gradient: linear-gradient(100deg, #F5A623 0%, #FFD469 42%, #FFC21A 100%);
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -77,7 +80,7 @@
   --section-padding: clamp(5rem, 10vw, 8.5rem);
   --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
   --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.34);
-  --shadow-focus: 0 0 0 4px rgba(59, 130, 246, 0.18);
+  --shadow-focus: 0 0 0 4px rgba(255, 194, 26, 0.24);
 
   --bg: var(--background);
   --surface: var(--section);
@@ -86,24 +89,38 @@
   --muted: var(--text-secondary);
   --blue: var(--brand-blue);
   --blue-light: var(--accent-cyan);
-  --yellow: var(--text-primary);
+  --yellow: var(--yellow-accent);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f6f8fc;
-  --section: #edf2f7;
-  --card: #ffffff;
-  --card-elevated: #ffffff;
-  --border: #d8e0ea;
+  --background: #F2F5F9;
+  --section: #E9EEF5;
+  --card: #FFFFFF;
+  --card-elevated: #FFFFFF;
+  --border: rgba(11, 18, 32, 0.14);
 
-  --text-primary: #172033;
-  --text-secondary: #526174;
-  --text-muted: #728096;
+  --text-primary: #0B1220;
+  --text-secondary: #526074;
+  /* Darkened from the original muted grey, which only reached 4.0:1 on the
+     light page and failed AA. */
+  --text-muted: #5E6C80;
 
-  --shadow-soft: 0 10px 30px rgba(20, 32, 51, 0.1);
-  --shadow-card: 0 18px 50px rgba(20, 32, 51, 0.15);
-  --shadow-focus: 0 0 0 4px rgba(59, 130, 246, 0.18);
+  /*
+   * The yellow itself is unchanged so buttons and marks look identical in
+   * both themes. Only yellow-as-text deepens to amber: #FFC21A on white is
+   * about 1.5:1 and unreadable, while #8A5300 clears AA.
+   */
+  --accent-text: #8A5300;
+  --success-text: #0E6B45;
+
+  /* The bright gold gradient is only ~1.5:1 on white, so accent words in
+     headings use a deep amber sweep on light instead. */
+  --brand-gradient: linear-gradient(100deg, #7A4A00 0%, #9A5E00 42%, #855100 100%);
+
+  --shadow-soft: 0 10px 30px rgba(11, 18, 32, 0.1);
+  --shadow-card: 0 18px 50px rgba(11, 18, 32, 0.15);
+  --shadow-focus: 0 0 0 4px rgba(255, 194, 26, 0.28);
 
   --bg: var(--background);
   --surface: var(--section);
@@ -112,7 +129,7 @@
   --muted: var(--text-secondary);
   --blue: var(--brand-blue);
   --blue-light: var(--accent-cyan);
-  --yellow: var(--text-primary);
+  --yellow: var(--yellow-accent);
 }
 
 /*
@@ -161,13 +178,222 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: background-color 240ms ease, color 240ms ease;
+}
+
+/*
+ * Bricolage is a variable font with a width axis. Condensing the display
+ * sizes is what gives headings their tight, editorial set; body copy stays
+ * at full width so it keeps its normal reading rhythm.
+ */
+h1,
+h2,
+h3,
+.font-display {
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
 }
 
 body::selection {
   background: var(--yellow);
   color: var(--bg);
+}
+
+.motion-section-glow {
+  position: fixed;
+  z-index: 0;
+  top: 20%;
+  left: 50%;
+  width: min(52rem, 92vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--motion-glow, var(--brand-blue)) 18%, transparent), transparent 68%);
+  filter: blur(24px);
+}
+
+.motion-nav-pill {
+  position: absolute;
+  z-index: 0;
+  top: 0.2rem;
+  left: 0;
+  height: calc(100% - 0.4rem);
+  border-radius: var(--radius-md);
+  background: rgba(var(--accent-rgb), 0.12);
+  pointer-events: none;
+}
+
+[data-motion-nav-link] {
+  z-index: 1;
+}
+
+.motion-equalizer { display: inline-flex; height: 0.75rem; align-items: end; gap: 2px; }
+.motion-equalizer i { width: 2px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; }
+.motion-skills-marquee { width: 100%; margin-top: -0.5rem; overflow: hidden; color: #32cd32; font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; white-space: nowrap; }
+.motion-skills-marquee__track { width: max-content; padding-inline: 1.5rem; will-change: transform; }
+.motion-back-to-top-ring { width: 1rem; height: 1rem; transform: rotate(-90deg); }
+.motion-back-to-top-ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.motion-footer-name { pointer-events: none; margin: -1.5rem 0 0; padding: 0 1rem; color: color-mix(in srgb, var(--accent-cyan) 12%, transparent); font-size: clamp(2rem, 7vw, 5.5rem); font-weight: 800; line-height: .68; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+
+/* About section: reference-inspired editorial feature rows, using the existing palette. */
+.about-reference-layout { max-width: 43rem; }
+.about-reference-eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--text-secondary); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.about-reference-eyebrow__line { display: block; width: 2.5rem; height: 1px; background: var(--accent-cyan); }
+
+/* Intro copy and the cover image sit side by side on desktop. */
+.about-intro-row {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+/* Cover beside the intro copy, matching the source image's 3:2 so nothing
+   is cropped. aspect-ratio reserves the box up front, so nothing below
+   shifts as the image loads. */
+.about-cover {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+@media (min-width: 860px) {
+  .about-intro-row {
+    /* Copy keeps the wider column; the image stays deliberately small. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    align-items: start;
+  }
+
+  .about-cover {
+    /* Nudged down so its top edge lines up with the copy's first line
+       rather than its bounding box. */
+    margin-top: 0.4rem;
+  }
+}
+
+.about-cover__image {
+  object-fit: cover;
+  object-position: center;
+}
+/* Editorial feature rows: a single stacked list of hairline-separated rows.
+   These are the only rules for the list, so nothing later can reintroduce the
+   old two-up card grid. */
+/* Heading sets on a single full-width line from 860px up; below that it wraps
+   naturally rather than shrinking to stay on one line. */
+/*
+ * One heading style for every section. Sections previously each set their
+ * own size, weight and tracking, so they never read as the same element;
+ * this is the single spec they all share. `.about-reference-heading` is
+ * kept as an alias so the About markup keeps working.
+ */
+.section-heading,
+.about-reference-heading {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 7vw, 2.6rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@media (min-width: 860px) {
+  .section-heading,
+  .about-reference-heading {
+    font-size: clamp(2.1rem, 4.35vw, 3.35rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+}
+
+/* Only About's heading is short enough to guarantee a single line at every
+   width; the rest wrap rather than shrink. */
+@media (min-width: 860px) {
+  .about-reference-heading {
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
+
+.about-capability-list { display: block; }
+
+.about-capability-item {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.6rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 200ms ease;
+}
+
+.about-capability-item:last-child { border-bottom: 1px solid var(--border); }
+
+.about-capability-item::before {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-cyan) 9%, transparent), transparent 52%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.about-capability-item:hover::before { opacity: 1; }
+
+.about-capability-line { position: absolute; top: -1px; right: 0; left: 0; height: 1px; background: var(--border); }
+.about-capability-item:last-child .about-capability-line { display: none; }
+
+.about-capability-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  transition: color 200ms ease;
+}
+
+.about-capability-item:hover .about-capability-title { color: var(--accent-text); }
+
+.about-capability-description {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) { .about-capability-item { padding-block: 1.25rem; } }
+
+/* From 860px each row reads as two editorial columns: title left, copy right. */
+@media (min-width: 860px) {
+  .about-reference-layout { max-width: 62rem; }
+
+  .about-capability-item {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 0 3rem;
+    padding-block: 1.55rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .motion-section-glow {
+    display: none;
+  }
 }
 
 .premium-loader {
@@ -185,7 +411,7 @@ body::selection {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.12), transparent 28rem),
+    radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.12), transparent 28rem),
     var(--background);
 }
 
@@ -210,11 +436,11 @@ body::selection {
   width: clamp(10rem, 26vw, 22rem);
   aspect-ratio: 1;
   translate: -50% -50%;
-  border: 3px solid #22d3ee;
+  border: 3px solid var(--yellow-accent);
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgba(8, 11, 16, 0.92) 0 51%, rgba(34, 211, 238, 0.16) 57%, rgba(34, 211, 238, 0.78) 63%, rgba(59, 130, 246, 0.9) 67%, rgba(34, 211, 238, 0.4) 72%, transparent 78%);
-  box-shadow: inset 0 0 1.5rem rgba(34, 211, 238, 0.5), 0 0 0.75rem rgba(34, 211, 238, 1), 0 0 2.5rem rgba(59, 130, 246, 0.85), 0 0 6rem rgba(34, 211, 238, 0.38);
+    radial-gradient(circle, rgba(8, 11, 16, 0.92) 0 51%, rgba(var(--accent-rgb), 0.16) 57%, rgba(var(--accent-rgb), 0.78) 63%, rgba(var(--accent-rgb), 0.9) 67%, rgba(var(--accent-rgb), 0.4) 72%, transparent 78%);
+  box-shadow: inset 0 0 1.5rem rgba(var(--accent-rgb), 0.5), 0 0 0.75rem rgba(var(--accent-rgb), 1), 0 0 2.5rem rgba(var(--accent-rgb), 0.85), 0 0 6rem rgba(var(--accent-rgb), 0.38);
   will-change: transform, opacity;
 }
 
@@ -229,13 +455,13 @@ body::selection {
 .premium-loader__portal::before {
   inset: 0.55rem;
   border: 1px solid rgba(125, 211, 252, 0.94);
-  box-shadow: inset 0 0 1rem rgba(34, 211, 238, 0.42), 0 0 1rem rgba(34, 211, 238, 0.6);
+  box-shadow: inset 0 0 1rem rgba(var(--accent-rgb), 0.42), 0 0 1rem rgba(var(--accent-rgb), 0.6);
 }
 
 .premium-loader__portal::after {
   inset: -0.55rem;
-  border: 1px solid rgba(59, 130, 246, 0.72);
-  box-shadow: 0 0 1.25rem rgba(59, 130, 246, 0.56);
+  border: 1px solid rgba(var(--accent-rgb), 0.72);
+  box-shadow: 0 0 1.25rem rgba(var(--accent-rgb), 0.56);
 }
 
 .premium-loader__content {
@@ -255,7 +481,7 @@ body::selection {
   align-items: center;
   margin: 0;
   color: var(--text-primary);
-  font-family: var(--font-display, var(--font-poppins), sans-serif);
+  font-family: var(--font-display, var(--font-bricolage), sans-serif);
   font-weight: 700;
   line-height: 1;
   text-shadow: none;
@@ -271,10 +497,9 @@ body::selection {
 }
 
 .premium-loader__word {
-  background: linear-gradient(135deg, #bbf7d0 0%, #4ade80 35%, var(--success) 58%, #2dd4bf 82%, var(--accent-cyan) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Flat green rather than a gradient: the sweep ran green into yellow and
+     gold, so only the first half of the name read as green. */
+  color: var(--success);
   min-width: 6.5ch;
   margin-top: 1.25rem;
   font-size: clamp(1.5rem, 6vw, 4.5rem);
@@ -287,8 +512,9 @@ body::selection {
   width: 0.08em;
   height: 0.92em;
   margin-left: 0.14em;
-  background: linear-gradient(180deg, #bbf7d0, var(--success), #2dd4bf);
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.8), 0 0 28px rgba(34, 197, 94, 0.58);
+  /* Flat green to match the name it sits beside. */
+  background: var(--success);
+  box-shadow: 0 0 12px rgba(61, 220, 151, 0.8), 0 0 28px rgba(61, 220, 151, 0.58);
   animation: loader-cursor 700ms steps(1, end) infinite;
 }
 
@@ -395,7 +621,7 @@ main > section:not(#home)::before {
   right: max(12px, 5vw);
   height: 1px;
   background: var(--border);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.16);
   opacity: 0.72;
 }
 
@@ -468,7 +694,7 @@ svg {
 .glass {
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: 0 14px 32px rgba(34, 211, 238, 0.2);
+  box-shadow: 0 14px 32px rgba(var(--accent-rgb), 0.2);
 }
 
 .bg-panel {
@@ -505,7 +731,7 @@ svg {
 
 .dynamic-hover-card:hover {
   border-color: var(--blue-light);
-  box-shadow: 0 18px 36px rgba(34, 211, 238, 0.24);
+  box-shadow: 0 18px 36px rgba(var(--accent-rgb), 0.24);
 }
 
 .dynamic-hover-card:hover::before {
@@ -530,7 +756,7 @@ svg {
 }
 
 .role-typewriter {
-  color: #22d3ee;
+  color: var(--accent-text);
 }
 
 .cinematic-hero {
@@ -549,7 +775,7 @@ svg {
 }
 
 :root[data-theme="light"] .cinematic-hero::after {
-  background: #0f172a;
+  background: var(--yellow-ink);
   opacity: calc(var(--cinematic-depth) * 0.1);
 }
 
@@ -563,7 +789,7 @@ svg {
   overflow: hidden;
   border: 1px solid var(--yellow);
   background: var(--blue);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.28);
   color: var(--yellow);
 }
 
@@ -582,23 +808,35 @@ svg {
 
 :root[data-theme="light"] .tricolor-nav {
   border-color: var(--blue) !important;
-  background-color: #0f172a !important;
-  color: #f4f4f4 !important;
+  background-color: var(--yellow-ink) !important;
+  color: var(--on-dark) !important;
 }
 
 :root[data-theme="light"] .tricolor-nav::after {
-  background: #22d3ee;
+  background: var(--yellow-accent);
+}
+
+/*
+ * Section headings are written as `text-white` plus a gradient accent span.
+ * On light that plain half would be white-on-white, so map it to the theme
+ * text colour — scoped to headings so it cannot affect the deliberately
+ * dark surfaces handled above.
+ */
+:root[data-theme="light"] h1[class*="text-white"],
+:root[data-theme="light"] h2[class*="text-white"],
+:root[data-theme="light"] h3[class*="text-white"] {
+  color: var(--text-primary);
 }
 
 :root[data-theme="light"] .tricolor-nav [class*="text-slate"],
 :root[data-theme="light"] .tricolor-nav [class*="text-white"] {
-  color: #f4f4f4 !important;
+  color: var(--on-dark) !important;
 }
 
 :root[data-theme="light"] .tricolor-nav .tricolor-badge {
-  border-color: #f4f4f4;
-  background-color: #22d3ee;
-  color: #0f172a;
+  border-color: var(--on-dark);
+  background-color: var(--accent-text);
+  color: var(--yellow-ink);
 }
 
 /*
@@ -628,7 +866,7 @@ svg {
 :root[data-theme="light"] .project-visual [class*="text-mintGlow"],
 :root[data-theme="light"] .project-visual [class*="text-roseGlow"],
 :root[data-theme="light"] .project-visual [class*="text-goldGlow"] {
-  color: #f4f4f4 !important;
+  color: var(--on-dark) !important;
 }
 
 :root[data-theme="light"] .dark-surface,
@@ -637,8 +875,8 @@ svg {
 :root[data-theme="light"] .dark-surface.bg-ink\/70,
 :root[data-theme="light"] .dark-surface.bg-ink\/90,
 :root[data-theme="light"] .dark-surface.bg-ink\/95 {
-  background-color: #0f172a !important;
-  color: #f4f4f4 !important;
+  background-color: var(--yellow-ink) !important;
+  color: var(--on-dark) !important;
 }
 
 :root[data-theme="light"] .dark-surface .bg-ink,
@@ -646,19 +884,19 @@ svg {
 :root[data-theme="light"] .dark-surface .bg-ink\/70,
 :root[data-theme="light"] .dark-surface .bg-ink\/90,
 :root[data-theme="light"] .dark-surface .bg-ink\/95 {
-  background-color: #0f172a !important;
+  background-color: var(--yellow-ink) !important;
 }
 
 :root[data-theme="light"] .dark-surface[class*="text-slate"],
 :root[data-theme="light"] .dark-surface[class*="text-white"],
 :root[data-theme="light"] .dark-surface [class*="text-slate"],
 :root[data-theme="light"] .dark-surface [class*="text-white"] {
-  color: #f4f4f4 !important;
+  color: var(--on-dark) !important;
 }
 
 :root[data-theme="light"] .dark-surface .text-ink,
 :root[data-theme="light"] .dark-surface.text-ink {
-  color: #0f172a !important;
+  color: var(--yellow-ink) !important;
 }
 
 :root[data-theme="light"] .dark-surface [class*="border-white"],
@@ -667,7 +905,7 @@ svg {
 :root[data-theme="light"] .dark-surface [class*="border-mintGlow"],
 :root[data-theme="light"] .dark-surface [class*="border-roseGlow"],
 :root[data-theme="light"] .dark-surface [class*="border-goldGlow"] {
-  border-color: #22d3ee !important;
+  border-color: var(--accent-text) !important;
 }
 
 .section-shell {
@@ -712,7 +950,7 @@ svg {
 
 .project-card:hover {
   border-color: var(--blue-light) !important;
-  box-shadow: 0 22px 42px rgba(34, 211, 238, 0.32) !important;
+  box-shadow: 0 22px 42px rgba(var(--accent-rgb), 0.32) !important;
 }
 
 .project-visual__overlay {
@@ -808,20 +1046,22 @@ svg {
   border-color: var(--border) !important;
 }
 
+/* The accent fill is the same yellow in both themes, and always carries
+   dark ink labels. */
 :root[data-theme="light"] .bg-goldGlow {
-  background-color: #0f172a !important;
+  background-color: var(--yellow-accent) !important;
 }
 
 :root[data-theme="light"] .bg-goldGlow.text-ink {
-  color: #f4f4f4 !important;
+  color: var(--yellow-ink) !important;
 }
 
 :root[data-theme="light"] .tech-hover-card svg {
-  color: #0f172a !important;
+  color: var(--yellow-ink) !important;
 }
 
 [class*="shadow-"] {
-  box-shadow: 0 12px 28px rgba(34, 211, 238, 0.22) !important;
+  box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.22) !important;
 }
 
 .bg-ink,
@@ -864,7 +1104,7 @@ textarea,
 @media (hover: none), (pointer: coarse) {
   .project-card:hover {
     border-color: var(--border) !important;
-    box-shadow: 0 12px 28px rgba(34, 211, 238, 0.22) !important;
+    box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.22) !important;
   }
 }
 
@@ -925,7 +1165,7 @@ textarea,
 .card-v2:hover,
 .dynamic-hover-card:hover,
 .project-card:hover {
-  border-color: rgba(59, 130, 246, 0.55) !important;
+  border-color: rgba(var(--accent-rgb), 0.55) !important;
   box-shadow: var(--shadow-card) !important;
 }
 
@@ -935,8 +1175,8 @@ textarea,
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(59, 130, 246, 0.36);
-  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.36);
+  background: rgba(var(--accent-rgb), 0.1);
   padding: 0.42rem 0.85rem;
   color: var(--text-primary);
   font-size: 0.8rem;
@@ -945,8 +1185,8 @@ textarea,
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow:
-    0 0 10px rgba(37, 99, 235, 0.24),
-    0 0 22px rgba(34, 211, 238, 0.1);
+    0 0 10px rgba(var(--accent-rgb), 0.24),
+    0 0 22px rgba(var(--accent-rgb), 0.1);
   animation: section-badge-glow 2.6s ease-in-out infinite;
 }
 
@@ -954,14 +1194,14 @@ textarea,
   0%,
   100% {
     box-shadow:
-      0 0 9px rgba(37, 99, 235, 0.18),
-      0 0 18px rgba(34, 211, 238, 0.07);
+      0 0 9px rgba(var(--accent-rgb), 0.18),
+      0 0 18px rgba(var(--accent-rgb), 0.07);
   }
 
   50% {
     box-shadow:
-      0 0 15px rgba(59, 130, 246, 0.48),
-      0 0 30px rgba(34, 211, 238, 0.24);
+      0 0 15px rgba(var(--accent-rgb), 0.48),
+      0 0 30px rgba(var(--accent-rgb), 0.24);
   }
 }
 
@@ -972,7 +1212,7 @@ textarea,
   justify-content: center;
   gap: 0.625rem;
   border-radius: var(--radius-md) !important;
-  border: 1px solid rgba(59, 130, 246, 0.52) !important;
+  border: 1px solid rgba(var(--accent-rgb), 0.52) !important;
   padding-inline: 1rem;
   color: var(--text-primary) !important;
   font-weight: 600;
@@ -986,13 +1226,16 @@ textarea,
     box-shadow 180ms ease;
 }
 
+/* Solid accent fill, so the label is dark ink in both themes — white on
+   yellow is about 1.9:1 and fails badly. */
 .btn-v2--primary,
 .magnetic-target {
-  background: var(--brand-blue) !important;
+  background: var(--yellow-accent) !important;
+  color: var(--yellow-ink) !important;
 }
 
 .btn-v2--secondary {
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .btn-v2--ghost {
@@ -1002,7 +1245,7 @@ textarea,
 
 .btn-v2:hover,
 .magnetic-target:hover {
-  border-color: rgba(34, 211, 238, 0.62) !important;
+  border-color: rgba(var(--accent-rgb), 0.62) !important;
   box-shadow: var(--shadow-focus) !important;
   transform: translate(var(--magnetic-x, 0px), var(--magnetic-y, 0px)) translateY(-1px) scale(var(--magnetic-scale, 1));
 }
@@ -1026,11 +1269,11 @@ textarea,
 .role-typewriter,
 [class*="text-cyanGlow"],
 [class*="text-goldGlow"] {
-  color: var(--brand-blue) !important;
+  color: var(--accent-text) !important;
 }
 
 [class*="text-mintGlow"] {
-  color: var(--success) !important;
+  color: var(--success-text) !important;
 }
 
 [class*="text-roseGlow"] {
@@ -1096,12 +1339,12 @@ textarea,
 }
 
 .tricolor-nav::after {
-  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.8), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.8), transparent);
 }
 
 .tricolor-badge {
-  border-color: rgba(59, 130, 246, 0.42) !important;
-  background: rgba(59, 130, 246, 0.12) !important;
+  border-color: rgba(var(--accent-rgb), 0.42) !important;
+  background: rgba(var(--accent-rgb), 0.12) !important;
   color: var(--text-primary) !important;
   box-shadow: none !important;
 }
@@ -1111,7 +1354,7 @@ textarea,
 }
 
 .dynamic-hover-card::after {
-  border-color: rgba(59, 130, 246, 0.4);
+  border-color: rgba(var(--accent-rgb), 0.4);
 }
 
 input,
@@ -1164,9 +1407,9 @@ a:focus-visible {
 }
 
 .brand-mark {
-  border: 1px solid rgba(59, 130, 246, 0.48);
+  border: 1px solid rgba(var(--accent-rgb), 0.48);
   background:
-    linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(34, 211, 238, 0.08)),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.08)),
     rgba(19, 26, 36, 0.68);
   color: var(--text-primary);
 }
@@ -1179,7 +1422,7 @@ a:focus-visible {
   align-items: center;
   border-radius: var(--radius-md);
   padding-inline: 0.95rem;
-  color: #f8fafc;
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1193,7 +1436,7 @@ a:focus-visible {
   z-index: -1;
   inset: -0.35rem;
   border-radius: inherit;
-  background: radial-gradient(circle at 50% 48%, rgba(34, 211, 238, 0.3), transparent 68%);
+  background: radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.3), transparent 68%);
   filter: blur(9px);
   opacity: 0;
   transform: scale(0.86);
@@ -1218,15 +1461,15 @@ a:focus-visible {
 
 .navbar-link:hover,
 .navbar-link:focus-visible {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(34, 211, 238, 0.13));
-  color: var(--accent-cyan);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 0 16px rgba(34, 211, 238, 0.25), 0 0 30px rgba(59, 130, 246, 0.16);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.13));
+  color: var(--accent-text);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22), 0 0 16px rgba(var(--accent-rgb), 0.25), 0 0 30px rgba(var(--accent-rgb), 0.16);
 }
 
 .navbar-link--active {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(34, 211, 238, 0.13));
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.13));
   color: var(--text-primary);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 0 16px rgba(34, 211, 238, 0.25), 0 0 30px rgba(59, 130, 246, 0.16);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22), 0 0 16px rgba(var(--accent-rgb), 0.25), 0 0 30px rgba(var(--accent-rgb), 0.16);
 }
 
 .navbar-link:hover::before,
@@ -1247,9 +1490,9 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(59, 130, 246, 0.56);
+  border: 1px solid rgba(var(--accent-rgb), 0.56);
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--text-primary);
   font-size: 0.82rem;
   font-weight: 600;
@@ -1264,18 +1507,18 @@ a:focus-visible {
   height: 2.5rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(59, 130, 246, 0.48);
+  border: 1px solid rgba(var(--accent-rgb), 0.48);
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.1);
-  color: var(--accent-cyan) !important;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text) !important;
   font-size: 1rem;
   transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  border-color: rgba(34, 211, 238, 0.74);
-  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.74);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--text-primary) !important;
   transform: translateY(-1px) rotate(8deg);
 }
@@ -1297,8 +1540,8 @@ a:focus-visible {
 .navbar-cv-link:focus-visible,
 .mobile-navbar-cv:hover,
 .mobile-navbar-cv:focus-visible {
-  border-color: rgba(34, 211, 238, 0.62);
-  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(var(--accent-rgb), 0.62);
+  background: rgba(var(--accent-rgb), 0.2);
   transform: translate(var(--magnetic-x, 0px), var(--magnetic-y, 0px)) translateY(-1px);
 }
 
@@ -1311,8 +1554,8 @@ a:focus-visible {
 
 .navbar-menu-button:hover,
 .navbar-menu-button:focus-visible {
-  border-color: rgba(34, 211, 238, 0.6);
-  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.14);
 }
 
 .mobile-navbar-panel {
@@ -1332,7 +1575,7 @@ a:focus-visible {
   display: grid;
   width: min(22rem, calc(100vw - 2rem));
   gap: 0.6rem;
-  border: 1px solid rgba(34, 211, 238, 0.44);
+  border: 1px solid rgba(var(--accent-rgb), 0.44);
   border-radius: var(--radius-lg);
   background: var(--section);
   padding: 1rem;
@@ -1356,7 +1599,7 @@ a:focus-visible {
 
 .pwa-install-close:hover,
 .pwa-install-close:focus-visible {
-  background: rgba(34, 211, 238, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
   outline: none;
 }
@@ -1369,7 +1612,7 @@ a:focus-visible {
 .pwa-install-title {
   color: var(--text-primary);
   font-size: 0.95rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .pwa-install-copy {
@@ -1384,18 +1627,18 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(34, 211, 238, 0.62);
+  border: 1px solid rgba(var(--accent-rgb), 0.62);
   border-radius: var(--radius-md);
-  background: rgba(34, 211, 238, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 800;
   box-shadow: var(--shadow-card);
 }
 
 .pwa-install-instructions {
   margin: 0;
-  border: 1px solid rgba(59, 130, 246, 0.38);
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
   border-radius: var(--radius-md);
   background: var(--section);
   padding: 0.65rem 0.75rem;
@@ -1444,17 +1687,17 @@ a:focus-visible {
 
 .mobile-navbar-link:hover,
 .mobile-navbar-link:focus-visible {
-  border-color: rgba(59, 130, 246, 0.34);
-  background: rgba(59, 130, 246, 0.1);
-  color: var(--accent-cyan);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+  border-color: rgba(var(--accent-rgb), 0.34);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.18);
 }
 
 .mobile-navbar-link--active {
-  border-color: rgba(59, 130, 246, 0.34);
-  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.34);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.18);
 }
 
 .mobile-navbar-cv {
@@ -1464,8 +1707,8 @@ a:focus-visible {
 
 .hero-v2 {
   background:
-    radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.12), transparent 32rem),
-    radial-gradient(circle at 82% 26%, rgba(139, 92, 246, 0.1), transparent 30rem),
+    radial-gradient(circle at 18% 18%, rgba(var(--accent-rgb), 0.12), transparent 32rem),
+    radial-gradient(circle at 82% 26%, rgba(var(--accent-rgb), 0.1), transparent 30rem),
     var(--background);
 }
 
@@ -1501,8 +1744,8 @@ a:focus-visible {
   background:
     radial-gradient(
       circle 420px at var(--hero-spotlight-x, 50%) var(--hero-spotlight-y, 42%),
-      rgba(59, 130, 246, 0.12),
-      rgba(34, 211, 238, 0.045) 36%,
+      rgba(var(--accent-rgb), 0.12),
+      rgba(var(--accent-rgb), 0.045) 36%,
       transparent 68%
     );
   opacity: 0.82;
@@ -1531,8 +1774,8 @@ a:focus-visible {
 .hero-description {
   color: var(--text-primary) !important;
   text-shadow:
-    0 0 12px rgba(34, 211, 238, 0.24),
-    0 0 28px rgba(59, 130, 246, 0.14);
+    0 0 12px rgba(var(--accent-rgb), 0.24),
+    0 0 28px rgba(var(--accent-rgb), 0.14);
 }
 
 /* Override the shared muted slate colour for the availability label. */
@@ -1581,7 +1824,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   min-height: 0;
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9rem;
   font-weight: 750;
@@ -1594,13 +1837,13 @@ a:focus-visible {
 @keyframes hero-role-glow {
   0%,
   100% {
-    text-shadow: 0 0 7px rgba(34, 211, 238, 0.38);
+    text-shadow: 0 0 7px rgba(var(--accent-rgb), 0.38);
   }
 
   50% {
     text-shadow:
-      0 0 11px rgba(34, 211, 238, 0.7),
-      0 0 22px rgba(59, 130, 246, 0.38);
+      0 0 11px rgba(var(--accent-rgb), 0.7),
+      0 0 22px rgba(var(--accent-rgb), 0.38);
   }
 }
 
@@ -1616,7 +1859,7 @@ a:focus-visible {
   color: var(--text-primary);
   font-weight: 700;
   box-shadow:
-    0 0 10px rgba(34, 211, 238, 0.24),
+    0 0 10px rgba(var(--accent-rgb), 0.24),
     0 0 20px rgba(74, 222, 128, 0.14);
   animation: footer-social-glow 2.2s ease-in-out infinite;
   transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
@@ -1628,7 +1871,7 @@ a:focus-visible {
   background: rgba(74, 222, 128, 0.12);
   color: var(--text-primary);
   box-shadow:
-    0 0 14px rgba(34, 211, 238, 0.5),
+    0 0 14px rgba(var(--accent-rgb), 0.5),
     0 0 30px rgba(74, 222, 128, 0.42);
   transform: translateY(-1px);
 }
@@ -1648,8 +1891,8 @@ a:focus-visible {
   inset: 12%;
   border-radius: 999px;
   background:
-    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.16), transparent 62%),
-    linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+    radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.16), transparent 62%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.08));
   filter: blur(4px);
 }
 
@@ -1661,9 +1904,9 @@ a:focus-visible {
 
 .hero-orbit-ring--outer {
   inset: 4%;
-  border: 1px solid rgba(59, 130, 246, 0.24);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
   background:
-    conic-gradient(from 90deg, transparent 0deg, rgba(59, 130, 246, 0.7) 26deg, transparent 60deg, transparent 210deg, rgba(34, 211, 238, 0.5) 236deg, transparent 275deg);
+    conic-gradient(from 90deg, transparent 0deg, rgba(var(--accent-rgb), 0.7) 26deg, transparent 60deg, transparent 210deg, rgba(var(--accent-rgb), 0.5) 236deg, transparent 275deg);
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
 }
 
@@ -1679,7 +1922,7 @@ a:focus-visible {
   border-radius: 1.65rem;
   padding: 0.55rem;
   background:
-    linear-gradient(135deg, rgba(59, 130, 246, 0.48), rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.34)),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.48), rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.34)),
     rgba(19, 26, 36, 0.9);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.36);
 }
@@ -1695,13 +1938,13 @@ a:focus-visible {
 .hero-photo-shell::before {
   inset: -1.4rem;
   z-index: -1;
-  border: 1px solid rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
 }
 
 .hero-photo-shell::after {
   inset: -2.8rem;
   z-index: -2;
-  border: 1px solid rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .hero-photo-frame {
@@ -1731,7 +1974,7 @@ a:focus-visible {
 }
 
 .hero-tech-card svg {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-size: 1.05rem;
 }
 
@@ -1785,33 +2028,17 @@ a:focus-visible {
 .about-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 12% 20%, rgba(59, 130, 246, 0.08), transparent 28rem),
+    radial-gradient(circle at 12% 20%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
     linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.42) 48%, transparent);
-}
-
-.about-linked-particles {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  filter: saturate(1.18) brightness(1.08);
-  opacity: 0.58;
-}
-
-.about-linked-particles canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 
 .about-capability-card {
   position: relative;
   overflow: hidden;
-  border-color: rgba(59, 130, 246, 0.32);
+  border-color: rgba(var(--accent-rgb), 0.32);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 4% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
+    radial-gradient(circle at 4% 0%, rgba(var(--accent-rgb), 0.12), transparent 38%),
     linear-gradient(135deg, rgba(19, 26, 36, 0.9), rgba(13, 18, 26, 0.88));
   transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
@@ -1821,7 +2048,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), transparent 52%);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), transparent 52%);
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -1845,121 +2072,22 @@ a:focus-visible {
   z-index: 1;
 }
 
-.about-capability-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.about-capability-item {
-  position: relative;
-  z-index: 0;
-  display: flex;
-  min-width: 0;
-  gap: 0.9rem;
-  align-items: flex-start;
-  padding: 1.2rem 1.35rem;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
-.about-capability-item::before {
-  pointer-events: none;
-  content: "";
-  position: absolute;
-  inset: 0.25rem;
-  border-radius: var(--radius-md);
-  background: radial-gradient(circle at 22% 30%, rgba(34, 197, 94, 0.22), transparent 72%);
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.about-capability-item:hover {
-  z-index: 1;
-  background: rgba(34, 197, 94, 0.06);
-  box-shadow: 0 0 22px rgba(34, 197, 94, 0.16);
-  transform: translateY(-2px);
-}
-
-.about-capability-item:hover::before {
-  opacity: 1;
-}
-
-.about-capability-item > * {
-  position: relative;
-  z-index: 1;
-}
-
-.about-capability-item:nth-child(odd) {
-  border-right: 1px solid var(--border);
-}
-
-.about-capability-item:nth-child(-n + 2) {
-  border-bottom: 1px solid var(--border);
-}
-
-.about-capability-icon {
-  display: grid;
-  width: 2.45rem;
-  height: 2.45rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(59, 130, 246, 0.32);
-  border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.1);
-  color: var(--accent-cyan);
-}
-
-.about-capability-copy {
-  min-width: 0;
-}
-
-.about-capability-copy strong,
-.about-capability-copy small {
-  display: block;
-}
-
-.about-capability-copy strong {
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  font-weight: 900;
-}
-
-.about-capability-copy small {
-  margin-top: 0.3rem;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  line-height: 1.55;
-}
-
-@media (max-width: 640px) {
-  .about-capability-list {
-    grid-template-columns: 1fr;
-  }
-
-  .about-capability-item,
-  .about-capability-item:nth-child(odd),
-  .about-capability-item:nth-child(-n + 2) {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .about-capability-item:last-child {
-    border-bottom: 0;
-  }
-}
-
 .about-resume-link {
+  position: relative;
   display: inline-flex;
+  isolation: isolate;
   min-height: 2.9rem;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  border: 1px solid rgba(59, 130, 246, 0.48);
+  overflow: hidden;
+  border: 1px solid rgba(var(--accent-rgb), 0.48);
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
   padding-inline: 1rem;
   color: var(--text-primary);
   font-size: 0.88rem;
-  font-weight: 900;
+  font-weight: 800;
   transition:
     border-color 180ms ease,
     background-color 180ms ease,
@@ -1975,16 +2103,44 @@ a:focus-visible {
 
 .about-resume-link:hover,
 .about-resume-link:focus-visible {
-  border-color: rgba(34, 211, 238, 0.62);
-  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.62);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--text-primary);
   transform: translateY(-1px);
+}
+
+/* Reference behaviour: a panel wipes up behind the label on hover. GSAP drives the
+   wipe; the panel stays hidden until then so the button degrades to the plain
+   background state when motion is unavailable. */
+.about-resume-link__fill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--brand-blue));
+  visibility: hidden;
+}
+
+.about-resume-link__label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.about-resume-link.is-filled {
+  border-color: transparent;
+  color: var(--yellow-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-resume-link__fill { display: none; }
 }
 
 .skills-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 85% 14%, rgba(34, 211, 238, 0.07), transparent 26rem),
+    radial-gradient(circle at 85% 14%, rgba(var(--accent-rgb), 0.07), transparent 26rem),
     linear-gradient(180deg, rgba(13, 18, 26, 0.28), transparent 48%);
 }
 
@@ -2008,11 +2164,13 @@ a:focus-visible {
   height: 100%;
 }
 
+/* Left-aligned like every other section heading; the sound toggle sits
+   beside the heading rather than the pair being centred as a unit. */
 .skills-heading-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
 }
 
@@ -2033,8 +2191,8 @@ a:focus-visible {
 
 .skills-sound-toggle:hover,
 .skills-sound-toggle:focus-visible {
-  border-color: rgba(34, 211, 238, 0.5);
-  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
 }
 
@@ -2091,8 +2249,8 @@ a:focus-visible {
   background:
     radial-gradient(
       circle 90px at var(--skill-spotlight-x, 50%) var(--skill-spotlight-y, 0%),
-      rgba(59, 130, 246, 0.18),
-      rgba(34, 211, 238, 0.07) 42%,
+      rgba(var(--accent-rgb), 0.18),
+      rgba(var(--accent-rgb), 0.07) 42%,
       transparent 72%
     );
   opacity: 0;
@@ -2141,7 +2299,7 @@ a:focus-visible {
 .experience-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 84% 12%, rgba(59, 130, 246, 0.1), transparent 28rem),
+    radial-gradient(circle at 84% 12%, rgba(var(--accent-rgb), 0.1), transparent 28rem),
     linear-gradient(180deg, rgba(13, 18, 26, 0.22), transparent 42%);
 }
 
@@ -2151,7 +2309,7 @@ a:focus-visible {
   inset: -18% -45%;
   pointer-events: none;
   content: "";
-  background: linear-gradient(90deg, transparent 40%, rgba(34, 211, 238, 0.18) 50%, transparent 60%);
+  background: linear-gradient(90deg, transparent 40%, rgba(var(--accent-rgb), 0.18) 50%, transparent 60%);
   opacity: 0.36;
   transform: skewX(-16deg);
   animation: experience-background-scan 14s ease-in-out infinite;
@@ -2185,7 +2343,7 @@ a:focus-visible {
   margin: 3rem auto 1.4rem;
   color: var(--text-secondary);
   font-size: 0.76rem;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -2231,13 +2389,13 @@ a:focus-visible {
   width: 2.7rem;
   height: 2.7rem;
   place-items: center;
-  border: 1px solid rgba(34, 211, 238, 0.5);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
   border-radius: 999px;
   background:
-    radial-gradient(circle, rgba(34, 211, 238, 0.22), rgba(59, 130, 246, 0.1)),
+    radial-gradient(circle, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.1)),
     var(--section);
-  color: var(--accent-cyan);
-  box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.08), 0 0 28px rgba(34, 211, 238, 0.16);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.08), 0 0 28px rgba(var(--accent-rgb), 0.16);
 }
 
 .experience-timeline-card {
@@ -2262,7 +2420,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), transparent 45%);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), transparent 45%);
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -2287,7 +2445,7 @@ a:focus-visible {
 }
 
 .experience-timeline-card__index {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-size: 0.7rem;
   font-weight: 950;
   letter-spacing: 0.18em;
@@ -2298,7 +2456,7 @@ a:focus-visible {
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 3vw, 2rem);
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.05;
 }
@@ -2313,13 +2471,13 @@ a:focus-visible {
 .experience-timeline-card__period {
   flex: none;
   width: fit-content;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   padding: 0.45rem 0.72rem;
   color: var(--text-primary);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -2389,7 +2547,7 @@ a:focus-visible {
 .education-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 18% 16%, rgba(34, 211, 238, 0.07), transparent 24rem),
+    radial-gradient(circle at 18% 16%, rgba(var(--accent-rgb), 0.07), transparent 24rem),
     linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.18), transparent);
 }
 
@@ -2415,7 +2573,7 @@ a:focus-visible {
 
 .contact-v2 {
   isolation: isolate;
-  background: radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.1), transparent 34rem);
+  background: radial-gradient(circle at 50% 100%, rgba(var(--accent-rgb), 0.1), transparent 34rem);
 }
 
 .contact-v2::before {
@@ -2424,9 +2582,9 @@ a:focus-visible {
   inset: -42%;
   pointer-events: none;
   content: "";
-  border: 1px solid rgba(34, 211, 238, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 50%;
-  box-shadow: 0 0 7rem rgba(59, 130, 246, 0.16), inset 0 0 5rem rgba(34, 211, 238, 0.08);
+  box-shadow: 0 0 7rem rgba(var(--accent-rgb), 0.16), inset 0 0 5rem rgba(var(--accent-rgb), 0.08);
   opacity: 0.5;
   animation: contact-background-pulse 9s ease-in-out infinite;
 }
@@ -2458,7 +2616,7 @@ a:focus-visible {
   min-height: inherit;
   overflow: hidden;
   padding: clamp(1rem, 2vw, 1.2rem);
-  border-color: rgba(59, 130, 246, 0.42) !important;
+  border-color: rgba(var(--accent-rgb), 0.42) !important;
   transform-origin: center;
   transform-style: preserve-3d;
   backface-visibility: visible;
@@ -2492,8 +2650,8 @@ a:focus-visible {
   background:
     radial-gradient(
       circle 190px at var(--edu-spotlight-x, 50%) var(--edu-spotlight-y, 0%),
-      rgba(59, 130, 246, 0.18),
-      rgba(34, 211, 238, 0.07) 42%,
+      rgba(var(--accent-rgb), 0.18),
+      rgba(var(--accent-rgb), 0.07) 42%,
       transparent 72%
     );
   opacity: 0;
@@ -2502,11 +2660,11 @@ a:focus-visible {
 
 .education-card:hover,
 .education-card:focus-within {
-  border-color: rgba(34, 211, 238, 0.78) !important;
+  border-color: rgba(var(--accent-rgb), 0.78) !important;
   box-shadow:
-    0 0 0 1px rgba(59, 130, 246, 0.24),
-    0 18px 42px rgba(34, 211, 238, 0.22),
-    0 0 48px rgba(139, 92, 246, 0.18) !important;
+    0 0 0 1px rgba(var(--accent-rgb), 0.24),
+    0 18px 42px rgba(var(--accent-rgb), 0.22),
+    0 0 48px rgba(var(--accent-rgb), 0.18) !important;
 }
 
 .education-card__content > div:not(.education-card__icon) {
@@ -2520,7 +2678,7 @@ a:focus-visible {
 
 .education-card--featured {
   background:
-    linear-gradient(135deg, rgba(59, 130, 246, 0.1), transparent 52%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), transparent 52%),
     rgba(19, 26, 36, 0.78) !important;
 }
 
@@ -2529,15 +2687,15 @@ a:focus-visible {
   width: 2.55rem;
   height: 2.55rem;
   place-items: center;
-  border: 1px solid rgba(34, 211, 238, 0.32);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
   border-radius: var(--radius-md);
-  background: rgba(34, 211, 238, 0.08);
-  color: var(--accent-cyan);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-text);
   font-size: 1.2rem;
 }
 
 .education-card__label {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-size: 0.68rem;
   font-weight: 950;
   letter-spacing: 0.18em;
@@ -2549,7 +2707,7 @@ a:focus-visible {
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: clamp(1.18rem, 2.4vw, 1.65rem);
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
@@ -2570,7 +2728,7 @@ a:focus-visible {
 
 .education-meta dt {
   color: var(--text-primary);
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .education-card__description {
@@ -2586,13 +2744,13 @@ a:focus-visible {
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.75rem;
-  border: 1px solid rgba(59, 130, 246, 0.36);
+  border: 1px solid rgba(var(--accent-rgb), 0.36);
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   padding-inline: 0.8rem;
   color: var(--text-primary);
   font-size: 0.8rem;
-  font-weight: 900;
+  font-weight: 800;
   transition:
     border-color 180ms ease,
     background-color 180ms ease,
@@ -2601,14 +2759,14 @@ a:focus-visible {
 
 .education-card__link:hover,
 .education-card__link:focus-visible {
-  border-color: rgba(34, 211, 238, 0.58);
-  background: rgba(34, 211, 238, 0.11);
+  border-color: rgba(var(--accent-rgb), 0.58);
+  background: rgba(var(--accent-rgb), 0.11);
   transform: translateY(-1px);
 }
 
 .footer-social-link {
   box-shadow:
-    0 0 10px rgba(34, 211, 238, 0.3),
+    0 0 10px rgba(var(--accent-rgb), 0.3),
     0 0 22px rgba(74, 222, 128, 0.16);
   animation: footer-social-glow 2.2s ease-in-out infinite;
 }
@@ -2627,7 +2785,7 @@ a:focus-visible {
 .footer-social-link:hover,
 .footer-social-link:focus-visible {
   box-shadow:
-    0 0 14px rgba(34, 211, 238, 0.56),
+    0 0 14px rgba(var(--accent-rgb), 0.56),
     0 0 30px rgba(74, 222, 128, 0.4);
 }
 
@@ -2638,8 +2796,8 @@ a:focus-visible {
 
 .footer-role-badge {
   box-shadow:
-    0 0 10px rgba(37, 99, 235, 0.34),
-    0 0 24px rgba(34, 211, 238, 0.2);
+    0 0 10px rgba(var(--accent-rgb), 0.34),
+    0 0 24px rgba(var(--accent-rgb), 0.2);
   animation: footer-role-glow 2.4s ease-in-out infinite;
 }
 
@@ -2653,9 +2811,9 @@ a:focus-visible {
 
 .footer-nav-link:hover,
 .footer-nav-link:focus-visible {
-  color: #67e8f9;
-  background: rgba(34, 211, 238, 0.12);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.2);
   transform: translateY(-2px);
 }
 
@@ -2665,8 +2823,8 @@ a:focus-visible {
 
 .footer-nav-link:hover span,
 .footer-nav-link:focus-visible span {
-  background: #67e8f9;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+  background: var(--yellow-accent);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
   transform: scale(1.25);
 }
 
@@ -2674,14 +2832,14 @@ a:focus-visible {
   0%,
   100% {
     box-shadow:
-      0 0 8px rgba(37, 99, 235, 0.24),
-      0 0 18px rgba(34, 211, 238, 0.12);
+      0 0 8px rgba(var(--accent-rgb), 0.24),
+      0 0 18px rgba(var(--accent-rgb), 0.12);
   }
 
   50% {
     box-shadow:
-      0 0 15px rgba(59, 130, 246, 0.62),
-      0 0 34px rgba(34, 211, 238, 0.38);
+      0 0 15px rgba(var(--accent-rgb), 0.62),
+      0 0 34px rgba(var(--accent-rgb), 0.38);
   }
 }
 
@@ -2689,13 +2847,13 @@ a:focus-visible {
   0%,
   100% {
     box-shadow:
-      0 0 9px rgba(34, 211, 238, 0.24),
+      0 0 9px rgba(var(--accent-rgb), 0.24),
       0 0 18px rgba(74, 222, 128, 0.12);
   }
 
   50% {
     box-shadow:
-      0 0 14px rgba(34, 211, 238, 0.46),
+      0 0 14px rgba(var(--accent-rgb), 0.46),
       0 0 28px rgba(74, 222, 128, 0.3);
   }
 }
@@ -2737,18 +2895,21 @@ a:focus-visible {
 
 .projects-showcase-section {
   background:
-    radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.08), transparent 28rem),
-    radial-gradient(circle at 78% 34%, rgba(217, 70, 239, 0.12), transparent 34rem),
+    radial-gradient(circle at 14% 8%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
+    radial-gradient(circle at 78% 34%, rgba(var(--accent-rgb), 0.12), transparent 34rem),
     linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.34));
   isolation: isolate;
 }
 
+/* Both overlays sit behind the section's content (z-index 0 against the
+   inner wrapper's own stacking), so the sticky cards stay fully opaque
+   rather than being veiled by the vignette. */
 .projects-showcase-section::before {
   pointer-events: none;
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   background:
     linear-gradient(90deg, rgba(8, 11, 16, 0.72), rgba(8, 11, 16, 0.36) 38%, rgba(8, 11, 16, 0.1) 76%),
     linear-gradient(180deg, rgba(8, 11, 16, 0.86), transparent 19%, transparent 78%, rgba(8, 11, 16, 0.66));
@@ -2759,7 +2920,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   background:
     radial-gradient(circle at 18% 18%, rgba(8, 11, 16, 0.58), transparent 22rem),
     radial-gradient(circle at 50% 50%, rgba(8, 11, 16, 0.18), transparent 30rem);
@@ -2792,8 +2953,8 @@ a:focus-visible {
 .project-category-tab:hover,
 .project-category-tab:focus-visible,
 .project-category-tab--active {
-  border-color: rgba(59, 130, 246, 0.58);
-  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.58);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--text-primary);
   transform: translateY(-1px);
 }
@@ -2845,8 +3006,8 @@ a:focus-visible {
 }
 
 .project-link--primary {
-  border-color: rgba(59, 130, 246, 0.5);
-  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.14);
 }
 
 .project-link--ghost {
@@ -2857,8 +3018,8 @@ a:focus-visible {
 .project-link:focus-visible,
 .project-secondary-card__link:hover,
 .project-secondary-card__link:focus-visible {
-  border-color: rgba(34, 211, 238, 0.62);
-  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.62);
+  background: rgba(var(--accent-rgb), 0.1);
   color: #ffffff;
   transform: translate(var(--magnetic-x, 0px), var(--magnetic-y, 0px)) translateY(-1px);
 }
@@ -2879,9 +3040,9 @@ a:focus-visible {
 .project-case-study__inner {
   display: grid;
   gap: 0.85rem;
-  border: 1px solid rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: var(--radius-lg);
-  background: rgba(59, 130, 246, 0.07);
+  background: rgba(var(--accent-rgb), 0.07);
   padding: 1rem;
 }
 
@@ -2896,7 +3057,7 @@ a:focus-visible {
   margin-bottom: 0.18rem;
   color: var(--text-primary);
   font-size: 0.72rem;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2928,17 +3089,17 @@ a:focus-visible {
 @media (hover: hover) and (pointer: fine) {
   .project-secondary-card-shell:hover .project-secondary-card,
   .project-secondary-card-shell:focus-within .project-secondary-card {
-    border-color: rgba(34, 211, 238, 0.78) !important;
+    border-color: rgba(var(--accent-rgb), 0.78) !important;
     box-shadow:
-      0 0 0 1px rgba(59, 130, 246, 0.24),
-      0 18px 42px rgba(34, 211, 238, 0.22),
-      0 0 48px rgba(139, 92, 246, 0.18) !important;
+      0 0 0 1px rgba(var(--accent-rgb), 0.24),
+      0 18px 42px rgba(var(--accent-rgb), 0.22),
+      0 0 48px rgba(var(--accent-rgb), 0.18) !important;
   }
 
   .project-secondary-card-shell:hover .project-secondary-card__media,
   .project-secondary-card-shell:focus-within .project-secondary-card__media {
-    border-color: rgba(34, 211, 238, 0.56);
-    box-shadow: 0 0 24px rgba(34, 211, 238, 0.14);
+    border-color: rgba(var(--accent-rgb), 0.56);
+    box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.14);
   }
 }
 
@@ -2947,7 +3108,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.09), transparent 48%);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.09), transparent 48%);
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -2959,8 +3120,8 @@ a:focus-visible {
   inset: -1px;
   border-radius: inherit;
   background:
-    linear-gradient(112deg, transparent 0 34%, rgba(34, 211, 238, 0.2) 43%, rgba(217, 70, 239, 0.24) 52%, transparent 64%),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.12), transparent 42%, rgba(139, 92, 246, 0.16));
+    linear-gradient(112deg, transparent 0 34%, rgba(var(--accent-rgb), 0.2) 43%, rgba(var(--accent-rgb), 0.24) 52%, transparent 64%),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.12), transparent 42%, rgba(var(--accent-rgb), 0.16));
   opacity: 0.72;
   transform: translateZ(-1px);
 }
@@ -2995,7 +3156,7 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: calc(var(--radius-lg) - 0.25rem);
   background: rgba(15, 23, 42, 0.7);
   transition: border-color 240ms ease, box-shadow 240ms ease;
@@ -3024,7 +3185,7 @@ a:focus-visible {
 }
 
 .project-secondary-card--starred {
-  border-color: rgba(59, 130, 246, 0.42) !important;
+  border-color: rgba(var(--accent-rgb), 0.42) !important;
 }
 
 .project-secondary-card__tech {
@@ -3040,8 +3201,8 @@ a:focus-visible {
 .project-detail-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 16% 8%, rgba(59, 130, 246, 0.12), transparent 30rem),
-    radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.08), transparent 28rem),
+    radial-gradient(circle at 16% 8%, rgba(var(--accent-rgb), 0.12), transparent 30rem),
+    radial-gradient(circle at 82% 18%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
     var(--background);
 }
 
@@ -3066,7 +3227,7 @@ a:focus-visible {
 
 .project-detail-page__breadcrumb a:hover,
 .project-detail-page__breadcrumb a:focus-visible {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
 }
 
 .project-detail-page__header {
@@ -3104,7 +3265,7 @@ a:focus-visible {
   position: relative;
   overflow: hidden;
   margin-top: 2.25rem;
-  border: 1px solid rgba(96, 165, 250, 0.32);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
   border-radius: var(--radius-xl);
   background: rgba(19, 26, 36, 0.72);
   box-shadow: var(--shadow-card);
@@ -3182,17 +3343,17 @@ a:focus-visible {
   justify-content: space-between;
   gap: 1.25rem;
   margin-top: 1.25rem;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(34, 211, 238, 0.06));
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.14), rgba(var(--accent-rgb), 0.06));
   padding: clamp(1.2rem, 3vw, 1.8rem);
 }
 
 .resume-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 16% 8%, rgba(59, 130, 246, 0.12), transparent 30rem),
-    radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.08), transparent 28rem),
+    radial-gradient(circle at 16% 8%, rgba(var(--accent-rgb), 0.12), transparent 30rem),
+    radial-gradient(circle at 82% 18%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
     var(--background);
 }
 
@@ -3282,14 +3443,14 @@ a:focus-visible {
 
 .case-study-back-link:hover,
 .case-study-back-link:focus-visible {
-  border-color: rgba(34, 211, 238, 0.58);
-  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.58);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--text-primary);
   transform: translateY(-1px);
 }
 
 .case-study-kicker {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-size: 0.74rem;
   font-weight: 950;
   letter-spacing: 0.2em;
@@ -3422,9 +3583,9 @@ a:focus-visible {
   align-items: center;
   gap: 0.65rem;
   margin-top: 1.5rem;
-  border: 1px solid rgba(59, 130, 246, 0.46);
+  border: 1px solid rgba(var(--accent-rgb), 0.46);
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   padding: 0.45rem 0.55rem 0.45rem 0.85rem;
   color: var(--text-primary);
   font-size: 0.8rem;
@@ -3434,8 +3595,8 @@ a:focus-visible {
 
 .copy-email-button:hover,
 .copy-email-button:focus-visible {
-  border-color: rgba(34, 211, 238, 0.68);
-  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.68);
+  background: rgba(var(--accent-rgb), 0.1);
   transform: translateY(-1px);
 }
 
@@ -3454,16 +3615,16 @@ a:focus-visible {
   border-radius: 0.4rem;
   background: rgba(8, 11, 16, 0.46);
   padding: 0.25rem 0.42rem;
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-size: 0.62rem;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .copy-email-button__status--copied {
   background: rgba(34, 197, 94, 0.14);
-  color: var(--success);
+  color: var(--success-text);
   animation: copy-confirm 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -3509,8 +3670,8 @@ a:focus-visible {
 
 a.contact-details__item:hover,
 a.contact-details__item:focus-visible {
-  border-color: rgba(34, 211, 238, 0.5);
-  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .contact-details__item--static {
@@ -3525,8 +3686,8 @@ a.contact-details__item:focus-visible {
   place-items: center;
   border-radius: 0.6rem;
   border: 1px solid var(--border);
-  background: rgba(34, 211, 238, 0.08);
-  color: var(--accent-cyan, #22d3ee);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-cyan, var(--yellow-accent));
   font-size: 0.95rem;
 }
 
@@ -3607,13 +3768,13 @@ a.contact-details__item:focus-visible {
   min-height: 2.5rem;
   align-items: center;
   gap: 0.45rem;
-  border: 1px solid rgba(34, 211, 238, 0.48);
+  border: 1px solid rgba(var(--accent-rgb), 0.48);
   border-radius: 999px;
   background: var(--section);
   padding: 0.45rem 0.8rem;
   color: var(--text-primary);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 800;
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(16px);
   transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
@@ -3631,14 +3792,13 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .experience-v2,
 :root[data-theme="light"] .education-v2 {
   background:
-    radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.08), transparent 28rem),
+    radial-gradient(circle at 18% 12%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
     linear-gradient(180deg, transparent, rgba(216, 224, 234, 0.38), transparent);
 }
 
 :root[data-theme="light"] .skills-webgl-background,
 :root[data-theme="light"] .experience-webgl-background,
-:root[data-theme="light"] .education-webgl-background,
-:root[data-theme="light"] .about-linked-particles {
+:root[data-theme="light"] .education-webgl-background {
   filter: saturate(1.5) contrast(1.18);
   mix-blend-mode: multiply;
   opacity: 0.82;
@@ -3646,8 +3806,8 @@ a.contact-details__item:focus-visible {
 
 :root[data-theme="light"] .projects-showcase-section {
   background:
-    radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.1), transparent 28rem),
-    radial-gradient(circle at 78% 34%, rgba(139, 92, 246, 0.08), transparent 34rem),
+    radial-gradient(circle at 14% 8%, rgba(var(--accent-rgb), 0.1), transparent 28rem),
+    radial-gradient(circle at 78% 34%, rgba(var(--accent-rgb), 0.08), transparent 34rem),
     var(--background);
 }
 
@@ -3661,6 +3821,17 @@ a.contact-details__item:focus-visible {
   background:
     radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.44), transparent 22rem),
     var(--background);
+}
+
+/* The stack cards are a dark gradient by default. On light they become the
+   white card surface, so their copy — which uses the theme text tokens —
+   stays readable instead of sitting dark-on-dark. */
+:root[data-theme="light"] .showcase-card__inner {
+  background: linear-gradient(170deg, var(--card), var(--card));
+}
+
+:root[data-theme="light"] .showcase-card__dim {
+  background: var(--yellow-ink);
 }
 
 :root[data-theme="light"] .glass,
@@ -3693,7 +3864,7 @@ a.contact-details__item:focus-visible {
 
 :root[data-theme="light"] .contact-details__icon,
 :root[data-theme="light"] .copy-email-button__status {
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 :root[data-theme="light"] .site-navbar[data-scrolled="true"],
@@ -3730,30 +3901,30 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .navbar-link:focus-visible,
 :root[data-theme="light"] .mobile-navbar-link:hover,
 :root[data-theme="light"] .mobile-navbar-link:focus-visible {
-  color: var(--accent-cyan) !important;
+  color: var(--accent-text) !important;
 }
 
 :root[data-theme="light"] .btn-v2--primary,
 :root[data-theme="light"] .magnetic-target {
-  color: #ffffff !important;
+  color: var(--yellow-ink) !important;
 }
 
 :root[data-theme="light"] .premium-loader__backdrop {
   background:
-    radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.14), transparent 28rem),
+    radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.14), transparent 28rem),
     var(--background);
 }
 
 
 .portfolio-assistant__trigger svg,
 .portfolio-assistant__avatar {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
 }
 
 .portfolio-assistant__trigger:hover,
 .portfolio-assistant__trigger:focus-visible {
-  border-color: var(--accent-cyan);
-  background: rgba(34, 211, 238, 0.12);
+  border-color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
   transform: translateY(-2px);
   outline: none;
 }
@@ -3784,7 +3955,7 @@ a.contact-details__item:focus-visible {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 0.65rem;
-  background: rgba(34, 211, 238, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .portfolio-assistant__header strong,
@@ -3855,8 +4026,8 @@ a.contact-details__item:focus-visible {
 
 .portfolio-assistant__suggestions button:hover,
 .portfolio-assistant__suggestions button:focus-visible {
-  border-color: rgba(34, 211, 238, 0.48);
-  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.48);
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--text-primary);
   outline: none;
 }
@@ -3883,7 +4054,7 @@ a.contact-details__item:focus-visible {
 
 .portfolio-assistant__messages p[data-role="user"] {
   justify-self: end;
-  background: rgba(34, 211, 238, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--text-primary);
 }
 
@@ -3908,7 +4079,7 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__form input:focus {
-  border-color: rgba(34, 211, 238, 0.6);
+  border-color: rgba(var(--accent-rgb), 0.6);
 }
 
 .portfolio-assistant__form button {
@@ -3916,10 +4087,10 @@ a.contact-details__item:focus-visible {
   width: 2.4rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(34, 211, 238, 0.5);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
   border-radius: var(--radius-md);
-  background: rgba(34, 211, 238, 0.12);
-  color: var(--accent-cyan);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-text);
 }
 
 .portfolio-assistant__form button:disabled {
@@ -3936,7 +4107,7 @@ a.contact-details__item:focus-visible {
 
 /* Final light-mode contrast pass for brand icons and persistent controls. */
 :root[data-theme="light"] .skill-card-v2 {
-  border-color: #d8e0ea !important;
+  border-color: var(--border) !important;
   background: #ffffff !important;
   box-shadow: 0 12px 28px rgba(43, 58, 82, 0.16) !important;
 }
@@ -3944,7 +4115,7 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .skill-card-v2__icon {
   border-color: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 42%, #9aa8bb) !important;
   background: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 10%, #f3f6fa) !important;
-  color: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 38%, #172033) !important;
+  color: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 38%, var(--text-primary)) !important;
   font-size: 1.1rem;
 }
 
@@ -3954,7 +4125,7 @@ a.contact-details__item:focus-visible {
 }
 
 :root[data-theme="light"] .portfolio-assistant__trigger {
-  border-color: rgba(59, 130, 246, 0.52);
+  border-color: rgba(var(--accent-rgb), 0.52);
   background: rgba(255, 255, 255, 0.94);
   color: var(--text-primary);
   box-shadow: 0 12px 30px rgba(30, 41, 59, 0.16);
@@ -3962,7 +4133,7 @@ a.contact-details__item:focus-visible {
 
 :root[data-theme="light"] .portfolio-assistant__trigger svg,
 :root[data-theme="light"] .portfolio-assistant__avatar {
-  color: var(--brand-blue);
+  color: var(--accent-text);
 }
 
 :root[data-theme="light"] .portfolio-assistant__trigger:hover,
@@ -3980,21 +4151,21 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .portfolio-assistant__header button:focus-visible,
 :root[data-theme="light"] .portfolio-assistant__suggestions button:hover,
 :root[data-theme="light"] .portfolio-assistant__suggestions button:focus-visible {
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .portfolio-assistant__suggestions button,
 :root[data-theme="light"] .portfolio-assistant__form input {
-  border-color: #d8e0ea;
-  background: #f8fafc;
+  border-color: var(--border);
+  background: var(--text-primary);
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .skills-sound-toggle,
 :root[data-theme="light"] .project-category-tab,
 :root[data-theme="light"] .case-study-back-link {
-  border-color: #d8e0ea;
+  border-color: var(--border);
   background: rgba(255, 255, 255, 0.88);
   color: var(--text-secondary);
   box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08);
@@ -4006,7 +4177,7 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .project-category-tab:focus-visible,
 :root[data-theme="light"] .case-study-back-link:hover,
 :root[data-theme="light"] .case-study-back-link:focus-visible {
-  border-color: rgba(59, 130, 246, 0.52);
+  border-color: rgba(var(--accent-rgb), 0.52);
   background: #ffffff;
   color: var(--text-primary);
 }
@@ -4018,373 +4189,343 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .experience-tag-list span,
 :root[data-theme="light"] .project-secondary-card__tech {
   border-color: #cbd7e5;
-  background: #f8fafc;
+  background: var(--text-primary);
   color: #40516a;
   box-shadow: 0 3px 10px rgba(30, 41, 59, 0.06);
 }
 
 :root[data-theme="light"] .experience-timeline-card__period {
-  border-color: rgba(59, 130, 246, 0.38);
-  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.38);
+  background: rgba(var(--accent-rgb), 0.1);
   color: #25467a;
 }
 
 /* ==========================================================================
-   Projects - cinematic horizontal showcase
-   The track is a plain, natively scrollable list by default. GSAP pins the
-   stage and drives the X translation only on desktop pointers with motion
-   allowed, so touch, keyboard and reduced-motion users keep normal scrolling.
+   Projects - vertical sticky card stack
+   Each card sticks at a slightly lower offset than the one before it, so
+   scrolling deals them onto each other like a deck. GSAP scales and dims
+   the buried cards; without it the stack is still a readable vertical list.
    ========================================================================== */
 
+/* Lifted above the preceding section so the sticky cards, which now park
+   high enough to overlap the skills marquee, pass in front of it rather
+   than sliding underneath. */
 .projects-showcase {
   position: relative;
+  z-index: 3;
   isolation: isolate;
-  background:
-    radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.08), transparent 28rem),
-    radial-gradient(circle at 78% 34%, rgba(217, 70, 239, 0.1), transparent 34rem),
-    linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.34));
 }
 
-.projects-showcase__pin {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  padding-block: clamp(72px, 10vw, 132px);
+/* Sticky cards must be relative to the page scroll container. The global
+   section rule uses overflow-x:hidden (which creates a scrolling ancestor
+   in browsers), so it silently turns this deck into a normal vertical list.
+   This exception is intentionally scoped to Projects only. */
+main > section#projects {
+  /* `content-visibility:auto` implies layout containment. Along with the
+     generic section overflow rule it makes a sticky child use the section
+     as its scroll box, which looks like an ordinary list. Projects is the
+     one intentional exception: its cards must stick to the page viewport. */
+  overflow: visible;
+  contain: none;
+  content-visibility: visible;
+  contain-intrinsic-size: auto;
 }
 
-/*
- * Desktop reserves the scroll runway up front, under exactly the conditions
- * that enable the pin (fine pointer, motion allowed). The pin's spacer is
- * one stage height plus the track's overflow, and the track is
- * `count * (card + gap)` wide, so that total is derivable in CSS before any
- * JavaScript runs. Holding it here means GSAP's spacer replaces height the
- * section already had, instead of adding it at pin time and pushing every
- * later section down — which is what would register as a layout shift.
- */
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /*
-   * The stage is exactly one viewport tall before GSAP loads, which is the
-   * same height it keeps while pinned. Matching the two means the pin swaps
-   * in a spacer of identical height, so no later section moves and the
-   * effect costs no layout shift.
-   */
-  /*
-   * Reserve the pin runway before GSAP builds its spacer: one viewport for
-   * the stage plus one slot-width of scroll per additional card. A browser
-   * refreshed deep inside the section restores its scroll position against
-   * the document height available at that moment, so without this the page
-   * is short at restore time and the position gets clamped. GSAP's spacer
-   * then replaces height that already existed.
-   */
-  .projects-showcase {
-    min-height: calc(
-      100svh + (var(--showcase-count, 6) - 1) *
-        (clamp(504px, 51.8vw, 770px) + clamp(1.5rem, 2.4vw, 2.5rem))
-    );
-  }
-
-  .projects-showcase__pin {
-    height: 100svh;
-    min-height: 40rem;
-    /* Top clears the fixed navbar; bottom clears the fixed assistant
-       trigger so the counter/progress readout is never sat on top of. */
-    padding-block: 5.5rem 3.25rem;
-    overflow: hidden;
-  }
-}
-
-/*
- * Desktop pinned state. ScrollTrigger pins this element (position: fixed)
- * while the section's reserved min-height supplies the scroll runway, so
- * the document height does not change when the effect initialises.
- */
-.projects-showcase__pin.is-pinned {
-  height: 100svh;
-  min-height: 40rem;
-  /* Clear the fixed navbar so the eyebrow badge is not hidden behind it. */
-  padding-block: 5.5rem 0;
-  overflow: hidden;
-}
-
+/* Width matches .section-shell so the stack lines up with every other
+   section. The top padding is deliberately tighter than the shell's: the
+   skills marquee above already ends with its own whitespace, so the full
+   shell rhythm left too large a void between the two. */
 .projects-showcase__inner {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  gap: clamp(1.75rem, 3vw, 2.75rem);
-}
-
-.projects-showcase__header {
-  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
+  position: relative;
+  /* Above the section's ::before/::after vignette layers. */
+  z-index: 1;
+  width: min(1040px, calc(100% - clamp(24px, 5vw, 32px)));
+  min-width: 0;
   margin-inline: auto;
-  text-align: center;
+  padding-block: clamp(32px, 4.5vw, 60px) 0;
 }
 
+/* Gaps are set per-child rather than one flat `gap`, so the badge sits
+   close to the heading while the lead gets room to breathe under it. */
+.projects-showcase__header {
+  display: flex;
+  max-width: 44rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Typography comes from .section-heading; this only sets the spacing that
+   the showcase header needs. */
 .projects-showcase__heading {
-  margin-top: 1.25rem;
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  font-weight: 600;
-  line-height: 1.03;
-  letter-spacing: -0.045em;
-  color: var(--text-primary);
-  text-wrap: balance;
+  margin: 1.35rem 0 0;
 }
 
 .projects-showcase__lead {
-  margin-inline: auto;
-  margin-top: 1.15rem;
-  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
   color: var(--text-secondary);
-  font-size: 0.97rem;
-  line-height: 1.8;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.7;
 }
 
-.projects-showcase__hint {
-  margin-top: 1.1rem;
-  color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+/* --- the stack ----------------------------------------------------------- */
+
+.projects-showcase__stack {
+  margin-top: clamp(3.25rem, 6vw, 5rem);
+  /* Breathing room under the last card so it can park before the section
+     hands off to whatever follows. */
+  padding-bottom: 14vh;
 }
 
-/* --- Track ---------------------------------------------------------- */
-
-.projects-showcase__viewport {
-  width: 100%;
-  min-width: 0;
+.showcase-card__anchor {
+  display: block;
+  height: 0;
 }
-
-.projects-showcase__track {
-  display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0.75rem clamp(16px, 5vw, 32px);
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(34, 211, 238, 0.4) transparent;
-}
-
-.projects-showcase__track::-webkit-scrollbar {
-  height: 6px;
-}
-
-.projects-showcase__track::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(34, 211, 238, 0.4);
-}
-
-/* When GSAP drives the track, native scrolling is handed over to the pin. */
-.is-pinned .projects-showcase__track {
-  overflow-x: visible;
-  scroll-snap-type: none;
-  will-change: transform;
-}
-
-.projects-showcase__item {
-  flex: 0 0 auto;
-  width: min(26rem, 84vw);
-  scroll-snap-align: center;
-}
-
-/*
- * Trailing gutter, applied as padding on a final flex item rather than as
- * margin: browsers exclude a last child's margin-right from the parent's
- * scrollWidth, so a margin here would not lengthen the travel distance and
- * the final card would come to rest flush against the viewport edge.
- * Padding is counted, so `scrollWidth - viewport.clientWidth` stays the
- * exact travel distance and the card still lands inset.
- */
-.projects-showcase__item:last-child {
-  padding-right: clamp(16px, 5vw, 32px);
-}
-
-/* --- Card ----------------------------------------------------------- */
 
 .showcase-card {
+  position: relative;
+  /* Later cards stack above earlier ones. Derived from the card's index so
+     it stays correct however many projects there are, rather than relying
+     on DOM order once transforms create stacking contexts. */
+  z-index: calc(var(--card-index, 0) + 1);
+  /* Each successive card parks 12px lower, which is what leaves the top
+     edge of every buried card visible behind the one in front. */
+  top: auto;
+  /* Height tracks the park offset, so raising the cards gives them the
+     freed space instead of leaving a gap under the stack. */
+  height: min(510px, calc(100svh - 170px));
+  padding-bottom: 1.6rem;
+}
+
+.showcase-card__inner {
   position: relative;
   display: flex;
   height: 100%;
   flex-direction: column;
+  gap: 0.9rem;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(165deg, rgba(24, 33, 45, 0.94), rgba(19, 26, 36, 0.9));
+  border-radius: var(--radius-xl);
+  /* Fully opaque: the cards now pass over the skills marquee, and any
+     transparency here would let its text show through them. */
+  background: linear-gradient(170deg, rgb(19, 27, 40), rgb(13, 19, 28));
+  padding: 0.9rem;
   box-shadow: var(--shadow-card);
-  /* Keep copy on the normal text-rendering path. Compositing a whole card
-   * for transforms or opacity can make its glyphs look soft. */
-  will-change: auto;
-  transition:
-    border-color 260ms ease,
-    box-shadow 260ms ease,
-    transform 260ms ease;
 }
 
-/* Project copy is primary content, not decoration. Keep it fully opaque,
- * unfiltered, and high-contrast across every card state. */
-.showcase-card,
-.project-card,
-.project-secondary-card {
-  opacity: 1;
-  filter: none;
+/* Slots retain native scroll distance while GSAP pins each article.
+   Only the hydrated enhancement reserves the extra reading time. */
+.projects-showcase__stack[data-projects-pinned] {
+  padding-bottom: 25svh;
 }
 
-.showcase-card :is(h1, h2, h3, p, span, a, li),
-.project-card :is(h1, h2, h3, p, span, a, li),
-.project-secondary-card :is(h1, h2, h3, p, span, a, li) {
-  text-shadow: none;
+.projects-showcase__stack[data-projects-pinned] .showcase-card__slot {
+  min-height: var(--project-scroll-step);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .showcase-card:hover,
-  .showcase-card:focus-within {
-    border-color: rgba(34, 211, 238, 0.6);
-    box-shadow:
-      0 0 0 1px rgba(59, 130, 246, 0.22),
-      0 22px 52px rgba(34, 211, 238, 0.16);
-    transform: translateY(-4px);
-  }
-
+.projects-showcase__stack[data-projects-pinned] .showcase-card__inner {
+  will-change: transform;
 }
+
+.projects-showcase__stack:not([data-projects-pinned]) .showcase-card {
+  height: auto;
+}
+
+.projects-showcase__stack:not([data-projects-pinned]) .showcase-card__media {
+  min-height: 12rem;
+}
+
+.showcase-card__dim {
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  background: #080b10;
+  opacity: 0;
+}
+
+/* --- media --------------------------------------------------------------- */
 
 .showcase-card__media {
   position: relative;
-  display: flex;
-  aspect-ratio: 16 / 10;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  border-bottom: 1px solid rgba(96, 165, 250, 0.2);
-  background: rgba(15, 23, 42, 0.72);
+  flex: 1 1 9.5rem;
+  min-height: 7.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(13, 19, 28, 0.9);
+}
+
+/* Slightly taller than its frame so GSAP can drift it without exposing an edge. */
+.showcase-card__media-parallax {
+  position: absolute;
+  top: -10%;
+  right: 0;
+  bottom: -10%;
+  left: 0;
 }
 
 .showcase-card__image-backdrop {
-  display: none;
+  object-fit: cover;
+  filter: blur(2.2rem) saturate(1.3);
+  opacity: 0.55;
+  transform: scale(1.18);
 }
 
 .showcase-card__image {
-  /* Show the complete thumbnail at its original proportions. */
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .showcase-card__media-fallback {
-  font-size: 3.5rem;
-  font-weight: 900;
-  color: rgba(148, 163, 184, 0.34);
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--text-secondary);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  opacity: 0.35;
 }
 
-.showcase-card__index {
-  position: absolute;
-  z-index: 2;
-  top: 0.75rem;
-  left: 0.85rem;
-  color: rgba(226, 232, 240, 0.78);
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-shadow: 0 2px 10px rgba(8, 11, 16, 0.9);
-}
+/* --- body ---------------------------------------------------------------- */
 
 .showcase-card__body {
   display: flex;
-  flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
-  padding: 1.15rem 1.25rem 1.3rem;
+  gap: 0.7rem;
+  padding: 0.15rem 0.4rem 0.4rem;
 }
 
 .showcase-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--text-primary);
-  font-size: 0.7rem;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .showcase-card__category {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
 }
 
 .showcase-card__status {
-  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   border-radius: 999px;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
 }
 
 .showcase-card__status--live {
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  background: rgba(34, 197, 94, 0.12);
-  color: var(--success);
+  background: rgba(61, 220, 151, 0.12);
+  color: var(--success-text);
 }
 
 .showcase-card__status--repo {
-  border: 1px solid var(--border);
-  background: rgba(148, 163, 184, 0.1);
+  background: rgba(148, 163, 184, 0.12);
   color: var(--text-secondary);
 }
 
-.showcase-card__title {
-  margin-top: 0.7rem;
-  font-size: 1.32rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+.showcase-card__status--live i {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.showcase-card__status--live i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: showcase-ping 1.8s ease-out infinite;
+}
+
+@keyframes showcase-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.showcase-card__count {
+  margin-left: auto;
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase-card__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  /* Long names wrap to two lines rather than pushing the actions out of
+     the fixed-height card. */
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .showcase-card__title-link {
-  color: inherit;
-  text-decoration: none;
-  transition: color 180ms ease;
+  color: var(--text-primary);
+  transition: color 200ms ease;
 }
 
 .showcase-card__title-link:hover,
 .showcase-card__title-link:focus-visible {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
 }
 
-/* Enlarge the title hit area to the whole card without trapping the nested
-   action links, which sit above it on the z-axis. */
+/* Stretched so the whole card is one hit target, while the nested action
+   links stay clickable by sitting above it. */
 .showcase-card__title-link::after {
   content: "";
   position: absolute;
-  inset: 0;
   z-index: 1;
+  inset: 0;
 }
 
 .showcase-card__description {
-  margin-top: 0.6rem;
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.7;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .showcase-card__tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.95rem 0 0;
+  gap: 0.45rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .showcase-card__tech li {
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: rgba(59, 130, 246, 0.1);
-  padding: 0.28rem 0.5rem;
-  color: var(--text-primary);
-  font-size: 0.7rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -4393,400 +4534,123 @@ a.contact-details__item:focus-visible {
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin-top: auto;
-  padding-top: 1.1rem;
 }
 
 .showcase-card__link {
   display: inline-flex;
-  min-height: 2.3rem;
+  height: 2.4rem;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding-inline: 0.8rem;
+  border-radius: 999px;
+  padding-inline: 0.9rem;
   color: var(--text-primary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
 }
 
 .showcase-card__link:hover,
 .showcase-card__link:focus-visible {
-  border-color: rgba(34, 211, 238, 0.6);
-  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
 }
 
 .showcase-card__link--primary {
-  border-color: rgba(59, 130, 246, 0.5);
-  background: rgba(59, 130, 246, 0.16);
-  color: var(--text-primary);
-}
-
-/* --- Progress and fallback controls ---------------------------------- */
-
-/*
- * Progress indicator: first number, rail, marker, last number. Both the
- * fill and the marker animate with transforms only (scaleX / translateX),
- * never width or left, so the browser can keep them on the compositor and
- * they stay locked to the counter and the card rail.
- */
-.projects-showcase__progress {
-  display: flex;
-  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
-  align-items: center;
-  gap: 0.7rem;
-  margin-inline: auto;
-}
-
-.projects-showcase__progress-cap {
-  color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.12em;
-}
-
-.projects-showcase__progress-track {
-  position: relative;
-  flex: 1 1 auto;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.16);
-}
-
-/*
- * Free travel for the dot. `left` is set once from the progress variable
- * and `translateX(-50%)` centres the dot on that point; the moving part is
- * still the transform, and the inset keeps the dot inside the track at both
- * ends instead of overhanging.
- */
-.projects-showcase__progress-marker {
-  --marker-progress: 0;
-  left: calc(0.3rem + (100% - 0.6rem) * var(--marker-progress));
-  transform: translateX(-50%);
-}
-
-.projects-showcase__progress-bar {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--brand-blue), var(--accent-cyan), var(--accent-purple));
-  transform-origin: left center;
-  will-change: transform;
-}
-
-/*
- * The marker rides the head of the fill. It is the width of the dot, so a
- * translateX percentage is a percentage of the DOT, not the track — the
- * inset wrapper below converts scroll progress into track distance while
- * keeping the dot from overhanging either end.
- */
-.projects-showcase__progress-marker {
-  position: absolute;
-  top: 50%;
-  height: 0.6rem;
-  width: 0.6rem;
-  margin-top: -0.3rem;
-  border-radius: 999px;
+  border-color: var(--accent-text);
   background: var(--accent-cyan);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 0 12px rgba(34, 211, 238, 0.55);
-  pointer-events: none;
-  will-change: transform;
+  color: var(--yellow-ink);
 }
 
-.projects-showcase__controls {
-  display: flex;
-  justify-content: center;
-  gap: 0.6rem;
+.showcase-card__link--primary:hover,
+.showcase-card__link--primary:focus-visible {
+  border-color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent-cyan) 85%, white);
+  color: var(--yellow-ink);
 }
 
-.projects-showcase__control {
-  display: grid;
-  height: 2.6rem;
-  width: 2.6rem;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: rgba(19, 26, 36, 0.7);
-  color: var(--text-secondary);
-  transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease;
-}
+/* --- desktop: image left, copy right ------------------------------------- */
 
-.projects-showcase__control:hover,
-.projects-showcase__control:focus-visible {
-  border-color: rgba(34, 211, 238, 0.6);
-  background: rgba(34, 211, 238, 0.12);
-  color: var(--text-primary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase-card,
-  .showcase-card__image,
-  .projects-showcase__progress-bar {
-    transition: none !important;
-  }
-
-  .showcase-card:hover {
-    transform: none;
-  }
-}
-
-:root[data-theme="light"] .projects-showcase {
-  background:
-    radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.07), transparent 28rem),
-    linear-gradient(180deg, transparent, rgba(226, 232, 240, 0.5));
-}
-
-:root[data-theme="light"] .showcase-card {
-  background: var(--card);
-}
-
-:root[data-theme="light"] .showcase-card__media {
-  background: rgba(226, 232, 240, 0.6);
-}
-
-/* Counter + progress readout, both driven by the single ScrollTrigger
-   progress value so they can never disagree with the rail's position. */
-
-.projects-showcase__readout {
-  display: flex;
-  width: min(1180px, calc(100% - clamp(24px, 5vw, 32px)));
-  align-items: center;
-  gap: 1rem;
-  margin-inline: auto;
-}
-
-/* The assistant trigger is fixed at bottom-left; indent the readout past
-   it so the counter is never covered. */
-@media (min-width: 768px) {
-  .projects-showcase__readout {
-    padding-left: 11rem;
-  }
-}
-
-.projects-showcase__counter {
-  display: flex;
-  align-items: baseline;
-  gap: 0.2rem;
-  color: var(--text-primary);
-  font-size: 0.82rem;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-}
-
-.projects-showcase__counter-current {
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  line-height: 1;
-}
-
-.projects-showcase__counter-total {
-  color: var(--text-muted);
-  font-size: 0.72rem;
-}
-
-.projects-showcase__readout .projects-showcase__progress {
-  width: auto;
-  flex: 1 1 auto;
-  margin-inline: 0;
-}
-
-/* Emphasis for the card the rail is currently resting on. Kept subtle so
-   it reads as focus rather than a state change, and disabled outright
-   under reduced motion. */
-.showcase-card[data-active="true"] {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow:
-    0 0 0 1px rgba(59, 130, 246, 0.2),
-    0 22px 52px rgba(34, 211, 238, 0.14);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase-card[data-active="true"] {
-    box-shadow: var(--shadow-card);
-  }
-}
-
-/* ==========================================================================
-   Cinematic rail — desktop only
-   The active card becomes the dominant element while its neighbours stay
-   partly visible on either side, giving the [prev] [ACTIVE] [next] reading
-   without adding literal prev/next controls. Everything here is scoped to
-   the same media query that enables the pin, so the mobile/reduced-motion
-   list keeps its compact cards.
-   ========================================================================== */
-
-
-
-@media (min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .projects-showcase__track {
-    /* Centre the rail so the first and last cards sit mid-viewport with
-       their neighbours peeking in, rather than starting flush left. */
-    align-items: center;
-    gap: 0;
-    /*
-     * Half the surplus between the viewport and one slot, so the first
-     * slot starts centred (and the last ends centred). Without it every
-     * card settles left of centre by the same amount.
-     */
-    padding-inline: calc(
-      (100vw - (clamp(504px, 51.8vw, 770px) + clamp(1.5rem, 2.4vw, 2.5rem))) / 2
-    );
-  }
-
-  /*
-   * Slot = card + gap. Keeping the slot narrower than the viewport is what
-   * leaves the previous and next cards partly on screen either side of the
-   * active one, giving the [prev] [ACTIVE] [next] reading. Each card still
-   * settles dead-centre because the rail is measured centre-to-centre, so
-   * the step and the slot are the same distance.
-   */
-  .projects-showcase__item {
-    display: flex;
-    width: calc(clamp(504px, 51.8vw, 770px) + clamp(1.5rem, 2.4vw, 2.5rem));
-    height: clamp(21rem, 42vh, 27rem);
-    justify-content: center;
-  }
-
-  .projects-showcase__item > .showcase-card {
-    width: clamp(504px, 51.8vw, 770px);
-    height: 100%;
-  }
-
-  .projects-showcase__item:last-child {
-    padding-right: 0;
-  }
-
-  /* --- Card becomes a horizontal split at rail size ------------------- */
-
+@media (min-width: 860px) {
   .showcase-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    min-height: 0;
-    /* Resting state. The active card is lifted back to full presence by
-       the GSAP timeline, so these are the "neighbour" values.
-
-       Scoped to .is-pinned, which React only adds once GSAP has loaded and
-       taken over: without JavaScript the cards must stay at full opacity,
-       otherwise every project's text would be delivered dimmed with
-       nothing able to restore it. */
-    will-change: transform, opacity;
+    height: min(480px, calc(100svh - 200px));
   }
 
-  .is-pinned .showcase-card {
-    opacity: 1;
-    transform: none;
+  .showcase-card__inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.4rem;
+    padding: 1rem;
   }
 
   .showcase-card__media {
-    aspect-ratio: auto;
+    flex: none;
     height: 100%;
-    border-right: 1px solid rgba(96, 165, 250, 0.2);
-    border-bottom: none;
+    min-height: 0;
   }
 
   .showcase-card__body {
     justify-content: center;
-    padding: clamp(1.5rem, 2.6vw, 2.4rem);
+    gap: 1rem;
+    padding: 0.6rem 1.1rem 0.6rem 0.25rem;
   }
 
   .showcase-card__title {
-    font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    -webkit-line-clamp: 3;
   }
 
-  .showcase-card__description {
-    max-width: 34ch;
-    font-size: 0.95rem;
+  .showcase-card__actions {
+    margin-top: 0;
   }
-
-  /* The index is the project number reveal: understated until active. */
-  .showcase-card__index {
-    top: auto;
-    bottom: 0.9rem;
-    left: 1.1rem;
-    font-size: 0.78rem;
-    opacity: 0.45;
-    transition: opacity 320ms ease;
-  }
-
-  .showcase-card[data-active="true"] .showcase-card__index {
-    opacity: 1;
-  }
-
-  /* Accent lift for the active card. Border and glow only — the scale and
-     opacity are owned by GSAP so the two never fight. */
-  .showcase-card[data-active="true"] {
-    border-color: rgba(34, 211, 238, 0.6);
-    box-shadow:
-      0 0 0 1px rgba(59, 130, 246, 0.22),
-      0 28px 64px rgba(34, 211, 238, 0.18);
-  }
-
-  /* Hover lift is redundant once proximity drives emphasis, and it would
-     compete with the GSAP transform on the same element. */
-  .showcase-card:hover,
-  .showcase-card:focus-within {
-    transform: none;
-  }
-
 }
 
-/*
- * Tablet tier (768-1199px): the same cinematic rail at lower intensity.
- * Narrower cards and a tighter gap shorten the run, which in turn shortens
- * the pin, because travel is measured from the real card geometry.
- */
-@media (min-width: 768px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .projects-showcase__item {
-    width: calc(clamp(420px, 78vw, 680px) + clamp(1rem, 1.8vw, 1.5rem));
-  }
-
-  .projects-showcase__item > .showcase-card {
-    width: clamp(420px, 78vw, 680px);
-  }
-
-  .projects-showcase__track {
-    padding-inline: calc(
-      (100vw - (clamp(420px, 78vw, 680px) + clamp(1rem, 1.8vw, 1.5rem))) / 2
-    );
-  }
-
-  /* Stack media over copy at tablet width: the split layout needs more
-     horizontal room than 680px to keep the description readable. */
+/* Without motion the cards should not sit on top of each other: unstick
+   them so the stack reads as a plain vertical list at natural height. */
+@media (prefers-reduced-motion: reduce) {
   .showcase-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+    position: static;
+    height: auto;
   }
 
   .showcase-card__media {
-    aspect-ratio: 16 / 10;
+    min-height: 12rem;
+  }
+
+  .showcase-card__status--live i::after {
+    animation: none;
+  }
+}
+
+/*
+ * Phones fall back to a plain vertical list. A pinned 600px card under the
+ * nav leaves too little room to read the copy and reach the buttons, so the
+ * stacking is dropped below 640px while the card styling is kept intact.
+ */
+/* Below 768px the JS never pins (see lib/motion/projects.ts), so the cards
+   must fall back to a plain vertical list. The breakpoint has to match that
+   gate exactly: any band covered by neither leaves the cards at a fixed
+   height with no stacking, which clips their content. */
+@media (max-width: 767px), (max-height: 599px) {
+  .showcase-card {
+    position: static;
     height: auto;
-    border-right: none;
-    border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+    padding-bottom: 1.25rem;
   }
 
-  .showcase-card__title {
-    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  .showcase-card__media {
+    min-height: 11rem;
   }
 
-  .showcase-card__description {
-    max-width: none;
-    font-size: 0.88rem;
+  .projects-showcase__stack {
+    padding-bottom: 2rem;
   }
 
-  .projects-showcase__pin {
-    padding-block: 5rem 3rem;
+  /* Nothing can stack on top, so the dim veil would only mute the card. */
+  .showcase-card__dim {
+    display: none;
   }
 }

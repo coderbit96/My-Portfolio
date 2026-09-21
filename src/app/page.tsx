@@ -6,21 +6,21 @@ export const metadata: Metadata = {
     absolute: "Joydip Ghosh | Full Stack Developer in Kolkata, India"
   },
   description:
-    "Joydip Ghosh is a Full Stack Developer in Kolkata, India, building AI-enabled web applications with React, Next.js, TypeScript, Node.js and MongoDB.",
+    "Joydip Ghosh (joydipghosh) is a Full Stack Developer in Kolkata, India, building AI-enabled web applications with React, Next.js, TypeScript, Node.js and MongoDB.",
   alternates: {
     canonical: "/"
   },
   openGraph: {
     title: "Joydip Ghosh | Full Stack Developer in Kolkata, India",
     description:
-      "Portfolio of Joydip Ghosh, a Full Stack Developer in Kolkata building AI-enabled applications with React, Next.js and the MERN stack.",
+      "Portfolio of Joydip Ghosh (joydipghosh), a Full Stack Developer in Kolkata building AI-enabled applications with React, Next.js and the MERN stack.",
     url: "/",
     type: "profile"
   },
   twitter: {
     card: "summary_large_image",
     title: "Joydip Ghosh | Full Stack Developer in Kolkata, India",
-    description: "Full Stack Developer building AI-enabled web applications with React, Next.js and the MERN stack."
+    description: "Joydip Ghosh (joydipghosh), a Full Stack Developer building AI-enabled web applications with React, Next.js and the MERN stack."
   }
 };
 

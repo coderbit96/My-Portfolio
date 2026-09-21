@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          "var(--font-poppins)",
+          "var(--font-bricolage)",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -14,7 +14,7 @@ export default {
           "sans-serif"
         ],
         display: [
-          "var(--font-poppins)",
+          "var(--font-bricolage)",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"

@@ -58,9 +58,9 @@ export default function ExperienceWebGLBackground({ reducedMotion }: ExperienceW
 
       const gradient = spriteContext.createRadialGradient(32, 32, 0, 32, 32, 32);
       gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-      gradient.addColorStop(0.18, "rgba(186, 230, 253, 0.95)");
-      gradient.addColorStop(0.48, "rgba(34, 211, 238, 0.36)");
-      gradient.addColorStop(1, "rgba(34, 211, 238, 0)");
+      gradient.addColorStop(0.18, "rgba(255, 224, 150, 0.95)");
+      gradient.addColorStop(0.48, "rgba(255, 194, 26, 0.36)");
+      gradient.addColorStop(1, "rgba(255, 194, 26, 0)");
       spriteContext.fillStyle = gradient;
       spriteContext.fillRect(0, 0, 64, 64);
 
@@ -68,7 +68,7 @@ export default function ExperienceWebGLBackground({ reducedMotion }: ExperienceW
       const particlesGeometry = new THREE.BufferGeometry();
       particlesGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const particlesMaterial = new THREE.PointsMaterial({
-        color: 0x22d3ee,
+        color: 0xffc21a,
         map: spriteTexture,
         size: 0.115,
         sizeAttenuation: true,

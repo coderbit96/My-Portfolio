@@ -27,9 +27,22 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /*
+   * Restore the saved choice on mount. The markup ships data-theme="dark",
+   * so without this a visitor who picked light mode lands back on dark
+   * after every reload.
+   */
   useEffect(() => {
-    setTheme("dark");
-    document.documentElement.dataset.theme = "dark";
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("theme");
+    } catch {
+      // Private-mode / blocked storage: fall back to the default theme.
+    }
+
+    const next = saved === "light" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
   }, []);
 
   useEffect(() => {
@@ -58,6 +71,12 @@ export default function Navbar() {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
+
+    try {
+      window.localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Storage unavailable; the theme still applies for this session.
+    }
   };
 
   const themeToggleLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
@@ -72,6 +91,7 @@ export default function Navbar() {
       <nav
         data-scrolled={scrolled}
         className="site-navbar mx-auto flex h-14 w-full max-w-[1180px] items-center justify-between px-3 sm:px-4"
+        data-motion-nav
         aria-label="Primary navigation"
       >
         <a
@@ -95,7 +115,8 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="relative hidden items-center gap-1 lg:flex">
+          <span className="motion-nav-pill" data-motion-nav-pill aria-hidden="true" />
           {navbarItems.map((item) => {
             const isActive = activeHref === item.href;
 
@@ -105,6 +126,7 @@ export default function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={`navbar-link ${isActive ? "navbar-link--active" : ""}`}
+                data-motion-nav-link
               >
                 {item.label}
               </a>

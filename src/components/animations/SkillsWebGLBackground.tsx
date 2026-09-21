@@ -63,9 +63,9 @@ export default function SkillsWebGLBackground({ reducedMotion }: SkillsWebGLBack
 
       const particlesPerLayer = window.innerWidth < 640 ? 110 : 260;
       const layerSettings = [
-        { color: 0x22d3ee, size: 0.155, opacity: 0.58, depth: 2 },
-        { color: 0x3b82f6, size: 0.13, opacity: 0.46, depth: 0 },
-        { color: 0x8b5cf6, size: 0.11, opacity: 0.38, depth: -2 }
+        { color: 0xffc21a, size: 0.155, opacity: 0.58, depth: 2 },
+        { color: 0xffd469, size: 0.13, opacity: 0.46, depth: 0 },
+        { color: 0xffb02e, size: 0.11, opacity: 0.38, depth: -2 }
       ];
 
       const layers: ParticleLayer[] = layerSettings.map((setting, layerIndex) => {

@@ -41,11 +41,12 @@ const contactDetails = [
 
 export default function Contact() {
   return (
-    <section className="contact-v2 relative overflow-hidden">
+    <section className="contact-v2 relative overflow-hidden" data-motion-contact>
       <div className="section-shell">
         <SectionHeading
           eyebrow="Contact"
-          title="Have an Idea? Let's Build It."
+          title="Have an Idea?"
+          accent="Let's Build It."
           description="Open to job opportunities, collaboration, freelance projects, and technical conversations — share a few details and I'll get back to you soon."
         />
         <div className="mx-auto max-w-2xl">
