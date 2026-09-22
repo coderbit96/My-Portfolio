@@ -5,6 +5,8 @@ import {
   FaGamepad,
   FaGraduationCap,
   FaGithub,
+  FaHospital,
+  FaHotel,
   FaHeart,
   FaLayerGroup,
   FaMoneyBillWave,
@@ -50,6 +52,60 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "greenova",
+    slug: "greenova",
+    title: "Greenova",
+    shortDescription: "A luxury hotel booking platform with live availability, payments, guest accounts and a full admin back office.",
+    description: "A production-ready hotel website and room booking management system for a luxury retreat and spa. Combines a marketing site with live room availability, online payments, guest accounts and a complete admin back office.",
+    thumbnail: "/images/projects/greenova.png",
+    images: ["/images/projects/greenova.png"],
+    category: "Full Stack",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Mongoose", "NextAuth", "Razorpay", "Cloudinary"],
+    features: [
+      "Live room availability and booking flow",
+      "Razorpay payments with a mock gateway fallback",
+      "Guest accounts with Google and email sign-in",
+      "Admin back office for rooms, bookings and reviews"
+    ],
+    liveUrl: "https://greenova-nu.vercel.app",
+    githubUrl: "https://github.com/coderbit96/Greenova",
+    featured: true,
+    year: "2026",
+    status: "Live",
+    problem: "Independent hotels often run bookings through phone calls and spreadsheets, leaving availability unclear and payments manual.",
+    solution: "A single platform that pairs the public marketing site with real-time availability, online payment and an admin back office, so reservations and room management stay in one system.",
+    challenges: [],
+    repositoryName: "Greenova",
+    icon: FaHotel
+  },
+  {
+    id: "healthcare",
+    slug: "healthcare",
+    title: "Health Care Pvt. Ltd.",
+    shortDescription: "A hospital management system with a public site and role-based clinical workspaces for eight staff roles.",
+    description: "A single-hospital healthcare website and role-based hospital operations system. Pairs a public marketing site with secure clinical workspaces for administrators, doctors, nurses, receptionists, HR, lab technicians, pharmacists and patients.",
+    thumbnail: "/images/projects/healthcare.png",
+    images: ["/images/projects/healthcare.png"],
+    category: "Full Stack",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Mongoose", "Firebase Auth", "Framer Motion", "GSAP", "Docker"],
+    features: [
+      "Role-based access control across eight staff roles",
+      "Server-verified sessions using HTTP-only cookies",
+      "Appointments, diagnostics and billing workflows",
+      "Public site with specialist consultations and emergency care info"
+    ],
+    liveUrl: "https://health-care-mu-sooty.vercel.app",
+    githubUrl: "https://github.com/coderbit96/HealthCare",
+    featured: true,
+    year: "2026",
+    status: "Live",
+    problem: "Hospital staff work in very different roles, and a single shared dashboard either exposes too much or forces every team into a workflow that does not fit their job.",
+    solution: "Permissions are declared per role and enforced on the server for every request, so each role gets a workspace scoped to its own duties while the browser never decides what a user may access.",
+    challenges: [],
+    repositoryName: "HealthCare",
+    icon: FaHospital
+  },
   {
     id: "showtime",
     slug: "showtime",
