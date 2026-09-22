@@ -3,23 +3,27 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LenisOptions } from "lenis";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getGsap } from "@/lib/motion/gsap";
 
-/**
- * Keeps ScrollTrigger in step with Lenis. Lenis drives scroll on its own
- * rAF loop, so without this ScrollTrigger reads stale scroll positions and
- * scrubbed animations lag behind the page. It has to live inside the
- * ReactLenis subtree for `useLenis` to see the instance, and it must be
- * unconditional — the sticky project stack runs on tablets too, not just on
- * the desktop-pointer path that already had its own sync.
- */
+/** Drive scrolling and scroll animations on the same frame clock. */
 function LenisScrollTriggerSync() {
-  const lenis = useLenis(() => ScrollTrigger.update());
+  const lenis = useLenis();
 
   useEffect(() => {
     if (!lenis) return undefined;
+    const { gsap, ScrollTrigger } = getGsap();
+    const update = () => ScrollTrigger.update();
+    const tick = (time: number) => lenis.raf(time * 1000);
+
+    lenis.on("scroll", update);
+    // Run Lenis before GSAP renders its scrub tweens for this frame.
+    gsap.ticker.add(tick, false, true);
+    gsap.ticker.lagSmoothing(0);
     ScrollTrigger.refresh();
-    return undefined;
+    return () => {
+      lenis.off("scroll", update);
+      gsap.ticker.remove(tick);
+    };
   }, [lenis]);
 
   return null;
@@ -84,7 +88,7 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
   const lenisOptions = useMemo<LenisOptions>(
     () => ({
       anchors: { offset: -88 },
-      autoRaf: true,
+      autoRaf: false,
       duration: 1.2,
       easing: (time: number) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
       gestureOrientation: "vertical",

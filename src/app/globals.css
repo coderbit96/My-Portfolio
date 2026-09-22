@@ -616,14 +616,11 @@ main > section:not(#home) {
   contain-intrinsic-size: auto 900px;
 }
 
-/*
- * The projects showcase reserves a tall scroll runway (its own child is
- * several viewports high) so the card rail can be driven horizontally.
- * `content-visibility: auto` would stop laying that child out and report
- * the placeholder `contain-intrinsic-size` instead, collapsing the section
- * to ~900px and destroying the scroll distance the rail depends on.
- * Scoped to this one section; every other section keeps the optimisation.
- */
+/* ScrollTrigger measures the project runway before it enters view. Keep
+   preceding sections laid out too: placeholder heights from content-visibility
+   would shift the entire deck after its pin start/end positions are measured. */
+main > section#about,
+main > section#skills,
 main > section#projects {
   content-visibility: visible;
   contain-intrinsic-size: auto;

@@ -338,16 +338,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", onResize);
     });
 
-    // Images inside the project cards change the stack height as they load.
-    const stackImages = Array.from(
-      document.querySelectorAll<HTMLImageElement>("[data-motion-project-stack] img")
-    );
-    stackImages.forEach((image) => {
-      if (image.complete) return;
-      image.addEventListener("load", refresh, { once: true });
-      cleanup.push(() => image.removeEventListener("load", refresh));
-    });
-
     return () => cleanup.forEach((fn) => fn());
   });
 

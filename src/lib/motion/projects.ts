@@ -35,10 +35,12 @@ export function initProjectStack(section: HTMLElement) {
       stack.dataset.projectsPinned = "true";
       let baseTop = 80;
       let edgeStep = 8;
+      let entryOffset = 70;
       const measure = () => {
         const nav = document.querySelector<HTMLElement>("[data-motion-nav]");
         const navTop = nav ? parseFloat(getComputedStyle(nav).marginTop) || 0 : 0;
         const compact = window.innerWidth < 768;
+        entryOffset = window.innerWidth < 1024 ? 35 : 70;
         // Phones get a tighter gap under the nav so the card keeps more of
         // the short viewport for its own content.
         baseTop = Math.max(compact ? 56 : 72, (nav?.offsetHeight ?? 56) + navTop + (compact ? 12 : 24));
@@ -54,22 +56,29 @@ export function initProjectStack(section: HTMLElement) {
       const pinTop = (index: number) => baseTop + index * edgeStep;
 
       // Animate the inside only: the article's transform belongs to its pin.
-      const progress = cards.map(() => 0);
+      const progress = cards.map(() => ({ value: 0 }));
+      let renderPending = true;
+      const requestRender = () => { renderPending = true; };
       gsap.set(inners, { transformOrigin: "50% 0%", scale: 1, y: 0 });
       gsap.set(dims, { opacity: 0 });
       const setScale = inners.map((inner) => gsap.quickSetter(inner, "scale"));
       const setY = inners.map((inner) => gsap.quickSetter(inner, "y", "px"));
       const setDim = dims.map((dim) => gsap.quickSetter(dim, "opacity"));
       const render = () => {
+        if (!renderPending) return;
+        renderPending = false;
         let depth = 0;
         for (let index = cards.length - 1; index >= 0; index -= 1) {
-          const entry = index === 0 ? 1 : progress[index];
+          const entry = index === 0 ? 1 : progress[index].value;
           setScale[index](1 - (1 - entry) * 0.03 - Math.min(depth, 3) * 0.015);
-          setY[index]((1 - entry) * (window.innerWidth < 1024 ? 35 : 70));
+          setY[index]((1 - entry) * entryOffset);
           setDim[index](Math.min(depth, 3) * 0.08);
-          depth += progress[index];
+          depth += progress[index].value;
         }
       };
+
+      // Batch all entry changes into one render per animation frame.
+      gsap.ticker.add(render);
 
       const pins = cards.map((card, index) => ScrollTrigger.create({
         id: `projects-pin-${index}`,
@@ -87,14 +96,19 @@ export function initProjectStack(section: HTMLElement) {
 
       cards.forEach((card, index) => {
         if (index > 0) {
-          ScrollTrigger.create({
-            id: `projects-entry-${index}`,
-            trigger: slots[index],
-            start: "top bottom",
-            end: () => `top top+=${pinTop(index)}`,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => { progress[index] = self.progress; render(); },
-            onRefresh: (self) => { progress[index] = self.progress; render(); }
+          gsap.fromTo(progress[index], { value: 0 }, {
+            value: 1,
+            ease: "none",
+            onUpdate: requestRender,
+            scrollTrigger: {
+              id: `projects-entry-${index}`,
+              trigger: slots[index],
+              start: "top bottom",
+              end: () => `top top+=${pinTop(index)}`,
+              scrub: 0.25,
+              invalidateOnRefresh: true,
+              onRefresh: requestRender
+            }
           });
         }
 
@@ -116,7 +130,7 @@ export function initProjectStack(section: HTMLElement) {
               ...(nextPin
                 ? { end: () => nextPin.start }
                 : { endTrigger: stack, end: "bottom bottom" }),
-              scrub: true,
+              scrub: 0.25,
               invalidateOnRefresh: true
             }
           });
@@ -140,6 +154,7 @@ export function initProjectStack(section: HTMLElement) {
       render();
       refresh();
       return () => {
+        gsap.ticker.remove(render);
         ScrollTrigger.removeEventListener("refreshInit", measure);
         delete stack.dataset.projectsPinned;
         stack.style.removeProperty("--project-scroll-step");
@@ -172,8 +187,8 @@ export function initProjectStack(section: HTMLElement) {
     });
   }, section);
 
-  const images = Array.from(stack.querySelectorAll("img"));
-  images.forEach((image) => image.addEventListener("load", refresh));
+  // Project images fill reserved frames; loading them does not change layout.
+  // Refreshing pins on every lazy image load causes visible scroll hitches.
   window.addEventListener("load", refresh);
   // Guarded and caught to match MotionProvider: metrics change once webfonts
   // land, but a browser without the API must not throw here.
@@ -183,7 +198,6 @@ export function initProjectStack(section: HTMLElement) {
   return () => {
     disposed = true;
     cancelAnimationFrame(refreshFrame);
-    images.forEach((image) => image.removeEventListener("load", refresh));
     window.removeEventListener("load", refresh);
     context.revert();
   };

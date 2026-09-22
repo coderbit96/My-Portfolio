@@ -22,9 +22,7 @@ export default function CinematicScroll({
   heroVisualRef,
   nextSectionRef
 }: CinematicScrollProps) {
-  const lenis = useLenis(() => {
-    ScrollTrigger.update();
-  });
+  const lenis = useLenis();
   const desktopMotionEnabled = useDesktopMotion();
 
   useEffect(() => {
