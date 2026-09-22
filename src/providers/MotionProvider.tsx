@@ -118,9 +118,8 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
         (heading) =>
           // About runs its own copy of this below.
           !heading.hasAttribute("data-motion-about-heading") &&
-          // SectionHeading (Contact) already animates its words with Framer
-          // Motion; splitting it as well would leave two systems fighting
-          // over the same transforms.
+          // Skip headings that opt into their own word animation to avoid
+          // two systems fighting over the same transforms.
           !heading.querySelector("[data-text-reveal]")
       );
 
@@ -137,6 +136,27 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
             start: "top 88%",
             end: "bottom 12%",
             toggleActions: "restart reverse restart reverse"
+          }
+        });
+      });
+    }
+
+    // Use About's word-by-word reading reveal for every section introduction.
+    // The reduced-motion guard above leaves the original text fully readable.
+    if (motion.aboutScrub) {
+      document.querySelectorAll<HTMLElement>("[data-motion-section-copy]").forEach((copy) => {
+        const split = new SplitText(copy, { type: "words" });
+        cleanup.push(() => split.revert());
+        gsap.fromTo(split.words, { opacity: 0.14 }, {
+          opacity: 1,
+          duration: 1,
+          stagger: 0.35,
+          ease: "none",
+          scrollTrigger: {
+            trigger: copy,
+            start: "top 82%",
+            end: "bottom 52%",
+            scrub: 0.6
           }
         });
       });

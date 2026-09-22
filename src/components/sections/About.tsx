@@ -55,7 +55,7 @@ export default function About() {
             <motion.p
               variants={fadeUp}
               data-motion-about-copy
-              className="max-w-[21em] text-left text-[clamp(1.15rem,3vw,1.65rem)] leading-[1.28] text-primary"
+              className="section-intro-copy section-intro-copy--about"
             >
               I&apos;m Joydip Ghosh, an AI Full Stack Developer focused on turning clear
               ideas into responsive, maintainable web applications. My work

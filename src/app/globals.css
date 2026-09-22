@@ -322,6 +322,24 @@ body::selection {
   }
 }
 
+/* Section introductions share the reference's readable, full-width body font.
+   Opacity belongs to the scroll animation, never a permanent text gradient. */
+.section-intro-copy {
+  max-width: 21em;
+  margin: clamp(2rem, 3.5vw, 2.75rem) 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  font-weight: 400;
+  font-stretch: normal;
+  line-height: 1.28;
+  text-align: left;
+}
+
+.section-intro-copy--about {
+  margin-top: 0;
+}
+
 .about-capability-list { display: block; }
 
 .about-capability-item {
@@ -4260,14 +4278,6 @@ main > section#projects {
   margin: 1.35rem 0 0;
 }
 
-.projects-showcase__lead {
-  margin: 1.5rem 0 0;
-  max-width: 34rem;
-  color: var(--text-secondary);
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
-  line-height: 1.7;
-}
-
 /* --- the stack ----------------------------------------------------------- */
 
 .projects-showcase__stack {
@@ -4304,7 +4314,7 @@ main > section#projects {
   flex-direction: column;
   gap: 0.9rem;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 2px solid #99613D;
   border-radius: var(--radius-xl);
   /* Fully opaque: the cards now pass over the skills marquee, and any
      transparency here would let its text show through them. */

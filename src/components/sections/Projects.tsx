@@ -116,7 +116,7 @@ function ProjectCard({
 
           {project.technologies.length ? (
             <ul className="showcase-card__tech" aria-label={`Technologies used in ${project.title}`}>
-              {project.technologies.slice(0, 4).map((technology) => (
+              {project.technologies.map((technology) => (
                 <li key={technology}>{technology}</li>
               ))}
             </ul>
@@ -222,7 +222,7 @@ export default function Projects() {
             <GradientText>Experiences</GradientText>
           </motion.h2>
 
-          <motion.p variants={fadeUp} className="projects-showcase__lead">
+          <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
             A selection of {showcaseProjects.length} thoughtful digital experiences built
             with clean design and dependable engineering, using React, Next.js,
             TypeScript and the MERN stack.

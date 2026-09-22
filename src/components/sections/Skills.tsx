@@ -148,7 +148,7 @@ export default function Skills() {
               <span className="motion-equalizer" data-motion-equalizer aria-hidden="true"><i /><i /><i /><i /></span>
             </button>
           </motion.div>
-          <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
+          <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
             A practical full-stack toolkit grouped by how I use it across interfaces,
             APIs, databases, deployments, and day-to-day engineering workflow.
           </motion.p>

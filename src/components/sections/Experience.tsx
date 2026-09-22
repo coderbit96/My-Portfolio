@@ -33,7 +33,7 @@ export default function Experience() {
             <span>My Professional </span>
             <GradientText>Journey</GradientText>
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
+          <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
             A concise timeline of Joydip&apos;s current software development role
             and internship experience.
           </motion.p>

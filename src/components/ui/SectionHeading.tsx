@@ -25,19 +25,19 @@ export default function SectionHeading({ eyebrow, title, accent, description }: 
         {accent ? (
           <>
             <span>
-              <TextReveal text={`${title} `} mode="words" />
+              {title}{" "}
             </span>
             <GradientText>
-              <TextReveal text={accent} mode="words" />
+              {accent}
             </GradientText>
           </>
         ) : (
           <GradientText>
-            <TextReveal text={title} mode="words" />
+            {title}
           </GradientText>
         )}
       </h2>
-      {description ? <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">{description}</p> : null}
+      {description ? <p className="section-intro-copy" data-motion-section-copy>{description}</p> : null}
     </Reveal>
   );
 }

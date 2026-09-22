@@ -161,7 +161,8 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           <motion.p
             variants={fadeUp}
             data-hero-entry="subtitle"
-            className="hero-description mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg"
+            className="hero-description section-intro-copy"
+            data-motion-section-copy
           >
             I design and develop modern web applications with Next.js, React,
             TypeScript, Node.js, and MongoDB — focused on clean architecture,

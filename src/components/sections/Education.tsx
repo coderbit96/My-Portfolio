@@ -171,7 +171,7 @@ export default function Education() {
             <span>Education </span>
             <GradientText>Foundation</GradientText>
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
+          <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
             Academic documents preserved from the original portfolio, kept compact
             and easy to verify.
           </motion.p>
