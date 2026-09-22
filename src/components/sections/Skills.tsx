@@ -131,7 +131,7 @@ export default function Skills() {
             className="skills-heading-row mt-6"
           >
             <h2 className="section-heading">
-              <span>Technologies </span>
+              <span>Full Stack Developer Skills &amp; Technologies </span>
               <GradientText>I Work With</GradientText>
             </h2>
             <button

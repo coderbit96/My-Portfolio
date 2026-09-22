@@ -30,7 +30,7 @@ export default function Experience() {
             <SectionEyebrow>Experience</SectionEyebrow>
           </motion.div>
           <motion.h2 variants={fadeUp} className="section-heading mt-6">
-            <span>My Professional </span>
+            <span>Web Development Experience &mdash; My Professional </span>
             <GradientText>Journey</GradientText>
           </motion.h2>
           <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>

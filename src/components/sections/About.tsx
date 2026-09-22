@@ -46,7 +46,7 @@ export default function About() {
             data-motion-about-heading
             className="section-heading about-reference-heading text-left"
           >
-            <span>Passionate about building </span>
+            <span>About Joydip Ghosh &mdash; Building </span>
             <GradientText>Innovative Solutions.</GradientText>
           </motion.h2>
 

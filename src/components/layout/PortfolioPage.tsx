@@ -14,6 +14,7 @@ import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
+import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
 import { ScrollSpyProvider } from "@/providers/ScrollSpyProvider";
 
@@ -49,6 +50,9 @@ export default function PortfolioPage() {
         </ObservedSection>
         <ObservedSection id="education" minHeight="650px">
           <Education />
+        </ObservedSection>
+        <ObservedSection id="faq" minHeight="520px">
+          <Faq />
         </ObservedSection>
         <ObservedSection id="contact" minHeight="850px">
           <Contact />

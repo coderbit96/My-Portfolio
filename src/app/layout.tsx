@@ -5,8 +5,11 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import AppProviders from "@/providers/AppProviders";
 import Analytics from "@/components/seo/Analytics";
+import GoogleTagManager from "@/components/seo/GoogleTagManager";
+import GoogleTagManagerNoScript from "@/components/seo/GoogleTagManagerNoScript";
 import { siteConfig } from "@/data/site";
-import { serializeJsonLd } from "@/lib/structuredData";
+import { createFaqJsonLd, serializeJsonLd } from "@/lib/structuredData";
+import { faqs } from "@/data/faq";
 
 /*
  * Variable font: loading the wght axis as a range rather than fixed weights
@@ -167,6 +170,16 @@ const structuredData = {
         },
         skills: "Next.js, React, TypeScript, Node.js, MongoDB, MERN stack, website development"
       },
+      knowsLanguage: [
+        { "@type": "Language", name: "English", alternateName: "en" },
+        { "@type": "Language", name: "Bengali", alternateName: "bn" },
+        { "@type": "Language", name: "Hindi", alternateName: "hi" }
+      ],
+      nationality: { "@type": "Country", name: "India" },
+      seeks: {
+        "@type": "Demand",
+        name: "Freelance and full-time Full Stack Developer opportunities"
+      },
       knowsAbout: [
         "Next.js",
         "React",
@@ -217,6 +230,7 @@ const structuredData = {
         "@id": `${siteConfig.url}/#person`
       }
     },
+    createFaqJsonLd(faqs),
     {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.url}/#services`,
@@ -234,7 +248,31 @@ const structuredData = {
         "Website Development",
         "Web Development",
         "React and Next.js Development"
-      ]
+      ],
+      image: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
+      email: siteConfig.email,
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kolkata",
+        addressRegion: "West Bengal",
+        addressCountry: "IN"
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Web Development Services",
+        itemListElement: [
+          "Full Stack Web Application Development",
+          "React and Next.js Frontend Development",
+          "Node.js and REST API Development",
+          "MERN Stack Development",
+          "Responsive Website Development",
+          "WordPress Development and SEO"
+        ].map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: service }
+        }))
+      }
     }
   ]
 };
@@ -255,8 +293,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               'try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}'
           }}
         />
+        <GoogleTagManager />
       </head>
       <body className={bricolage.variable}>
+        <GoogleTagManagerNoScript />
         {/*
           * Plain <script> rather than next/script: JSON-LD is inert data
           * that only needs to be present in the markup for crawlers. React

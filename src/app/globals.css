@@ -1793,6 +1793,26 @@ a:focus-visible {
     0 0 28px rgba(var(--accent-rgb), 0.14);
 }
 
+/* Third line of the hero H1. Steps down in size and weight so the heading
+   can carry the location without reading as three equal-weight slogans. */
+.hero-h1-line {
+  display: inline-block;
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-secondary, rgba(203, 213, 225, 0.92));
+}
+
+/* Former H1 slogan, demoted to a tagline under the heading. */
+.hero-tagline {
+  margin-top: 0.85rem;
+  font-size: clamp(1.02rem, 1.7vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  opacity: 0.86;
+}
+
 /* Override the shared muted slate colour for the availability label. */
 .hero-v2 [data-hero-entry="links"] > .text-slate-200 {
   color: var(--text-primary) !important;
@@ -4853,4 +4873,160 @@ button.project-link {
 
 button.project-link.project-link--primary {
   background: rgba(var(--accent-rgb), 0.14);
+}
+
+/* ---------------------------------------------------------------------------
+   FAQ section
+   Native <details> accordion. Colours come from the themed tokens so the
+   section follows light/dark without a second rule set.
+--------------------------------------------------------------------------- */
+.faq-list {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 56rem;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  padding: 0 1.25rem;
+  transition: border-color 0.28s ease, background 0.28s ease;
+}
+
+.faq-item[open],
+.faq-item:hover {
+  border-color: rgba(var(--accent-rgb), 0.38);
+}
+
+.faq-item__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Hide the default disclosure triangle in both engines. */
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__marker {
+  position: relative;
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.faq-item__marker::before,
+.faq-item__marker::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent-rgb));
+  transform: translateY(-50%);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.faq-item__marker::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.faq-item[open] .faq-item__marker::after {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0;
+}
+
+.faq-item__answer {
+  padding: 0 0 1.25rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-item__marker::before,
+  .faq-item__marker::after {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Related projects — internal linking block on each case study
+--------------------------------------------------------------------------- */
+.project-detail-page__related {
+  margin-top: 3.5rem;
+}
+
+.project-detail-page__related > h2 {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.4rem;
+}
+
+.project-detail-page__related ul {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.project-detail-page__related a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  text-decoration: none;
+  transition: border-color 0.28s ease, transform 0.28s ease;
+}
+
+.project-detail-page__related a:hover {
+  border-color: rgba(var(--accent-rgb), 0.42);
+  transform: translateY(-3px);
+}
+
+.project-detail-page__related-category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--accent-rgb));
+}
+
+.project-detail-page__related-title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.project-detail-page__related-copy {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-detail-page__related a {
+    transition: none;
+  }
+  .project-detail-page__related a:hover {
+    transform: none;
+  }
 }

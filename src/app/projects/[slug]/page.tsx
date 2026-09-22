@@ -57,6 +57,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const projectJsonLd = createProjectJsonLd(project);
+  /*
+   * Related case studies. Each project page previously linked only back to
+   * the homepage, leaving 20+ static pages as crawl dead-ends with no link
+   * equity flowing between them. Same-category projects come first, then
+   * whatever else is needed to fill three slots.
+   */
+  const relatedProjects = [
+    ...projects.filter((item) => item.slug !== project.slug && item.category === project.category),
+    ...projects.filter((item) => item.slug !== project.slug && item.category !== project.category)
+  ].slice(0, 3);
   const implementationSummary = project.solution || project.problem;
   const projectFeatures = project.features.length
     ? project.features
@@ -153,6 +163,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </p>
             </section>
           </div>
+
+          {relatedProjects.length ? (
+            <section className="project-detail-page__related" aria-labelledby="related-projects">
+              <h2 id="related-projects">Related Projects by Joydip Ghosh</h2>
+              <ul>
+                {relatedProjects.map((related) => (
+                  <li key={related.slug}>
+                    <Link href={`/projects/${related.slug}`}>
+                      <span className="project-detail-page__related-category">{related.category}</span>
+                      <span className="project-detail-page__related-title">{related.title}</span>
+                      <span className="project-detail-page__related-copy">{related.shortDescription}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <aside className="project-detail-page__next" aria-label="Continue exploring">
             <div>

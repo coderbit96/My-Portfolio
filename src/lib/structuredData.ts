@@ -1,3 +1,4 @@
+import type { FaqItem } from "@/data/faq";
 import type { Project } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
@@ -63,5 +64,24 @@ export function createProjectJsonLd(project: Project) {
         sameAs: project.liveUrl || undefined
       }
     ]
+  };
+}
+
+/**
+ * FAQPage schema. Mirrors the visible FAQ section — Google only grants the
+ * rich result when the same question/answer text is rendered on the page.
+ */
+export function createFaqJsonLd(items: FaqItem[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${siteConfig.url}/#faq`,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
   };
 }

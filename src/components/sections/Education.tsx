@@ -168,7 +168,7 @@ export default function Education() {
             <SectionEyebrow>Education</SectionEyebrow>
           </motion.div>
           <motion.h2 variants={fadeUp} className="section-heading mt-6">
-            <span>Education </span>
+            <span>Education &amp; Technical </span>
             <GradientText>Foundation</GradientText>
           </motion.h2>
           <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>

@@ -154,9 +154,17 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             data-hero-entry="heading"
             className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-white"
           >
-            <span className="inline-block whitespace-nowrap">I Create Modern</span>{" "}
-            <GradientText className="inline-block whitespace-nowrap">Web Experiences.</GradientText>
+            <span className="inline-block whitespace-nowrap">Joydip Ghosh</span>{" "}
+            <GradientText className="inline-block whitespace-nowrap">Full Stack Developer</GradientText>{" "}
+            <span className="hero-h1-line">in Kolkata, India</span>
           </motion.h1>
+
+          {/* The former H1 slogan. It still opens the page visually, but as a
+              tagline rather than the H1, so the heading itself can carry the
+              name/role/location that the page actually ranks for. */}
+          <motion.p variants={fadeUp} data-hero-entry="tagline" className="hero-tagline">
+            I create modern web experiences.
+          </motion.p>
 
           <motion.p
             variants={fadeUp}

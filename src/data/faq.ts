@@ -1,0 +1,46 @@
+/**
+ * Visible FAQ content, also emitted as FAQPage JSON-LD. Google requires the
+ * answers to be present on the page for the structured data to qualify, so
+ * this single source feeds both the rendered section and the schema.
+ *
+ * Questions are phrased the way the queries are actually typed ("who is",
+ * "can I hire", "what technologies"), which is what long-tail and voice
+ * search match against.
+ */
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const faqs: FaqItem[] = [
+  {
+    question: "Who is Joydip Ghosh?",
+    answer:
+      "Joydip Ghosh is a Full Stack Developer based in Kolkata, West Bengal, India. He builds AI-enabled web applications using React, Next.js, TypeScript, Node.js and MongoDB, covering both the frontend interface and the backend APIs that support it."
+  },
+  {
+    question: "What technologies does Joydip Ghosh work with?",
+    answer:
+      "His core stack is the MERN stack — MongoDB, Express.js, React and Node.js — together with Next.js, TypeScript and Tailwind CSS on the frontend. He also works with REST API development, WordPress, PHP, Java and Python, and handles deployment and performance optimisation."
+  },
+  {
+    question: "Can I hire Joydip Ghosh as a freelance web developer?",
+    answer:
+      "Yes. Joydip Ghosh is available for freelance projects, contract work and full-time roles. He takes on website development, web application development, and React or Next.js projects for clients in Kolkata, across India, and remotely worldwide. You can reach him through the contact form on this site."
+  },
+  {
+    question: "Where is Joydip Ghosh located?",
+    answer:
+      "He is based in Kolkata, West Bengal, India, and works with clients locally as well as remotely with teams in other time zones."
+  },
+  {
+    question: "What kind of projects does Joydip Ghosh build?",
+    answer:
+      "His portfolio includes e-commerce platforms, management systems, healthcare and sustainability applications, booking platforms and currency tools. Each project covers responsive frontend work, backend API design and production deployment."
+  },
+  {
+    question: "How can I see Joydip Ghosh's resume?",
+    answer:
+      "The full resume is available to preview in the browser or download as a PDF from the resume page of this portfolio."
+  }
+];

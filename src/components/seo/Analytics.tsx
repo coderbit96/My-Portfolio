@@ -1,8 +1,12 @@
 import Script from "next/script";
 
 /**
- * Site-wide Google Analytics 4 tag. The public measurement ID can be
- * overridden with NEXT_PUBLIC_GA_MEASUREMENT_ID in the deployment environment.
+ * Google Analytics 4 via gtag.js.
+ *
+ * Kept independent of the GTM container (<GoogleTagManager />) so direct GA4
+ * reporting keeps working if the container is ever paused or emptied. The
+ * measurement ID can be overridden with NEXT_PUBLIC_GA_MEASUREMENT_ID, or set
+ * to an empty string to disable the tag.
  */
 export default function Analytics() {
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-7YW359204R";

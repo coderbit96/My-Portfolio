@@ -218,7 +218,7 @@ export default function Projects() {
             className="section-heading projects-showcase__heading"
             data-motion-projects-heading
           >
-            <span>Turning Ideas Into </span>
+            <span>Web Development Projects &mdash; Turning Ideas Into </span>
             <GradientText>Experiences</GradientText>
           </motion.h2>
 
