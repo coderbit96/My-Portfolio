@@ -238,7 +238,13 @@ export default function Hero({ nextSectionRef }: HeroProps) {
                 <motion.div
                   key={tech.label}
                   className={`hero-tech-card ${tech.className}`}
-                  aria-label={tech.label}
+                  /*
+                   * Decorative. `aria-label` is prohibited on a plain <div>
+                   * with no role, and these icons only echo the stack that
+                   * the hero paragraph and the Skills section already state
+                   * in text, so there is nothing to announce here.
+                   */
+                  aria-hidden="true"
                   animate={motionEnabled ? { y: [0, index % 2 === 0 ? -7 : 7, 0] } : undefined}
                   transition={
                     motionEnabled

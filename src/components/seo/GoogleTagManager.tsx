@@ -11,11 +11,15 @@
  *
  * Pairs with <GoogleTagManagerNoScript />, which supplies the body iframe.
  *
- * The container request itself is deferred until the page has loaded (and
- * then to an idle slot), because fetching and executing gtm.js during the
- * initial render competed with the hero for main-thread time. The snippet
- * still ships verbatim in the served <head>, so GTM's install check — which
- * only reads the HTML — continues to pass.
+ * The container request is deferred until the visitor first interacts
+ * (pointer, key, touch, wheel or scroll), with an 8s fallback so a passive
+ * reader is still counted. gtm.js is ~460KB and was the largest single
+ * block of main-thread time on mobile; loading it during the initial render
+ * competed directly with the hero for the CPU.
+ *
+ * Every real session still fires: any scroll or tap arms it, and the
+ * timeout covers the rest. The snippet itself ships verbatim in the served
+ * <head>, so GTM's install check — which only reads the HTML — still passes.
  */
 export default function GoogleTagManager() {
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5TC6PR3D";
@@ -29,8 +33,13 @@ export default function GoogleTagManager() {
 new Date().getTime(),event:'gtm.js'});function g(){var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
-var r=function(){w.requestIdleCallback?w.requestIdleCallback(g,{timeout:3000}):w.setTimeout(g,1500);};
-'complete'===d.readyState?r():w.addEventListener('load',r);
+var done=false,r=function(){if(done)return;done=true;
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(e){w.removeEventListener(e,r,{passive:true});});
+w.requestIdleCallback?w.requestIdleCallback(g,{timeout:2000}):w.setTimeout(g,200);};
+var arm=function(){
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(e){w.addEventListener(e,r,{passive:true,once:true});});
+w.setTimeout(r,8000);};
+'complete'===d.readyState?arm():w.addEventListener('load',arm);
 })(window,document,'script','dataLayer','${gtmId}');`
       }}
     />

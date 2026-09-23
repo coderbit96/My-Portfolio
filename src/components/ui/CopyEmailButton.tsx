@@ -46,8 +46,14 @@ export default function CopyEmailButton({ email }: CopyEmailButtonProps) {
     }
   };
 
+  /*
+   * No aria-label on the button: its own content ("<email>" + "Copy"/"Copied")
+   * is already a correct accessible name. Any wording that did not contain the
+   * visible text verbatim failed axe's label-content-name-mismatch, which also
+   * breaks speech-input users, who say what they see on screen.
+   */
   return (
-    <button type="button" className="copy-email-button" onClick={handleCopy} aria-label={`Copy ${email} to clipboard`}>
+    <button type="button" className="copy-email-button" onClick={handleCopy}>
       <FaEnvelope aria-hidden="true" />
       <span className="copy-email-button__address">{email}</span>
       <span className={`copy-email-button__status${copied ? " copy-email-button__status--copied" : ""}`} aria-live="polite">

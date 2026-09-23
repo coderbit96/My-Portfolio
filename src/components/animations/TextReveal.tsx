@@ -43,7 +43,6 @@ function WordStaggerReveal({ text, className }: { text: string; className: strin
       /* Marks this subtree as already animated, so the global heading
          SplitText reveal skips it instead of double-animating the words. */
       data-text-reveal
-      aria-label={text}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.8 }}
@@ -52,6 +51,13 @@ function WordStaggerReveal({ text, className }: { text: string; className: strin
         visible: { transition: { staggerChildren: 0.065 } }
       }}
     >
+      {/*
+        * The animated word spans below are aria-hidden, so the readable copy
+        * lives here. This replaces an `aria-label` on the wrapper, which ARIA
+        * prohibits on the roles this component renders as (it is used with
+        * `as="p"`), while giving assistive tech exactly the same text.
+        */}
+      <span className="sr-only">{text}</span>
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
           {/* pb + negative mb reserve clip-box room for descenders (y, p, g, j, q)

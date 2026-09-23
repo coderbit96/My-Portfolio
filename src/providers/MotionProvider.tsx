@@ -151,7 +151,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
         );
 
         headings.forEach((heading) => {
-          const split = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
+          const split = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true, aria: "none" });
           cleanup.push(() => split.revert());
           gsap.from(split.lines, {
             yPercent: 118,
@@ -187,7 +187,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       // The reduced-motion guard above leaves the original text fully readable.
       if (motion.aboutScrub) {
         document.querySelectorAll<HTMLElement>("[data-motion-section-copy]").forEach((copy) => {
-          const split = new SplitText(copy, { type: "words" });
+          const split = new SplitText(copy, { type: "words", aria: "none" });
           cleanup.push(() => split.revert());
           gsap.fromTo(split.words, { opacity: 0.14 }, {
             opacity: 1,
@@ -220,14 +220,14 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
             if (eyebrowLabel) eyebrowTimeline.from(eyebrowLabel, { immediateRender: false, x: -16, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.15);
           }
           if (heading) {
-            const headingSplit = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true });
+            const headingSplit = new SplitText(heading, { type: "lines", mask: "lines", autoSplit: true, aria: "none" });
             cleanup.push(() => headingSplit.revert());
             // Same toggleActions as the other section headings, so About
             // replays on scroll-up rather than only on first entry.
             gsap.from(headingSplit.lines, { yPercent: 118, duration: 0.95, stagger: 0.11, ease: "power4.out", immediateRender: false, scrollTrigger: { trigger: heading, start: "top 88%", end: "bottom top", toggleActions: "restart reverse restart reverse" } });
           }
           if (copy) {
-            copySplit = new SplitText(copy, { type: "words" });
+            copySplit = new SplitText(copy, { type: "words", aria: "none" });
             // Reference timing: a long per-word stagger so the paragraph fills in
             // sequentially across the scrub rather than brightening all at once.
             gsap.fromTo(copySplit.words, { opacity: 0.14 }, { opacity: 1, duration: 1, stagger: 0.35, ease: "none", scrollTrigger: { trigger: copy, start: "top 82%", end: "bottom 52%", scrub: 0.6 } });

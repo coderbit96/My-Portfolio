@@ -148,7 +148,9 @@ export default function Navbar() {
             href={resumeHref}
             download="Joydip-Ghosh-Resume.pdf"
             className="navbar-cv-link"
-            aria-label="Download Joydip Ghosh resume"
+            /* Contains the visible text ("Download Resume") so speech input
+               can target the control by what it reads on screen. */
+            aria-label="Download Resume - Joydip Ghosh"
           >
             <FaDownload aria-hidden="true" />
             Download Resume

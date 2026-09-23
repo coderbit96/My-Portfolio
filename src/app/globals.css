@@ -238,6 +238,7 @@ body::selection {
    tint), so any height it takes beyond the glyphs themselves reads as empty
    space rather than design — hence the tight line-height and the clamp
    ceiling, which was 5.5rem and left ~60px of apparent blank at wide widths. */
+.motion-footer-name::before { content: "JOYDIP GHOSH"; }
 .motion-footer-name { pointer-events: none; margin: -1.5rem 0 0; padding: 0 1rem; color: color-mix(in srgb, var(--accent-cyan) 12%, transparent); font-size: clamp(1.75rem, 5.2vw, 3.75rem); font-weight: 800; line-height: .62; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
 
 /* About section: reference-inspired editorial feature rows, using the existing palette. */

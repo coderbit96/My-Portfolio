@@ -77,7 +77,14 @@ function ProjectCard({
                 fill
                 sizes="(min-width: 860px) 52vw, 92vw"
                 className="showcase-card__image"
-                loading={index < 2 ? "eager" : "lazy"}
+                /*
+                 * All lazy. The projects deck sits far below the fold, but
+                 * `eager` made Next.js emit <link rel="preload"> for the
+                 * first two screenshots, so they raced the hero image for
+                 * bandwidth on first load and triggered Chrome's "preloaded
+                 * but not used within a few seconds" console warning.
+                 */
+                loading="lazy"
               />
             </div>
           ) : (
