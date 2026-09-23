@@ -1787,10 +1787,9 @@ a:focus-visible {
 }
 
 .hero-description {
-  color: var(--text-primary) !important;
-  text-shadow:
-    0 0 12px rgba(var(--accent-rgb), 0.24),
-    0 0 28px rgba(var(--accent-rgb), 0.14);
+  color: #fff !important;
+  opacity: 1;
+  text-shadow: none;
 }
 
 /* Third line of the hero H1. Steps down in size and weight so the heading
@@ -2406,7 +2405,7 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   transform-origin: top;
-  background: linear-gradient(180deg, var(--brand-blue), var(--accent-cyan), var(--accent-purple));
+  background: rgba(34, 197, 94, 0.72);
 }
 
 .experience-timeline-item {
@@ -2461,16 +2460,17 @@ a:focus-visible {
 }
 
 .experience-timeline-card:hover {
-  border-color: rgba(34, 197, 94, 0.72);
+  border-width: 1px;
+  border-color: rgba(180, 91, 57, 0.95);
   box-shadow:
-    0 0 0 1px rgba(34, 197, 94, 0.2),
-    0 16px 38px rgba(34, 197, 94, 0.2),
-    0 0 42px rgba(34, 197, 94, 0.16);
+    0 0 0 1px rgba(138, 66, 43, 0.2),
+    0 16px 38px rgba(138, 66, 43, 0.2),
+    0 0 42px rgba(138, 66, 43, 0.16);
   transform: translateY(-2px);
 }
 
 .experience-timeline-card:hover::before {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), transparent 48%);
+  background: linear-gradient(135deg, rgba(138, 66, 43, 0.18), transparent 48%);
   opacity: 1;
 }
 
@@ -4440,76 +4440,6 @@ main > section#projects {
   padding: 0.15rem 0.4rem 0.4rem;
 }
 
-.showcase-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.showcase-card__category {
-  color: var(--accent-text);
-}
-
-.showcase-card__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
-}
-
-.showcase-card__status--live {
-  background: rgba(61, 220, 151, 0.12);
-  color: var(--success-text);
-}
-
-.showcase-card__status--repo {
-  background: rgba(148, 163, 184, 0.12);
-  color: var(--text-secondary);
-}
-
-.showcase-card__status--live i {
-  position: relative;
-  display: block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.showcase-card__status--live i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: currentColor;
-  animation: showcase-ping 1.8s ease-out infinite;
-}
-
-@keyframes showcase-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-
-  to {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
-
-.showcase-card__count {
-  margin-left: auto;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
 .showcase-card__title {
   margin: 0;
   font-size: clamp(1.6rem, 6vw, 2.2rem);
@@ -4663,9 +4593,6 @@ main > section#projects {
     min-height: 12rem;
   }
 
-  .showcase-card__status--live i::after {
-    animation: none;
-  }
 }
 
 /*
@@ -4731,6 +4658,57 @@ main > section#projects {
   /* Nothing can stack on top, so the dim veil would only mute the card. */
   .showcase-card__dim {
     display: none;
+  }
+}
+
+/* Responsive hardening: keep controls, long labels, and embedded content
+   inside the viewport on phones without changing the desktop composition. */
+@media (max-width: 640px) {
+  .about-resume-link {
+    flex: 1 1 100%;
+  }
+
+  .about-resume-link__label {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-details__item {
+    min-width: 0;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .contact-details__value {
+    font-size: clamp(0.9rem, 4vw, 1.05rem);
+  }
+
+  .copy-email-button {
+    width: 100%;
+  }
+
+  .resume-page__actions > .project-link,
+  .project-detail-page__actions > .project-link {
+    flex: 1 1 100%;
+  }
+
+  .resume-page__viewer object,
+  .resume-page__viewer iframe {
+    height: min(70svh, 32rem);
+    min-height: 22rem;
+  }
+
+  .portfolio-assistant {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    left: max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .portfolio-assistant__panel {
+    width: min(23rem, calc(100vw - 1.5rem));
+  }
+
+  .whatsapp-float {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 }
 

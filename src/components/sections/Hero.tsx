@@ -166,16 +166,14 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             I create modern web experiences.
           </motion.p>
 
-          <motion.p
-            variants={fadeUp}
+          <p
             data-hero-entry="subtitle"
             className="hero-description section-intro-copy"
-            data-motion-section-copy
           >
             I design and develop modern web applications with Next.js, React,
             TypeScript, Node.js, and MongoDB — focused on clean architecture,
             responsive interfaces, and reliable user experiences.
-          </motion.p>
+          </p>
 
           <motion.div
             variants={fadeUp}
@@ -262,7 +260,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
               <div className="hero-photo-frame">
                 <Image
                   src="/images/joydip-ghosh-profile.jpeg"
-                  alt="Joydip Ghosh"
+                  alt="Joydip Ghosh, Full Stack Developer in Kolkata, India"
                   width={520}
                   height={650}
                   priority

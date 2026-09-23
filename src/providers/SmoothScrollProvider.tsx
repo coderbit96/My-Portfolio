@@ -100,12 +100,15 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       touchMultiplier: 1,
       wheelMultiplier: 0.92,
       allowNestedScroll: false,
+      // Keep page scrolling under Lenis while the cursor is over ordinary
+      // form fields. Excluding inputs/textareas here leaves their wheel
+      // event to the root scroller, which Lenis has taken over, producing a
+      // visible scroll dead zone in the contact form. Real nested scrollers
+      // can opt in explicitly with `data-lenis-prevent`.
       prevent: (node) =>
         Boolean(
           node.closest("[data-lenis-prevent]") ||
-            node.closest("[role='dialog']") ||
-            ["INPUT", "TEXTAREA", "SELECT"].includes(node.tagName) ||
-            node.isContentEditable
+            node.closest("[role='dialog']")
         )
     }),
     []

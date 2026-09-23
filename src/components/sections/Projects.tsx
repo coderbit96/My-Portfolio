@@ -42,12 +42,10 @@ const projectListJsonLd = serializeJsonLd(createProjectListJsonLd(showcaseProjec
 
 function ProjectCard({
   project,
-  index,
-  total
+  index
 }: {
   project: Project;
   index: number;
-  total: number;
 }) {
   const hasThumbnail = Boolean(project.thumbnail);
 
@@ -90,22 +88,6 @@ function ProjectCard({
         </div>
 
         <div className="showcase-card__body">
-          <p className="showcase-card__meta">
-            <span className="showcase-card__category">{project.category}</span>
-            <span>{project.year}</span>
-            <span
-              className={`showcase-card__status showcase-card__status--${
-                project.status === "Live" ? "live" : "repo"
-              }`}
-            >
-              {project.status === "Live" ? <i aria-hidden="true" /> : null}
-              {project.status}
-            </span>
-            <span className="showcase-card__count" aria-hidden="true">
-              {index + 1}/{total}
-            </span>
-          </p>
-
           <h3 className="showcase-card__title" id={`showcase-card-title-${project.slug}`}>
             <Link href={`/projects/${project.slug}`} className="showcase-card__title-link">
               {project.title}
@@ -242,7 +224,6 @@ export default function Projects() {
               <ProjectCard
                 project={project}
                 index={index}
-                total={showcaseProjects.length}
               />
             </div>
           ))}

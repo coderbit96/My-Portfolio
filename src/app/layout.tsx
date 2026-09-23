@@ -131,6 +131,18 @@ export const viewport: Viewport = {
   colorScheme: "dark"
 };
 
+const profileImage = {
+  "@type": "ImageObject",
+  "@id": `${siteConfig.url}/#profile-image`,
+  url: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
+  contentUrl: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
+  name: "Joydip Ghosh — Full Stack Developer",
+  caption: "Joydip Ghosh, Full Stack Developer in Kolkata, India.",
+  representativeOfPage: true,
+  creator: { "@id": `${siteConfig.url}/#person` },
+  copyrightHolder: { "@id": `${siteConfig.url}/#person` }
+};
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -141,7 +153,7 @@ const structuredData = {
       alternateName: ["joydip ghosh", "joydipghosh"],
       url: siteConfig.url,
       email: `mailto:${siteConfig.email}`,
-      image: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
+      image: { "@id": `${siteConfig.url}/#profile-image` },
       description:
         "Joydip Ghosh is a Full Stack Developer in Kolkata, India, specialising in AI-enabled web applications.",
       jobTitle: "Full Stack Developer",
@@ -228,9 +240,13 @@ const structuredData = {
       },
       about: {
         "@id": `${siteConfig.url}/#person`
+      },
+      primaryImageOfPage: {
+        "@id": `${siteConfig.url}/#profile-image`
       }
     },
     createFaqJsonLd(faqs),
+    profileImage,
     {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.url}/#services`,
@@ -249,7 +265,7 @@ const structuredData = {
         "Web Development",
         "React and Next.js Development"
       ],
-      image: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
+      image: { "@id": `${siteConfig.url}/#profile-image` },
       email: siteConfig.email,
       priceRange: "$$",
       address: {
