@@ -694,11 +694,19 @@ svg {
   display: block;
   border-radius: 999px;
   filter: blur(88px);
-  /* Each orb is a very large blurred surface. Promoting it to its own
-     compositor layer means the blur is rasterised once instead of being
-     recomputed whenever anything above it changes. */
+  /*
+   * Parallax offset, written by AuroraBackground on desktop only; defaults
+   * to 0 so touch and reduced-motion render at the resting position.
+   *
+   * translate3d also does the job the old standalone `translateZ(0)` did:
+   * each orb is a very large blurred surface, and giving it its own
+   * compositor layer means the blur is rasterised once rather than being
+   * recomputed whenever anything above it changes. The two must stay in one
+   * declaration — a second `transform` would silently win and drop the
+   * parallax.
+   */
+  transform: translate3d(0, var(--aurora-orb-y, 0px), 0);
   will-change: transform;
-  transform: translateZ(0);
 }
 
 /*
@@ -714,6 +722,7 @@ svg {
 }
 
 .cosmic-aurora__orb--blue {
+  --aurora-orb-y: var(--aurora-blue-y, 0px);
   top: -8%;
   left: -6%;
   width: clamp(24rem, 46vw, 48rem);
@@ -722,6 +731,7 @@ svg {
 }
 
 .cosmic-aurora__orb--cyan {
+  --aurora-orb-y: var(--aurora-cyan-y, 0px);
   top: 24%;
   right: -8%;
   width: clamp(22rem, 42vw, 44rem);
@@ -730,6 +740,7 @@ svg {
 }
 
 .cosmic-aurora__orb--lime {
+  --aurora-orb-y: var(--aurora-lime-y, 0px);
   bottom: -12%;
   left: 32%;
   width: clamp(20rem, 38vw, 40rem);
@@ -5125,4 +5136,119 @@ button.project-link.project-link--primary {
 :root[data-theme="light"] [data-motion-back-to-top],
 :root[data-theme="light"] .project-detail-page__related-category {
   color: var(--accent-text);
+}
+
+/*
+ * Scroll progress bar.
+ *
+ * Starts collapsed and is driven either by the native scroll timeline (no
+ * main-thread work) or, where that is unsupported, by a rAF-coalesced
+ * transform written from ScrollProgressBar. Replaces a Framer Motion
+ * `useScroll` binding that pulled the animation library into the critical
+ * path for a single scaleX.
+ */
+.scroll-progress-bar {
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar[data-native-timeline="true"] {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/*
+ * Premium loader — CSS-driven.
+ *
+ * These rules replace the Framer Motion `motion.div`/`AnimatePresence` tree
+ * the loader used to render. The loader is the very first thing on screen,
+ * so binding it to the animation library put framer-motion on the critical
+ * path of every cold load. The timings below mirror the previous JS values
+ * exactly: 0.58s exit, 0.5s backdrop, 2.6s portal, 0.62s content, with the
+ * `[data-quick]` variants matching the old reduced-motion durations.
+ */
+.premium-loader__backdrop,
+.premium-loader__portal,
+.premium-loader__content {
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Resting (loading) state. */
+.premium-loader__portal {
+  opacity: 0;
+  transform: scale(0.08);
+}
+
+/* Reveal: backdrop clears, portal blooms outward, content collapses in. */
+.premium-loader[data-revealing="true"] .premium-loader__backdrop {
+  opacity: 0;
+}
+
+.premium-loader[data-revealing="true"] .premium-loader__portal {
+  animation: premium-loader-portal 2600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.premium-loader[data-revealing="true"] .premium-loader__content {
+  opacity: 0;
+  transform: scale(0.08);
+}
+
+@keyframes premium-loader-portal {
+  0%   { opacity: 0; transform: scale(0.08); }
+  22%  { opacity: 1; transform: scale(1); }
+  55%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(22); }
+}
+
+/* Each greeting / name step re-mounts (React `key`), replaying this. */
+.premium-loader__hello {
+  animation: premium-loader-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.premium-loader__word {
+  animation: premium-loader-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes premium-loader-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/*
+ * Fast path: phones, low-core devices and reduced-motion. Matches the
+ * shortened durations the component used to pass to Framer.
+ */
+.premium-loader[data-quick="true"] .premium-loader__backdrop,
+.premium-loader[data-quick="true"] .premium-loader__portal,
+.premium-loader[data-quick="true"] .premium-loader__content {
+  transition-duration: 120ms;
+}
+
+.premium-loader[data-quick="true"][data-revealing="true"] .premium-loader__portal {
+  animation-duration: 240ms;
+}
+
+.premium-loader[data-quick="true"] .premium-loader__hello,
+.premium-loader[data-quick="true"] .premium-loader__word {
+  animation-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-loader__backdrop,
+  .premium-loader__portal,
+  .premium-loader__content,
+  .premium-loader__hello,
+  .premium-loader__word {
+    transition-duration: 1ms;
+    animation-duration: 1ms;
+  }
 }

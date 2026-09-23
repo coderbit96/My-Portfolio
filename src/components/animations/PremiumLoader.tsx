@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import PreloaderParticles from "@/components/animations/PreloaderParticles";
 import useReducedMotion from "@/hooks/useReducedMotion";
@@ -172,62 +171,35 @@ export default function PremiumLoader() {
   const greeting = GREETINGS[Math.min(step, GREETINGS.length - 1)];
   const displayName = LETTER_STEPS[Math.min(nameStep, LETTER_STEPS.length - 1)];
 
+  // AnimatePresence used to hold the node through its exit animation; the
+  // equivalent here is simply not rendering it once the sequence is done.
+  if (!isVisible) return null;
+
   return (
-    <AnimatePresence>
-      {isVisible ? (
-        <motion.div
-          className="premium-loader"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.015 }}
-          transition={{ duration: shouldReduceMotion ? 0.12 : 0.58, ease: [0.22, 1, 0.36, 1] }}
-          role="status"
-          aria-live="polite"
-          aria-label={`Welcome. ${greeting.word}`}
-        >
-          <motion.div
-            className="premium-loader__backdrop"
-            initial={false}
-            animate={{ opacity: isRevealing ? 0 : 1 }}
-            transition={{ duration: shouldReduceMotion ? 0.12 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          />
-          {!shouldReduceMotion ? <PreloaderParticles progress={progress} visible={!isRevealing} /> : null}
-          <motion.div
-            className="premium-loader__portal"
-            initial={false}
-            animate={isRevealing ? { opacity: [0, 1, 1, 0], scale: [0.08, 1, 1, 22] } : { opacity: 0, scale: 0.08 }}
-            transition={{ duration: shouldReduceMotion ? 0.24 : 2.6, times: [0, 0.22, 0.55, 1], ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          />
-          <motion.div
-            className="premium-loader__content"
-            initial={false}
-            animate={isRevealing ? { opacity: 0, y: 0, scale: 0.08 } : { opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: shouldReduceMotion ? 0.12 : 0.62, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <motion.p
-              key={greeting.word}
-              className="premium-loader__hello"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0.12 : 0.36, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {greeting.word}
-            </motion.p>
-            <motion.p
-              key={displayName}
-              className="premium-loader__word"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {displayName}
-              <span className="premium-loader__cursor" aria-hidden="true" />
-            </motion.p>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+    <div
+      className="premium-loader"
+      data-revealing={isRevealing ? "true" : undefined}
+      data-quick={shouldReduceMotion ? "true" : undefined}
+      role="status"
+      aria-live="polite"
+      aria-label={`Welcome. ${greeting.word}`}
+    >
+      <div className="premium-loader__backdrop" aria-hidden="true" />
+      {!shouldReduceMotion ? <PreloaderParticles progress={progress} visible={!isRevealing} /> : null}
+      <div className="premium-loader__portal" aria-hidden="true" />
+      <div className="premium-loader__content">
+        {/*
+          * `key` restarts the CSS entry animation on each new word, the same
+          * way remounting did under AnimatePresence.
+          */}
+        <p key={greeting.word} className="premium-loader__hello">
+          {greeting.word}
+        </p>
+        <p key={displayName} className="premium-loader__word">
+          {displayName}
+          <span className="premium-loader__cursor" aria-hidden="true" />
+        </p>
+      </div>
+    </div>
   );
 }
