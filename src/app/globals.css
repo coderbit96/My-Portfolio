@@ -5135,16 +5135,14 @@ button.project-link.project-link--primary {
  * the loader used to render. The loader is the very first thing on screen,
  * so binding it to the animation library put framer-motion on the critical
  * path of every cold load. The timings below mirror the previous JS values
- * exactly: 0.58s exit, 0.5s backdrop, 2.6s portal, 0.62s content, with the
+ * exactly: 0.58s exit, 0.5s backdrop, 0.62s content, with the
  * `[data-quick]` variants matching the old reduced-motion durations.
  */
 .premium-loader__backdrop,
 .premium-loader__content {
-  /* Sized to the shortened exit (see exitDuration in PremiumLoader); the
-     previous 500/620ms pair was paced against the removed portal bloom. */
   transition:
-    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Reveal: the backdrop clears while the content collapses away. */
@@ -5154,18 +5152,16 @@ button.project-link.project-link--primary {
 
 .premium-loader[data-revealing="true"] .premium-loader__content {
   opacity: 0;
-  transform: scale(0.94);
+  transform: scale(0.08);
 }
 
-/*
- * The greeting and name are swapped every ~110ms, far faster than a per-word
- * entrance animation can complete. Animating each remount left the text
- * permanently mid-fade (and flickering), so the entrance now plays once on
- * the content block and the words simply swap inside it — which reads as a
- * quick cycle rather than a stutter.
- */
-.premium-loader__content {
-  animation: premium-loader-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Each greeting / name step re-mounts (React `key`), replaying this. */
+.premium-loader__hello {
+  animation: premium-loader-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.premium-loader__word {
+  animation: premium-loader-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes premium-loader-rise {

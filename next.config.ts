@@ -19,21 +19,23 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false
   },
   /*
-   * Long-lived caching for content-addressed assets.
+   * Caching for the unfingerprinted assets under /public.
    *
-   * Next already fingerprints everything under /_next/static, so those are
-   * safe to cache immutably for a year — this is what makes a repeat visit
-   * on a phone or a metered 4G connection cost almost nothing. The images,
-   * fonts and icons under /public are not fingerprinted, so they get a
-   * shorter max-age plus stale-while-revalidate: the browser serves the
-   * cached copy instantly and refreshes it in the background.
+   * Deliberately no rule for /_next/static: Next already serves those as
+   * `public, max-age=31536000, immutable` on its own, and adding a custom
+   * Cache-Control there is both redundant and a problem in development —
+   * `next dev` warns that it can break hot-reloading by letting the browser
+   * hold on to stale chunks. Fonts are emitted under /_next/static/media,
+   * so they are covered by that same native rule.
+   *
+   * What is left are the files in /public, which are not content-addressed
+   * and therefore get a shorter max-age plus stale-while-revalidate: the
+   * browser shows the cached copy instantly and refreshes it in the
+   * background. This is what keeps a repeat visit on a metered 4G
+   * connection cheap without pinning an old logo forever.
    */
   async headers() {
     return [
-      {
-        source: "/_next/static/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
-      },
       {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }]
@@ -41,10 +43,6 @@ const nextConfig: NextConfig = {
       {
         source: "/icons/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }]
-      },
-      {
-        source: "/:path*.(woff2|woff|ttf)",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
       }
     ];
   },

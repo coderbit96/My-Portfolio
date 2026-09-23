@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "@/hooks/useReducedMotion";
-import useDesktopMotion from "@/hooks/useDesktopMotion";
 
 /**
  * Vanta.js BIRDS background for the Hero section only. Renders a plain div
@@ -15,19 +14,44 @@ import useDesktopMotion from "@/hooks/useDesktopMotion";
  * never sits above Hero text, images, or buttons (all of which already use
  * z-index 1+ via `.hero-v2 .section-shell`).
  *
- * Restricted to pointer-fine desktop viewports: the flock is a full-screen
- * Three.js scene, and on a phone it was the single largest cost on the page
- * (a WebGL context plus thousands of simulated birds, competing with the
- * hero image for both bandwidth and main-thread time). Also skipped when the
- * user prefers reduced motion.
+ * Runs on every pointer type, including touch. The flock is a full-screen
+ * Three.js scene, so phones and tablets get a deliberately lighter build of
+ * it (see FLOCK below): fewer birds and a capped pixel ratio, which is what
+ * keeps a WebGL context on a mid-range phone from competing with the hero
+ * image for main-thread time. It still starts only after the preloader has
+ * handed off, so it never delays first paint on any device.
+ *
+ * Skipped entirely when the visitor prefers reduced motion.
  */
+
+/*
+ * Per-device flock tuning. `quantity` is an exponent in Vanta: 5 renders
+ * 2^(5*2) = 1,024 birds, 4 renders 256. Phones get the smaller flock and a
+ * lower pixel-ratio ceiling because they are fill-rate bound, not
+ * simulation bound — the full-screen canvas is the expensive part.
+ */
+const FLOCK = {
+  touch: { quantity: 4, birdSize: 1.1, wingSpan: 20, speedLimit: 2.5, scale: 2 },
+  desktop: { quantity: 5, birdSize: 0.8, wingSpan: 25, speedLimit: 3, scale: 1 }
+} as const;
 export default function HeroBirdsBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);
   const shouldReduceMotion = useReducedMotion();
-  const desktopMotionEnabled = useDesktopMotion();
+  // Resolved after mount so server and client markup agree on first render.
+  const [isTouch, setIsTouch] = useState(false);
   const [isLightTheme, setIsLightTheme] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(hover: none) and (pointer: coarse)");
+    const update = () => setIsTouch(query.matches);
+
+    update();
+    query.addEventListener("change", update);
+
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -41,14 +65,31 @@ export default function HeroBirdsBackground() {
   }, []);
 
   useEffect(() => {
+    // The loader may have already handed off before this mounted (it renders
+    // lazily), in which case the one-shot event is gone — hence the flag.
+    if (document.documentElement.dataset.heroReady === "true") {
+      setPortalReady(true);
+      return undefined;
+    }
+
     const startBirds = () => setPortalReady(true);
     window.addEventListener("portfolio:hero-ready", startBirds, { once: true });
 
-    return () => window.removeEventListener("portfolio:hero-ready", startBirds);
+    /*
+     * Fail-safe: if the loader never runs at all — a visitor arriving with
+     * it already dismissed, or any future change to that component — the
+     * background should still appear rather than wait forever.
+     */
+    const fallback = window.setTimeout(() => setPortalReady(true), 4000);
+
+    return () => {
+      window.clearTimeout(fallback);
+      window.removeEventListener("portfolio:hero-ready", startBirds);
+    };
   }, []);
 
   useEffect(() => {
-    if (shouldReduceMotion || !desktopMotionEnabled || !portalReady) return undefined;
+    if (shouldReduceMotion || !portalReady) return undefined;
 
     const container = containerRef.current;
     if (!container) return undefined;
@@ -71,6 +112,7 @@ export default function HeroBirdsBackground() {
       // object (its historical UMD/CDN-global usage pattern) rather than a
       // live ES module namespace object, so pass a shallow copy.
       const THREE_NAMESPACE = { ...THREE };
+      const flock = isTouch ? FLOCK.touch : FLOCK.desktop;
 
       effectRef.current = BIRDS({
         el: containerRef.current,
@@ -83,17 +125,26 @@ export default function HeroBirdsBackground() {
         color1: 0x8a422b,
         color2: 0xb45b39,
         colorMode: "lerp",
-        // Vanta treats this as an exponent: 5 renders 2^(5 * 2) = 1,024
-        // birds, a quarter of the previous 4,096 with no visible loss of
-        // density, and markedly less GPU and main-thread work per frame.
-        quantity: 5,
-        birdSize: 0.8,
-        wingSpan: 25,
-        speedLimit: 3,
+        quantity: flock.quantity,
+        birdSize: flock.birdSize,
+        wingSpan: flock.wingSpan,
+        speedLimit: flock.speedLimit,
         separation: 35,
         alignment: 25,
         cohesion: 20,
-        scaleMobile: 0.75
+        /*
+         * Vanta sets the renderer to `devicePixelRatio / scale` on every
+         * resize, so this is the only way to cap resolution — assigning to
+         * the renderer afterwards is simply overwritten.
+         *
+         * On a 3x phone the uncapped canvas is nine times the pixels of a
+         * 1x one, for a soft out-of-focus background; that fill-rate cost
+         * is the expensive part of this effect on mobile, and dividing it
+         * down is invisible on a blurred flock. scaleMobile mirrors scale
+         * because Vanta picks between them by viewport.
+         */
+        scale: flock.scale,
+        scaleMobile: flock.scale
       });
     };
 
@@ -104,9 +155,9 @@ export default function HeroBirdsBackground() {
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, [desktopMotionEnabled, isLightTheme, portalReady, shouldReduceMotion]);
+  }, [isLightTheme, isTouch, portalReady, shouldReduceMotion]);
 
-  if (shouldReduceMotion || !desktopMotionEnabled) return null;
+  if (shouldReduceMotion) return null;
 
   return (
     <div
