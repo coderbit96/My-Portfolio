@@ -451,42 +451,6 @@ body::selection {
   height: 100%;
 }
 
-.premium-loader__portal {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  width: clamp(10rem, 26vw, 22rem);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border: 3px solid var(--yellow-accent);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(8, 11, 16, 0.92) 0 51%, rgba(var(--accent-rgb), 0.16) 57%, rgba(var(--accent-rgb), 0.78) 63%, rgba(var(--accent-rgb), 0.9) 67%, rgba(var(--accent-rgb), 0.4) 72%, transparent 78%);
-  box-shadow: inset 0 0 1.5rem rgba(var(--accent-rgb), 0.5), 0 0 0.75rem rgba(var(--accent-rgb), 1), 0 0 2.5rem rgba(var(--accent-rgb), 0.85), 0 0 6rem rgba(var(--accent-rgb), 0.38);
-  will-change: transform, opacity;
-}
-
-.premium-loader__portal::before,
-.premium-loader__portal::after {
-  position: absolute;
-  content: "";
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.premium-loader__portal::before {
-  inset: 0.55rem;
-  border: 1px solid rgba(125, 211, 252, 0.94);
-  box-shadow: inset 0 0 1rem rgba(var(--accent-rgb), 0.42), 0 0 1rem rgba(var(--accent-rgb), 0.6);
-}
-
-.premium-loader__portal::after {
-  inset: -0.55rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.72);
-  box-shadow: 0 0 1.25rem rgba(var(--accent-rgb), 0.56);
-}
-
 .premium-loader__content {
   position: relative;
   z-index: 3;
@@ -5175,47 +5139,33 @@ button.project-link.project-link--primary {
  * `[data-quick]` variants matching the old reduced-motion durations.
  */
 .premium-loader__backdrop,
-.premium-loader__portal,
 .premium-loader__content {
+  /* Sized to the shortened exit (see exitDuration in PremiumLoader); the
+     previous 500/620ms pair was paced against the removed portal bloom. */
   transition:
-    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Resting (loading) state. */
-.premium-loader__portal {
-  opacity: 0;
-  transform: scale(0.08);
-}
-
-/* Reveal: backdrop clears, portal blooms outward, content collapses in. */
+/* Reveal: the backdrop clears while the content collapses away. */
 .premium-loader[data-revealing="true"] .premium-loader__backdrop {
   opacity: 0;
 }
 
-.premium-loader[data-revealing="true"] .premium-loader__portal {
-  animation: premium-loader-portal 2600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 .premium-loader[data-revealing="true"] .premium-loader__content {
   opacity: 0;
-  transform: scale(0.08);
+  transform: scale(0.94);
 }
 
-@keyframes premium-loader-portal {
-  0%   { opacity: 0; transform: scale(0.08); }
-  22%  { opacity: 1; transform: scale(1); }
-  55%  { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(22); }
-}
-
-/* Each greeting / name step re-mounts (React `key`), replaying this. */
-.premium-loader__hello {
-  animation: premium-loader-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.premium-loader__word {
-  animation: premium-loader-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+/*
+ * The greeting and name are swapped every ~110ms, far faster than a per-word
+ * entrance animation can complete. Animating each remount left the text
+ * permanently mid-fade (and flickering), so the entrance now plays once on
+ * the content block and the words simply swap inside it — which reads as a
+ * quick cycle rather than a stutter.
+ */
+.premium-loader__content {
+  animation: premium-loader-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes premium-loader-rise {
@@ -5228,13 +5178,8 @@ button.project-link.project-link--primary {
  * shortened durations the component used to pass to Framer.
  */
 .premium-loader[data-quick="true"] .premium-loader__backdrop,
-.premium-loader[data-quick="true"] .premium-loader__portal,
 .premium-loader[data-quick="true"] .premium-loader__content {
   transition-duration: 120ms;
-}
-
-.premium-loader[data-quick="true"][data-revealing="true"] .premium-loader__portal {
-  animation-duration: 240ms;
 }
 
 .premium-loader[data-quick="true"] .premium-loader__hello,
@@ -5244,7 +5189,6 @@ button.project-link.project-link--primary {
 
 @media (prefers-reduced-motion: reduce) {
   .premium-loader__backdrop,
-  .premium-loader__portal,
   .premium-loader__content,
   .premium-loader__hello,
   .premium-loader__word {

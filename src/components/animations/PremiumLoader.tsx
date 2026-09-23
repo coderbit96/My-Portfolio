@@ -66,7 +66,7 @@ export default function PremiumLoader() {
   useEffect(() => {
     if (isFastEntry) return;
 
-    const greetingDelay = shouldReduceMotion ? 90 : 265;
+    const greetingDelay = shouldReduceMotion ? 45 : 120;
 
     if (step < GREETINGS.length - 1) {
       const nextStepTimer = window.setTimeout(
@@ -80,7 +80,7 @@ export default function PremiumLoader() {
   useEffect(() => {
     if (isFastEntry) return;
 
-    const nameDelay = shouldReduceMotion ? 80 : 300;
+    const nameDelay = shouldReduceMotion ? 40 : 110;
 
     if (nameStep < LETTER_STEPS.length - 1) {
       const nextNameTimer = window.setTimeout(
@@ -103,22 +103,24 @@ export default function PremiumLoader() {
     }
 
     const intervalId = window.setInterval(() => {
-      setProgress((currentProgress) => Math.min(100, currentProgress + (shouldReduceMotion ? 10 : 2)));
-    }, shouldReduceMotion ? 35 : 45);
+      setProgress((currentProgress) => Math.min(100, currentProgress + (shouldReduceMotion ? 25 : 10)));
+    }, shouldReduceMotion ? 20 : 25);
 
     return () => window.clearInterval(intervalId);
   }, [nameStep, progress, shouldReduceMotion, step]);
 
   useEffect(() => {
-    const revealDelay = shouldReduceMotion ? 80 : 150;
-    const portalDuration = shouldReduceMotion ? 240 : 2600;
+    const revealDelay = shouldReduceMotion ? 40 : 80;
+    // How long the overlay takes to fade out once the reveal starts. The
+    // old value waited on a 2.6s expanding ring that no longer exists.
+    const exitDuration = shouldReduceMotion ? 160 : 420;
 
     if (progress !== 100) {
       return;
     }
 
     const revealTimer = window.setTimeout(() => setIsRevealing(true), revealDelay);
-    const closeTimer = window.setTimeout(() => setIsVisible(false), revealDelay + portalDuration);
+    const closeTimer = window.setTimeout(() => setIsVisible(false), revealDelay + exitDuration);
 
     return () => {
       window.clearTimeout(revealTimer);
@@ -152,10 +154,10 @@ export default function PremiumLoader() {
     document.documentElement.dataset.portalEntry = "reveal";
     const birdsTimer = window.setTimeout(() => {
       window.dispatchEvent(new Event("portfolio:hero-ready"));
-    }, shouldReduceMotion ? 260 : 2500);
+    }, shouldReduceMotion ? 120 : 340);
     const clearEntryState = window.setTimeout(() => {
       delete document.documentElement.dataset.portalEntry;
-    }, shouldReduceMotion ? 420 : 3400);
+    }, shouldReduceMotion ? 220 : 900);
 
     return () => {
       window.clearTimeout(birdsTimer);
@@ -186,16 +188,16 @@ export default function PremiumLoader() {
     >
       <div className="premium-loader__backdrop" aria-hidden="true" />
       {!shouldReduceMotion ? <PreloaderParticles progress={progress} visible={!isRevealing} /> : null}
-      <div className="premium-loader__portal" aria-hidden="true" />
       <div className="premium-loader__content">
         {/*
-          * `key` restarts the CSS entry animation on each new word, the same
-          * way remounting did under AnimatePresence.
+          * No `key` here: the words change faster than any entrance
+          * animation can finish, so remounting them left the text stuck
+          * mid-fade. The entrance plays once on the parent instead.
           */}
-        <p key={greeting.word} className="premium-loader__hello">
+        <p className="premium-loader__hello">
           {greeting.word}
         </p>
-        <p key={displayName} className="premium-loader__word">
+        <p className="premium-loader__word">
           {displayName}
           <span className="premium-loader__cursor" aria-hidden="true" />
         </p>
