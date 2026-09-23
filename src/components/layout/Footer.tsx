@@ -10,8 +10,8 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-goldGlow" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-20 top-10 h-56 w-56 rounded-full bg-cyanGlow/10 blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-7 pt-14 sm:px-6" data-motion-footer-inner>
-        <div className="grid gap-10 border-b border-cyanGlow/30 pb-6 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-14">
+      <div className="motion-footer-inner-offset relative mx-auto max-w-6xl px-4 pb-4 pt-10 sm:px-6" data-motion-footer-inner>
+        <div className="grid gap-8 border-b border-cyanGlow/30 pb-5 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-14">
           <section aria-labelledby="footer-brand-title">
             <div className="flex items-center gap-4">
               <span className="grid h-[5rem] w-[5rem] shrink-0 place-items-center overflow-hidden rounded-2xl border border-goldGlow/80 bg-transparent shadow-neon">
@@ -20,7 +20,8 @@ export default function Footer() {
                   alt="Joydip Ghosh logo"
                   width={80}
                   height={80}
-                  quality={100}
+                  loading="lazy"
+                  quality={75}
                   className="h-full w-full object-cover"
                 />
               </span>
@@ -79,7 +80,7 @@ export default function Footer() {
           </section>
         </div>
 
-        <div className="footer-meta flex flex-col gap-3 pb-20 pt-4 text-xs font-semibold text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:pb-0">
+        <div className="footer-meta flex flex-col gap-2 pb-14 pt-3 text-xs font-semibold text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:pb-0">
           <p>© {new Date().getFullYear()} Joydip Ghosh. All rights reserved.</p>
           <a
             href="#home"

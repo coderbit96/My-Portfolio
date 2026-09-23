@@ -1,6 +1,16 @@
+import dynamic from "next/dynamic";
 import { FaEnvelope, FaGithub, FaLinkedinIn, FaMapMarkerAlt } from "react-icons/fa";
 import SectionHeading from "@/components/ui/SectionHeading";
-import ContactForm from "@/components/contact/ContactForm";
+
+/*
+ * The form pulls in react-hook-form, its resolvers and zod. It sits at the
+ * very bottom of the page, so loading it eagerly only delayed the hero.
+ * The placeholder reserves the form's height to keep the section from
+ * shifting once the real form arrives.
+ */
+const ContactForm = dynamic(() => import("@/components/contact/ContactForm"), {
+  loading: () => <div className="min-h-[26rem]" aria-hidden="true" />
+});
 import Reveal from "@/components/animations/Reveal";
 import { socials } from "@/data/socials";
 import { contactEmail, contactLocation } from "@/data/profile";

@@ -2,12 +2,9 @@
 
 import { useEffect } from "react";
 import type { RefObject } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
 import useDesktopMotion from "@/hooks/useDesktopMotion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadGsap, peekGsap } from "@/lib/motion/gsap";
 
 interface CinematicScrollProps {
   heroRef: RefObject<HTMLElement | null>;
@@ -28,7 +25,8 @@ export default function CinematicScroll({
   useEffect(() => {
     if (!lenis) return undefined;
 
-    ScrollTrigger.refresh();
+    // Only meaningful once the desktop effect below has pulled GSAP in.
+    peekGsap()?.ScrollTrigger.refresh();
     return undefined;
   }, [lenis]);
 
@@ -36,6 +34,18 @@ export default function CinematicScroll({
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduceMotion.matches || !desktopMotionEnabled) return undefined;
 
+    let disposed = false;
+    let teardown: (() => void) | undefined;
+
+    void loadGsap().then(({ gsap, ScrollTrigger }) => {
+      if (disposed) return;
+      teardown = start(gsap, ScrollTrigger);
+    });
+
+    function start(
+      gsap: Awaited<ReturnType<typeof loadGsap>>["gsap"],
+      ScrollTrigger: Awaited<ReturnType<typeof loadGsap>>["ScrollTrigger"]
+    ) {
     gsap.ticker.lagSmoothing(0);
 
     const context = gsap.context(() => {
@@ -104,6 +114,12 @@ export default function CinematicScroll({
       window.removeEventListener("load", refresh);
       window.removeEventListener("resize", refresh);
       context.revert();
+    };
+    }
+
+    return () => {
+      disposed = true;
+      teardown?.();
     };
   }, [desktopMotionEnabled, heroRef, heroCopyRef, heroVisualRef, nextSectionRef]);
 

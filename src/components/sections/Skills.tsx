@@ -3,8 +3,18 @@
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
+import dynamic from "next/dynamic";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
-import SkillsWebGLBackground from "@/components/animations/SkillsWebGLBackground";
+
+/*
+ * Three.js is ~600KB. Loading it lazily, and only once the desktop-motion
+ * check has passed, keeps both the bytes and the WebGL context off phones —
+ * where several simultaneous contexts were the dominant cost.
+ */
+const SkillsWebGLBackground = dynamic(
+  () => import("@/components/animations/SkillsWebGLBackground"),
+  { ssr: false, loading: () => null }
+);
 import { skills } from "@/data/skills";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import Card from "@/components/ui/Card";
@@ -120,7 +130,9 @@ export default function Skills() {
 
   return (
     <section className="skills-v2 relative overflow-hidden" data-motion-skills>
-      <SkillsWebGLBackground reducedMotion={shouldReduceMotion} />
+      {desktopMotionEnabled && !shouldReduceMotion ? (
+        <SkillsWebGLBackground reducedMotion={shouldReduceMotion} />
+      ) : null}
       <div className="section-shell">
         <Reveal stagger amount={0.2} className="max-w-3xl text-left">
           <motion.div variants={fadeUp}>

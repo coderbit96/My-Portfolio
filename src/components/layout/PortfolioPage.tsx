@@ -9,14 +9,26 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ObservedSection from "@/components/layout/ObservedSection";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import Projects from "@/components/sections/Projects";
-import Experience from "@/components/sections/Experience";
-import Education from "@/components/sections/Education";
-import Faq from "@/components/sections/Faq";
-import Contact from "@/components/sections/Contact";
 import { ScrollSpyProvider } from "@/providers/ScrollSpyProvider";
+
+/*
+ * Only the hero is needed for the first paint. Hydrating every section up
+ * front was the single largest block of main-thread time on mobile, so the
+ * rest are split into their own chunks. Each still renders inside an
+ * ObservedSection that reserves its height, so deferring them does not move
+ * anything on screen.
+ *
+ * ssr stays on: the markup is still server-rendered into the HTML for
+ * crawlers and for users who never reach hydration — only the client bundle
+ * is deferred.
+ */
+const About = dynamic(() => import("@/components/sections/About"));
+const Skills = dynamic(() => import("@/components/sections/Skills"));
+const Projects = dynamic(() => import("@/components/sections/Projects"));
+const Experience = dynamic(() => import("@/components/sections/Experience"));
+const Education = dynamic(() => import("@/components/sections/Education"));
+const Faq = dynamic(() => import("@/components/sections/Faq"));
+const Contact = dynamic(() => import("@/components/sections/Contact"));
 
 const PortfolioAssistant = dynamic(() => import("@/components/assistant/PortfolioAssistant"), {
   ssr: false,

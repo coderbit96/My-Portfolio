@@ -65,8 +65,16 @@ export default function MagneticButton({
     element.style.setProperty("--magnetic-y", "0px");
   }, []);
 
+  /*
+   * No `text-white` here on purpose. `.magnetic-target` paints this button
+   * with the gold accent and sets its own ink colour, but globals.css also
+   * carries a broad `[class*="text-white"] { color: var(--text-primary)
+   * !important }` rule that is declared later and therefore wins — which put
+   * near-white text on the gold fill in dark mode (1.43:1). Letting the
+   * component's own rule supply the colour keeps it readable in both themes.
+   */
   const baseClass =
-    "magnetic-target group inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-[12px] border border-brandBlue/50 bg-brandBlue px-5 py-3 text-center text-sm font-semibold text-white transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6";
+    "magnetic-target group inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-[12px] border border-brandBlue/50 bg-brandBlue px-5 py-3 text-center text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6";
 
   const content = (
     <span

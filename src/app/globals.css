@@ -234,7 +234,11 @@ body::selection {
 .motion-skills-marquee__track { width: max-content; padding-inline: 1.5rem; will-change: transform; }
 .motion-back-to-top-ring { width: 1rem; height: 1rem; transform: rotate(-90deg); }
 .motion-back-to-top-ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
-.motion-footer-name { pointer-events: none; margin: -1.5rem 0 0; padding: 0 1rem; color: color-mix(in srgb, var(--accent-cyan) 12%, transparent); font-size: clamp(2rem, 7vw, 5.5rem); font-weight: 800; line-height: .68; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+/* The oversized wordmark that closes the page. It is a faint watermark (12%
+   tint), so any height it takes beyond the glyphs themselves reads as empty
+   space rather than design — hence the tight line-height and the clamp
+   ceiling, which was 5.5rem and left ~60px of apparent blank at wide widths. */
+.motion-footer-name { pointer-events: none; margin: -1.5rem 0 0; padding: 0 1rem; color: color-mix(in srgb, var(--accent-cyan) 12%, transparent); font-size: clamp(1.75rem, 5.2vw, 3.75rem); font-weight: 800; line-height: .62; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
 
 /* About section: reference-inspired editorial feature rows, using the existing palette. */
 .about-reference-layout { max-width: 43rem; }
@@ -540,44 +544,54 @@ html[data-portal-entry] .hero-v2 {
   transition: filter 1250ms cubic-bezier(0.22, 1, 0.36, 1), transform 1250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-portal-entry="loading"] .hero-v2,
-html[data-portal-entry="reveal"] .hero-v2 {
-  filter: blur(8px);
-  transform: scale(1.03);
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  html[data-portal-entry="loading"] .hero-v2,
+  html[data-portal-entry="reveal"] .hero-v2 {
+    filter: blur(8px);
+    transform: scale(1.03);
+  }
+
+  html[data-portal-entry="reveal"] .hero-v2 {
+    filter: blur(0);
+    transform: scale(1);
+  }
 }
 
-html[data-portal-entry="reveal"] .hero-v2 {
-  filter: blur(0);
-  transform: scale(1);
-}
+/*
+ * Hiding the hero entry elements is what makes the portal reveal land, but it
+ * also hides the H1 that LCP is measured against. Restrict it to pointer-fine
+ * viewports that actually play the long intro; phones close the loader almost
+ * immediately, so there the heading must paint straight away.
+ */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  html[data-portal-entry="loading"] [data-hero-entry] {
+    opacity: 0 !important;
+    transform: translateY(1.5rem) scale(0.98) !important;
+  }
 
-html[data-portal-entry="loading"] [data-hero-entry] {
-  opacity: 0 !important;
-  transform: translateY(1.5rem) scale(0.98) !important;
-}
+  html[data-portal-entry="reveal"] [data-hero-entry] {
+    animation: portal-hero-entry 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-html[data-portal-entry="reveal"] [data-hero-entry] {
-  animation: portal-hero-entry 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+  html[data-portal-entry="reveal"] [data-hero-entry="heading"] {
+    animation-delay: 260ms;
+  }
 
-html[data-portal-entry="reveal"] [data-hero-entry="heading"] {
-  animation-delay: 260ms;
-}
+  html[data-portal-entry="reveal"] [data-hero-entry="subtitle"] {
+    animation-delay: 560ms;
+  }
 
-html[data-portal-entry="reveal"] [data-hero-entry="subtitle"] {
-  animation-delay: 560ms;
-}
+  html[data-portal-entry="reveal"] [data-hero-entry="actions"] {
+    animation-delay: 860ms;
+  }
 
-html[data-portal-entry="reveal"] [data-hero-entry="actions"] {
-  animation-delay: 860ms;
-}
+  html[data-portal-entry="reveal"] [data-hero-entry="tech"] {
+    animation-delay: 1160ms;
+  }
 
-html[data-portal-entry="reveal"] [data-hero-entry="tech"] {
-  animation-delay: 1160ms;
-}
-
-html[data-portal-entry="reveal"] [data-hero-entry="links"] {
-  animation-delay: 1460ms;
+  html[data-portal-entry="reveal"] [data-hero-entry="links"] {
+    animation-delay: 1460ms;
+  }
 }
 
 @keyframes portal-hero-entry {
@@ -669,6 +683,9 @@ svg {
   z-index: 0;
   overflow: hidden;
   opacity: 0.24;
+  /* Isolates the orbs' paint from the rest of the page, so their blur never
+     forces layout or paint work on the document flow behind them. */
+  contain: strict;
 }
 
 .cosmic-aurora__orb {
@@ -676,6 +693,23 @@ svg {
   display: block;
   border-radius: 999px;
   filter: blur(88px);
+  /* Each orb is a very large blurred surface. Promoting it to its own
+     compositor layer means the blur is rasterised once instead of being
+     recomputed whenever anything above it changes. */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/*
+ * Phones pay for these blurs on every frame, and Style & Layout was the
+ * largest single block of main-thread time on mobile. A smaller radius over
+ * a slightly more opaque orb keeps the same glow at a fraction of the cost.
+ */
+@media (max-width: 767px) {
+  .cosmic-aurora__orb {
+    filter: blur(48px);
+    opacity: 0.85;
+  }
 }
 
 .cosmic-aurora__orb--blue {
@@ -1787,9 +1821,19 @@ a:focus-visible {
 }
 
 .hero-description {
+  /* Forced white so the copy stays legible over the hero's Vanta canvas in
+     dark mode. `!important` beats the `.section-intro-copy` token it shares
+     with the other sections. */
   color: #fff !important;
   opacity: 1;
   text-shadow: none;
+}
+
+/* In light mode that same white sits on a near-white background (1.09:1).
+   Fall back to the primary text token, which the light theme already
+   defines as a dark ink. */
+:root[data-theme="light"] .hero-description {
+  color: var(--text-primary) !important;
 }
 
 /* Third line of the hero H1. Steps down in size and weight so the heading
@@ -4238,9 +4282,16 @@ a.contact-details__item:focus-visible {
 }
 
 :root[data-theme="light"] .experience-tag-list span,
+:root[data-theme="light"] .project-tech-list span,
 :root[data-theme="light"] .project-secondary-card__tech {
   border-color: #cbd7e5;
-  background: var(--text-primary);
+  /*
+   * Was `var(--text-primary)`, which in this theme is the dark ink #0B1220 —
+   * it painted a near-black chip and then set dark slate text on top of it
+   * (2.3:1, unreadable). These chips are meant to read as a pale surface,
+   * matching the translucent-light treatment the dark theme uses.
+   */
+  background: #F4F7FB;
   color: #40516a;
   box-shadow: 0 3px 10px rgba(30, 41, 59, 0.06);
 }
@@ -5007,4 +5058,70 @@ button.project-link.project-link--primary {
   .project-detail-page__related a:hover {
     transform: none;
   }
+}
+
+/*
+ * Mobile ambient-motion budget.
+ *
+ * "Style & Layout" was the single largest block of main-thread time in the
+ * mobile audit, ahead of all script evaluation. The decorative glow/scan/
+ * breathe loops below run forever and force a style recalculation on every
+ * frame each, which on a phone competes directly with scrolling.
+ *
+ * These are purely ambient — none of them conveys state or content — so they
+ * are stopped on small screens. The elements keep their final appearance;
+ * only the continuous animation is dropped. Interaction-driven motion and
+ * anything that communicates meaning (the availability indicator, loader
+ * cursor) is deliberately left running.
+ */
+@media (max-width: 767px) {
+  .experience-v2::before,
+  .contact-v2::before,
+  .projects-showcase-section::after,
+  .badge-v2,
+  .hero-role-word,
+  .hero-social-link,
+  .footer-social-link,
+  .footer-role-badge {
+    animation: none !important;
+  }
+}
+
+/*
+ * Headroom for the footer's scroll parallax.
+ *
+ * MotionProvider lifts [data-motion-footer-inner] by FOOTER_PARALLAX_PX as
+ * the footer scrolls in, and the footer clips its overflow. Without room
+ * reserved here the brand row (logo and name) rose past the footer's top
+ * edge and was cut off by the gold border. The negative margin keeps the
+ * resting layout identical to the previous `pt-14`, so only the animation's
+ * travel gains space — nothing moves for a user who is not scrolling.
+ *
+ * Desktop-only, matching the media query that gates the animation itself.
+ */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .motion-footer-inner-offset {
+    /*
+     * The parallax lifts this block by FOOTER_PARALLAX_PX (44px) and the
+     * footer clips its overflow, so that much headroom has to exist above
+     * the brand row. An extra 12px of margin keeps the logo clear of the
+     * gold border at peak travel rather than sitting flush against it.
+     */
+    margin-top: -32px;
+    padding-top: calc(2.5rem + 44px);
+  }
+}
+
+/*
+ * Yellow-as-text in light mode.
+ *
+ * `--accent-cyan` (#FFC21A) is deliberately shared by both themes so marks
+ * and buttons look identical, but as *text* on the light background it is
+ * only ~1.6:1. These few spots opt into `--accent-text` (#8A5300), the
+ * deep amber the light theme already defines for this purpose, which clears
+ * AA while reading as the same accent colour.
+ */
+:root[data-theme="light"] [data-motion-back-to-top],
+:root[data-theme="light"] .project-detail-page__related-category {
+  color: var(--accent-text);
 }

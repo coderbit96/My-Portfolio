@@ -3,7 +3,7 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LenisOptions } from "lenis";
-import { getGsap } from "@/lib/motion/gsap";
+import { loadGsap } from "@/lib/motion/gsap";
 
 /** Drive scrolling and scroll animations on the same frame clock. */
 function LenisScrollTriggerSync() {
@@ -11,18 +11,33 @@ function LenisScrollTriggerSync() {
 
   useEffect(() => {
     if (!lenis) return undefined;
-    const { gsap, ScrollTrigger } = getGsap();
-    const update = () => ScrollTrigger.update();
-    const tick = (time: number) => lenis.raf(time * 1000);
 
-    lenis.on("scroll", update);
-    // Run Lenis before GSAP renders its scrub tweens for this frame.
-    gsap.ticker.add(tick, false, true);
-    gsap.ticker.lagSmoothing(0);
-    ScrollTrigger.refresh();
+    let disposed = false;
+    let detach: (() => void) | undefined;
+
+    // This component only renders on desktop (mobile falls back to native
+    // scrolling below), so awaiting GSAP here never costs a phone anything.
+    void loadGsap().then(({ gsap, ScrollTrigger }) => {
+      if (disposed) return;
+
+      const update = () => ScrollTrigger.update();
+      const tick = (time: number) => lenis.raf(time * 1000);
+
+      lenis.on("scroll", update);
+      // Run Lenis before GSAP renders its scrub tweens for this frame.
+      gsap.ticker.add(tick, false, true);
+      gsap.ticker.lagSmoothing(0);
+      ScrollTrigger.refresh();
+
+      detach = () => {
+        lenis.off("scroll", update);
+        gsap.ticker.remove(tick);
+      };
+    });
+
     return () => {
-      lenis.off("scroll", update);
-      gsap.ticker.remove(tick);
+      disposed = true;
+      detach?.();
     };
   }, [lenis]);
 

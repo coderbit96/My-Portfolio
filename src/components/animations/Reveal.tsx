@@ -44,7 +44,14 @@ interface RevealProps {
   distance?: number;
   /** Delay in seconds before the animation starts. */
   delay?: number;
-  /** Fraction of the element that must be visible before it triggers. */
+  /**
+   * Fraction of the element that must be visible before it triggers.
+   *
+   * Framer Motion measures this against the element's own box, so keep it
+   * low on blocks that are a large share of the viewport: a tall wrapper
+   * needs that fraction of its *whole* height scrolled into view, which can
+   * leave its first child (a heading) on screen but still at `hidden`.
+   */
   amount?: number;
   /** Replay the animation every time the element re-enters the viewport. */
   repeat?: boolean;

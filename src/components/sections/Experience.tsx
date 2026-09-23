@@ -6,15 +6,23 @@ import { FaBriefcase } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GradientText from "@/components/ui/GradientText";
-import ExperienceWebGLBackground from "@/components/animations/ExperienceWebGLBackground";
+import dynamic from "next/dynamic";
 import { experience } from "@/data/experience";
 import useReducedMotion from "@/hooks/useReducedMotion";
+import useDesktopMotion from "@/hooks/useDesktopMotion";
+
+/* Lazy + desktop-only, for the same reason as the skills background. */
+const ExperienceWebGLBackground = dynamic(
+  () => import("@/components/animations/ExperienceWebGLBackground"),
+  { ssr: false, loading: () => null }
+);
 
 const fadeUp = revealItem();
 
 export default function Experience() {
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const desktopMotionEnabled = useDesktopMotion();
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ["start 70%", "end 55%"]
@@ -23,7 +31,9 @@ export default function Experience() {
 
   return (
     <section className="experience-v2 relative overflow-hidden" data-motion-experience>
-      <ExperienceWebGLBackground reducedMotion={shouldReduceMotion} />
+      {desktopMotionEnabled && !shouldReduceMotion ? (
+        <ExperienceWebGLBackground reducedMotion={shouldReduceMotion} />
+      ) : null}
       <div className="section-shell">
         <Reveal stagger amount={0.22} className="max-w-3xl text-left">
           <motion.div variants={fadeUp}>

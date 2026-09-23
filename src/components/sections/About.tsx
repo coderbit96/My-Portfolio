@@ -40,7 +40,13 @@ export default function About() {
           </div>
         </Reveal>
 
-        <Reveal stagger amount={0.28} className="relative z-10 about-reference-layout">
+        {/*
+          * Low threshold on purpose: this wrapper is taller than the viewport
+          * on most screens, and `amount` is measured against its own height.
+          * At 0.28 it needed ~235px of itself scrolled past the fold before
+          * firing, which left the heading sitting on screen at opacity 0.
+          */}
+        <Reveal stagger amount={0.05} className="relative z-10 about-reference-layout">
           <motion.h2
             variants={fadeUp}
             data-motion-about-heading

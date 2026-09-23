@@ -76,6 +76,10 @@ export default function PreloaderParticles({ progress, visible }: PreloaderParti
 
       const resize = () => {
         const { width, height } = container.getBoundingClientRect();
+        // A zero-height container (the loader unmounting mid-resize) would
+        // make camera.aspect NaN and blank the canvas.
+        if (width === 0 || height === 0) return;
+
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();

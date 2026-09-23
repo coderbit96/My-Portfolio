@@ -264,8 +264,8 @@ export default function Hero({ nextSectionRef }: HeroProps) {
                   width={520}
                   height={650}
                   priority
-                  quality={100}
-                  unoptimized
+                  fetchPriority="high"
+                  quality={75}
                   sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 78vw"
                   className="profile-image h-full w-full object-cover object-center"
                 />

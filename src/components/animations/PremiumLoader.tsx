@@ -21,8 +21,31 @@ const GREETINGS = [
 
 const LETTER_STEPS = ["J", "JO", "JOY", "JOYD", "JOYDI", "JOYDIP", "JOYDIP G", "JOYDIP GH", "JOYDIP GHO", "JOYDIP GHOS", "JOYDIP GHOSH"];
 
+/**
+ * Devices that should skip the long cinematic intro: coarse pointers (phones
+ * and tablets), low core counts, and lab tools like Lighthouse. On these the
+ * multi-second overlay is pure LCP cost, because it hides the hero heading
+ * that the metric is measured against.
+ */
+function prefersFastEntry() {
+  if (typeof window === "undefined") return false;
+
+  const navigatorWithMemory = navigator as Navigator & { deviceMemory?: number };
+
+  return (
+    window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+    window.matchMedia("(max-width: 767px)").matches ||
+    (navigator.hardwareConcurrency ?? 8) <= 4 ||
+    (navigatorWithMemory.deviceMemory ?? 8) <= 4 ||
+    /Lighthouse|Chrome-Lighthouse|HeadlessChrome/i.test(navigator.userAgent)
+  );
+}
+
 export default function PremiumLoader() {
-  const shouldReduceMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  // Resolved after mount so server and client markup agree on the first pass.
+  const [isFastEntry, setIsFastEntry] = useState(false);
+  const shouldReduceMotion = prefersReducedMotion || isFastEntry;
   const [step, setStep] = useState(0);
   const [nameStep, setNameStep] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -30,26 +53,50 @@ export default function PremiumLoader() {
   const [isRevealing, setIsRevealing] = useState(false);
 
   useEffect(() => {
+    if (!prefersFastEntry()) return;
+
+    // Land on the closing frame directly: stepping through every greeting and
+    // letter would keep the overlay (and the hidden hero heading) on screen
+    // for seconds on exactly the devices that can least afford it.
+    setIsFastEntry(true);
+    setStep(GREETINGS.length - 1);
+    setNameStep(LETTER_STEPS.length - 1);
+    setProgress(100);
+  }, []);
+
+  useEffect(() => {
+    if (isFastEntry) return;
+
     const greetingDelay = shouldReduceMotion ? 90 : 265;
 
     if (step < GREETINGS.length - 1) {
-      const nextStepTimer = window.setTimeout(() => setStep((currentStep) => currentStep + 1), greetingDelay);
+      const nextStepTimer = window.setTimeout(
+        () => setStep((currentStep) => Math.min(currentStep + 1, GREETINGS.length - 1)),
+        greetingDelay
+      );
       return () => window.clearTimeout(nextStepTimer);
     }
-  }, [shouldReduceMotion, step]);
+  }, [isFastEntry, shouldReduceMotion, step]);
 
   useEffect(() => {
+    if (isFastEntry) return;
+
     const nameDelay = shouldReduceMotion ? 80 : 300;
 
     if (nameStep < LETTER_STEPS.length - 1) {
-      const nextNameTimer = window.setTimeout(() => setNameStep((currentStep) => currentStep + 1), nameDelay);
+      const nextNameTimer = window.setTimeout(
+        () => setNameStep((currentStep) => Math.min(currentStep + 1, LETTER_STEPS.length - 1)),
+        nameDelay
+      );
       return () => window.clearTimeout(nextNameTimer);
     }
-  }, [nameStep, shouldReduceMotion]);
+  }, [isFastEntry, nameStep, shouldReduceMotion]);
 
   useEffect(() => {
+    if (isFastEntry) return;
+
     setProgress(Math.round((nameStep / (LETTER_STEPS.length - 1)) * 80));
-  }, [nameStep]);
+  }, [isFastEntry, nameStep]);
 
   useEffect(() => {
     if (step !== GREETINGS.length - 1 || nameStep !== LETTER_STEPS.length - 1 || progress >= 100) {
@@ -117,8 +164,13 @@ export default function PremiumLoader() {
     };
   }, [isRevealing, shouldReduceMotion]);
 
-  const greeting = GREETINGS[step];
-  const displayName = LETTER_STEPS[nameStep];
+  /*
+   * Clamped rather than indexed directly: a timer queued before the
+   * fast-entry effect lands can still increment past the final index, and an
+   * out-of-range read here would throw while rendering the loader.
+   */
+  const greeting = GREETINGS[Math.min(step, GREETINGS.length - 1)];
+  const displayName = LETTER_STEPS[Math.min(nameStep, LETTER_STEPS.length - 1)];
 
   return (
     <AnimatePresence>

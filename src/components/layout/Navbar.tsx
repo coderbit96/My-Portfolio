@@ -106,7 +106,7 @@ export default function Navbar() {
               alt="Joydip Ghosh logo"
               width={48}
               height={48}
-              priority
+              quality={75}
               className="h-full w-full object-cover"
             />
           </span>

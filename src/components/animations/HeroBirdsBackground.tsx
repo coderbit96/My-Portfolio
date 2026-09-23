@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "@/hooks/useReducedMotion";
+import useDesktopMotion from "@/hooks/useDesktopMotion";
 
 /**
  * Vanta.js BIRDS background for the Hero section only. Renders a plain div
@@ -14,13 +15,17 @@ import useReducedMotion from "@/hooks/useReducedMotion";
  * never sits above Hero text, images, or buttons (all of which already use
  * z-index 1+ via `.hero-v2 .section-shell`).
  *
- * Runs on every viewport/pointer type (touch included, via Vanta's own
- * `touchControls`) and only skips when the user prefers reduced motion.
+ * Restricted to pointer-fine desktop viewports: the flock is a full-screen
+ * Three.js scene, and on a phone it was the single largest cost on the page
+ * (a WebGL context plus thousands of simulated birds, competing with the
+ * hero image for both bandwidth and main-thread time). Also skipped when the
+ * user prefers reduced motion.
  */
 export default function HeroBirdsBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const desktopMotionEnabled = useDesktopMotion();
   const [isLightTheme, setIsLightTheme] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
 
@@ -43,7 +48,7 @@ export default function HeroBirdsBackground() {
   }, []);
 
   useEffect(() => {
-    if (shouldReduceMotion || !portalReady) return undefined;
+    if (shouldReduceMotion || !desktopMotionEnabled || !portalReady) return undefined;
 
     const container = containerRef.current;
     if (!container) return undefined;
@@ -78,9 +83,10 @@ export default function HeroBirdsBackground() {
         color1: 0x8a422b,
         color2: 0xb45b39,
         colorMode: "lerp",
-        // Vanta treats this as an exponent: 6 renders 2^(6 * 2) = 4,096
-        // birds. Higher values grow exponentially and can exhaust the GPU.
-        quantity: 6,
+        // Vanta treats this as an exponent: 5 renders 2^(5 * 2) = 1,024
+        // birds, a quarter of the previous 4,096 with no visible loss of
+        // density, and markedly less GPU and main-thread work per frame.
+        quantity: 5,
         birdSize: 0.8,
         wingSpan: 25,
         speedLimit: 3,
@@ -98,9 +104,9 @@ export default function HeroBirdsBackground() {
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, [isLightTheme, portalReady, shouldReduceMotion]);
+  }, [desktopMotionEnabled, isLightTheme, portalReady, shouldReduceMotion]);
 
-  if (shouldReduceMotion) return null;
+  if (shouldReduceMotion || !desktopMotionEnabled) return null;
 
   return (
     <div
