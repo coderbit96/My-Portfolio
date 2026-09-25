@@ -7,6 +7,7 @@ import PremiumLoader from "@/components/animations/PremiumLoader";
 import ScrollProgressBar from "@/components/animations/ScrollProgressBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ThankYouOutro from "@/components/layout/ThankYouOutro";
 import ObservedSection from "@/components/layout/ObservedSection";
 import Hero from "@/components/sections/Hero";
 import { ScrollSpyProvider } from "@/providers/ScrollSpyProvider";
@@ -71,6 +72,7 @@ export default function PortfolioPage() {
         </ObservedSection>
       </main>
       <Footer />
+      <ThankYouOutro />
       <PortfolioAssistant />
     </ScrollSpyProvider>
   );
