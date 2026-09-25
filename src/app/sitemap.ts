@@ -16,8 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
        * image results that "joydip ghosh" name searches surface.
        */
       images: [
-        `${siteConfig.url}/opengraph-image`,
-        `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`
+        // The hero portrait is the page's primary image and intentionally
+        // comes first for image-sitemap consumers.
+        `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
+        `${siteConfig.url}/opengraph-image`
       ]
     },
     {

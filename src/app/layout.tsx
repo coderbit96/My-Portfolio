@@ -66,6 +66,16 @@ export const metadata: Metadata = {
         height: 630,
         type: "image/png",
         alt: "Joydip Ghosh — Full Stack Developer"
+      },
+      {
+        // The original, crawlable hero portrait is included alongside the
+        // branded sharing card so image crawlers can associate it directly
+        // with Joydip's named profile page.
+        url: "/images/joydip-ghosh-profile.jpeg",
+        width: 900,
+        height: 1600,
+        type: "image/jpeg",
+        alt: "Joydip Ghosh, Full Stack Developer in Kolkata, India"
       }
     ]
   },
@@ -79,6 +89,12 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "Joydip Ghosh — Full Stack Developer"
+      },
+      {
+        url: "/images/joydip-ghosh-profile.jpeg",
+        width: 900,
+        height: 1600,
+        alt: "Joydip Ghosh, Full Stack Developer in Kolkata, India"
       }
     ]
   },

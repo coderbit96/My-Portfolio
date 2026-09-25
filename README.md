@@ -2,6 +2,8 @@
 
 A responsive single-page portfolio for **Joydip Ghosh**, built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
 
+**Live portfolio:** [https://www.automade.in/](https://www.automade.in/)
+
 Dark mode is the default. Visitors can switch to light mode, and their choice is saved locally in the browser.
 
 ## Features
