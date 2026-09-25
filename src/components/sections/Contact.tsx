@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import { FaEnvelope, FaGithub, FaLinkedinIn, FaMapMarkerAlt } from "react-icons/fa";
+import { FaEnvelope, FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaMapMarkerAlt } from "react-icons/fa";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 /*
@@ -17,6 +17,8 @@ import { contactEmail, contactLocation } from "@/data/profile";
 
 const githubHref = socials.find((social) => social.label === "GitHub")?.href ?? "https://github.com/coderbit96";
 const linkedinHref = socials.find((social) => social.label === "LinkedIn")?.href ?? "https://www.linkedin.com";
+const facebookHref = socials.find((social) => social.label === "Facebook")?.href ?? "https://www.facebook.com";
+const instagramHref = socials.find((social) => social.label === "Instagram")?.href ?? "https://www.instagram.com";
 
 const contactDetails = [
   {
@@ -35,9 +37,23 @@ const contactDetails = [
   },
   {
     label: "LinkedIn",
-    value: "View profile",
+    value: "Joydip Ghosh profile",
     href: linkedinHref,
     icon: FaLinkedinIn,
+    external: true
+  },
+  {
+    label: "Facebook",
+    value: "Joydip Ghosh profile",
+    href: facebookHref,
+    icon: FaFacebookF,
+    external: true
+  },
+  {
+    label: "Instagram",
+    value: "@joydip.88",
+    href: instagramHref,
+    icon: FaInstagram,
     external: true
   },
   {

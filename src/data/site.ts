@@ -12,7 +12,7 @@ export const siteConfig = {
   socialProfiles: [
     "https://github.com/coderbit96",
     "https://www.linkedin.com/in/joydip-ghosh-83073033a/",
-    "https://www.facebook.com/share/19TfoW7oW7/",
+    "https://www.facebook.com/joydip.ghosh.986227",
     "https://www.instagram.com/joydip.88/"
   ],
   locale: "en_US",

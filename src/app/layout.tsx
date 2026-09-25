@@ -43,7 +43,14 @@ export const metadata: Metadata = {
   },
   category: "portfolio",
   alternates: {
-    canonical: "/"
+    canonical: "/",
+    // The portfolio is written in English for an Indian audience. Declaring
+    // both variants helps Google select the right canonical result for local
+    // name-and-role searches without creating a duplicate page.
+    languages: {
+      "en-IN": "/",
+      en: "/"
+    }
   },
   openGraph: {
     title: siteConfig.title,
@@ -137,8 +144,14 @@ const profileImage = {
   url: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
   contentUrl: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
   name: "Joydip Ghosh — Full Stack Developer",
+  description: "Professional profile photo of Joydip Ghosh, a Full Stack Developer in Kolkata, India.",
   caption: "Joydip Ghosh, Full Stack Developer in Kolkata, India.",
+  width: 900,
+  height: 1600,
+  encodingFormat: "image/jpeg",
   representativeOfPage: true,
+  isPartOf: { "@id": `${siteConfig.url}/#profile` },
+  about: { "@id": `${siteConfig.url}/#person` },
   creator: { "@id": `${siteConfig.url}/#person` },
   copyrightHolder: { "@id": `${siteConfig.url}/#person` }
 };
@@ -150,12 +163,16 @@ const structuredData = {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: siteConfig.author,
+      givenName: "Joydip",
+      familyName: "Ghosh",
       alternateName: ["joydip ghosh", "joydipghosh"],
       url: siteConfig.url,
       email: `mailto:${siteConfig.email}`,
       image: { "@id": `${siteConfig.url}/#profile-image` },
       description:
         "Joydip Ghosh is a Full Stack Developer in Kolkata, India, specialising in AI-enabled web applications.",
+      disambiguatingDescription:
+        "Joydip Ghosh is a Kolkata-based AI Full Stack Developer, distinct from other people with the same name.",
       jobTitle: "Full Stack Developer",
       mainEntityOfPage: {
         "@id": `${siteConfig.url}/#profile`
@@ -223,6 +240,9 @@ const structuredData = {
         "@id": `${siteConfig.url}/#person`
       },
       publisher: {
+        "@id": `${siteConfig.url}/#person`
+      },
+      copyrightHolder: {
         "@id": `${siteConfig.url}/#person`
       }
     },
@@ -297,6 +317,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        {/* Open Graph profile fields give social crawlers the same stable
+            identity signals as the Person schema. */}
+        <meta property="profile:first_name" content="Joydip" />
+        <meta property="profile:last_name" content="Ghosh" />
+        <meta property="profile:username" content="joydipghosh" />
         {/*
           * Applies the saved theme before first paint. Without it a visitor
           * who chose light mode sees a flash of the dark default on every

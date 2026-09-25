@@ -7,7 +7,7 @@ import {
 import type { SocialLink } from "@/types/portfolio";
 
 export const socials: SocialLink[] = [
-  { label: "Facebook", href: "https://www.facebook.com/share/19TfoW7oW7/", icon: FaFacebookF },
+  { label: "Facebook", href: "https://www.facebook.com/joydip.ghosh.986227", icon: FaFacebookF },
   { label: "GitHub", href: "https://github.com/coderbit96", icon: FaGithub },
   {
     label: "LinkedIn",
