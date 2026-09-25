@@ -4,6 +4,7 @@ import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LenisOptions } from "lenis";
 import { loadGsap } from "@/lib/motion/gsap";
+import useDesktopMotion from "@/hooks/useDesktopMotion";
 
 /** Drive scrolling and scroll animations on the same frame clock. */
 function LenisScrollTriggerSync() {
@@ -58,6 +59,7 @@ const initialScrollPreferences: ScrollPreferences = {
 
 export default function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<ScrollPreferences>(initialScrollPreferences);
+  const enhancedMotionEnabled = useDesktopMotion();
 
   useEffect(() => {
     const compactViewportQuery = window.matchMedia("(max-width: 767px)");
@@ -84,7 +86,8 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
   const shouldUseNativeScroll =
     !preferences.mounted ||
     preferences.isCompactViewport ||
-    preferences.prefersReducedMotion;
+    preferences.prefersReducedMotion ||
+    !enhancedMotionEnabled;
 
   useEffect(() => {
     if (!preferences.mounted) return undefined;

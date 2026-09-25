@@ -44,6 +44,7 @@ export default function PremiumLoader() {
   const prefersReducedMotion = useReducedMotion();
   // Resolved after mount so server and client markup agree on the first pass.
   const [isFastEntry, setIsFastEntry] = useState(false);
+  const [performanceProfileResolved, setPerformanceProfileResolved] = useState(false);
   const shouldReduceMotion = prefersReducedMotion || isFastEntry;
   const [step, setStep] = useState(0);
   const [nameStep, setNameStep] = useState(0);
@@ -52,21 +53,25 @@ export default function PremiumLoader() {
   const [isRevealing, setIsRevealing] = useState(false);
 
   useEffect(() => {
-    if (!prefersFastEntry()) return;
+    if (prefersFastEntry()) {
+      // Land on the closing frame directly: stepping through every greeting and
+      // letter would keep the overlay (and the hidden hero heading) on screen
+      // for seconds on exactly the devices that can least afford it.
+      setIsFastEntry(true);
+      setStep(GREETINGS.length - 1);
+      setNameStep(LETTER_STEPS.length - 1);
+      setProgress(100);
+    }
 
-    // Land on the closing frame directly: stepping through every greeting and
-    // letter would keep the overlay (and the hidden hero heading) on screen
-    // for seconds on exactly the devices that can least afford it.
-    setIsFastEntry(true);
-    setStep(GREETINGS.length - 1);
-    setNameStep(LETTER_STEPS.length - 1);
-    setProgress(100);
+    setPerformanceProfileResolved(true);
   }, []);
 
   useEffect(() => {
     if (isFastEntry) return;
 
-    const greetingDelay = shouldReduceMotion ? 90 : 265;
+    // Keep the introduction recognisable on capable desktops without
+    // holding the LCP element behind a multi-second overlay.
+    const greetingDelay = shouldReduceMotion ? 70 : 145;
 
     if (step < GREETINGS.length - 1) {
       const nextStepTimer = window.setTimeout(
@@ -80,7 +85,7 @@ export default function PremiumLoader() {
   useEffect(() => {
     if (isFastEntry) return;
 
-    const nameDelay = shouldReduceMotion ? 80 : 300;
+    const nameDelay = shouldReduceMotion ? 65 : 165;
 
     if (nameStep < LETTER_STEPS.length - 1) {
       const nextNameTimer = window.setTimeout(
@@ -110,14 +115,13 @@ export default function PremiumLoader() {
   }, [nameStep, progress, shouldReduceMotion, step]);
 
   useEffect(() => {
-    const revealDelay = shouldReduceMotion ? 80 : 150;
+    const revealDelay = shouldReduceMotion ? 60 : 100;
     /*
-     * How long the reveal runs before the overlay unmounts. It used to be
-     * the expanding ring's duration; the ring is gone but the timing is
-     * kept exactly as it was, so the hand-off to the hero (and the
-     * portal-entry CSS that animates it in) stays on the same schedule.
+     * How long the reveal runs before the overlay unmounts. The hand-off is
+     * intentionally brief so the visible hero is not delayed on a healthy
+     * connection merely for a decorative transition.
      */
-    const revealDuration = shouldReduceMotion ? 240 : 2600;
+    const revealDuration = shouldReduceMotion ? 180 : 650;
 
     if (progress !== 100) {
       return;
@@ -162,10 +166,10 @@ export default function PremiumLoader() {
       // would leave it waiting forever.
       document.documentElement.dataset.heroReady = "true";
       window.dispatchEvent(new Event("portfolio:hero-ready"));
-    }, shouldReduceMotion ? 260 : 2500);
+    }, shouldReduceMotion ? 180 : 450);
     const clearEntryState = window.setTimeout(() => {
       delete document.documentElement.dataset.portalEntry;
-    }, shouldReduceMotion ? 420 : 3400);
+    }, shouldReduceMotion ? 300 : 900);
 
     return () => {
       window.clearTimeout(birdsTimer);
@@ -195,7 +199,9 @@ export default function PremiumLoader() {
       aria-label={`Welcome. ${greeting.word}`}
     >
       <div className="premium-loader__backdrop" aria-hidden="true" />
-      {!shouldReduceMotion ? <PreloaderParticles progress={progress} visible={!isRevealing} /> : null}
+      {performanceProfileResolved && !shouldReduceMotion && !isFastEntry ? (
+        <PreloaderParticles progress={progress} visible={!isRevealing} />
+      ) : null}
       <div className="premium-loader__content">
         {/*
           * `key` restarts the CSS entry animation on each new word, the same

@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { motion } from "@/config/motion";
+import useDesktopMotion from "@/hooks/useDesktopMotion";
 
 /*
  * How far the footer's content drifts up as the footer scrolls into view.
@@ -13,8 +14,10 @@ const FOOTER_PARALLAX_PX = 44;
 import { loadGsap } from "@/lib/motion/gsap";
 
 export default function MotionProvider({ children }: { children: ReactNode }) {
+  const enhancedMotionEnabled = useDesktopMotion();
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!enhancedMotionEnabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     /*
      * This choreography is desktop-only. It splits every section heading and
@@ -26,11 +29,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
      * animation is skipped, so mobile readers get the same content, laid out
      * normally and immediately legible.
      */
-    const isDesktopPointer = window.matchMedia(
-      "(min-width: 768px) and (hover: hover) and (pointer: fine)"
-    ).matches;
-    if (!isDesktopPointer) return undefined;
-
     let disposed = false;
     const cleanup: Array<() => void> = [];
 
@@ -396,7 +394,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       disposed = true;
       cleanup.forEach((fn) => fn());
     };
-  }, []);
+  }, [enhancedMotionEnabled]);
 
   return (
     <>

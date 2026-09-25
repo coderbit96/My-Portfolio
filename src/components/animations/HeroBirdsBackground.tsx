@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "@/hooks/useReducedMotion";
+import useDesktopMotion from "@/hooks/useDesktopMotion";
 
 /**
  * Vanta.js BIRDS background for the Hero section only. Renders a plain div
@@ -14,12 +15,9 @@ import useReducedMotion from "@/hooks/useReducedMotion";
  * never sits above Hero text, images, or buttons (all of which already use
  * z-index 1+ via `.hero-v2 .section-shell`).
  *
- * Runs on every pointer type, including touch. The flock is a full-screen
- * Three.js scene, so phones and tablets get a deliberately lighter build of
- * it (see FLOCK below): fewer birds and a capped pixel ratio, which is what
- * keeps a WebGL context on a mid-range phone from competing with the hero
- * image for main-thread time. It still starts only after the preloader has
- * handed off, so it never delays first paint on any device.
+ * Runs only when a desktop device and network have enough headroom. On
+ * constrained devices the same hero uses its CSS background, keeping the
+ * content and controls immediate while avoiding a competing WebGL context.
  *
  * Skipped entirely when the visitor prefers reduced motion.
  */
@@ -38,6 +36,7 @@ export default function HeroBirdsBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const desktopMotionEnabled = useDesktopMotion();
   // Resolved after mount so server and client markup agree on first render.
   const [isTouch, setIsTouch] = useState(false);
   const [isLightTheme, setIsLightTheme] = useState(false);
@@ -89,7 +88,7 @@ export default function HeroBirdsBackground() {
   }, []);
 
   useEffect(() => {
-    if (shouldReduceMotion || !portalReady) return undefined;
+    if (shouldReduceMotion || !desktopMotionEnabled || !portalReady) return undefined;
 
     const container = containerRef.current;
     if (!container) return undefined;
@@ -155,9 +154,9 @@ export default function HeroBirdsBackground() {
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, [isLightTheme, isTouch, portalReady, shouldReduceMotion]);
+  }, [desktopMotionEnabled, isLightTheme, isTouch, portalReady, shouldReduceMotion]);
 
-  if (shouldReduceMotion) return null;
+  if (shouldReduceMotion || !desktopMotionEnabled) return null;
 
   return (
     <div
