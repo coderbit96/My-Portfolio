@@ -152,7 +152,7 @@ SEO metadata is included and should be kept in sync with the deployed domain:
 The current canonical and sitemap URL target the production domain:
 
 ```text
-https://automade.in/
+https://www.automade.in/
 ```
 
 When another domain is the public production URL, replace this URL in all files above.
