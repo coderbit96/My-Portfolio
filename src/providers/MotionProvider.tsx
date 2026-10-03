@@ -284,7 +284,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
         const skills = document.querySelector<HTMLElement>("[data-motion-skills]");
         if (skills) {
           const tiles = Array.from(skills.querySelectorAll<HTMLElement>("[data-motion-skill-tile]"));
-          const tracks = Array.from(skills.querySelectorAll<HTMLElement>(".motion-skills-marquee__track"));
           const bars = Array.from(skills.querySelectorAll<HTMLElement>("[data-motion-equalizer] i"));
           const soundToggle = skills.querySelector<HTMLButtonElement>("[data-motion-sound-toggle]");
           if (tiles.length) {
@@ -298,7 +297,6 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
               cleanup.push(() => { tile.removeEventListener("pointerenter", enter); tile.removeEventListener("pointerleave", leave); });
             });
           }
-          tracks.forEach((track) => gsap.to(track, { xPercent: -33.333, duration: 22, repeat: -1, ease: "none" }));
           if (bars.length) {
             const equalizer = gsap.to(bars, { scaleY: () => gsap.utils.random(0.25, 1), duration: 0.32, repeat: -1, repeatRefresh: true, yoyo: true, stagger: 0.07, ease: "sine.inOut" });
             const syncEqualizer = () => soundToggle?.getAttribute("aria-pressed") === "false" ? equalizer.pause() : equalizer.play();

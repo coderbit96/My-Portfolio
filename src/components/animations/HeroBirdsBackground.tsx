@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "@/hooks/useReducedMotion";
-import useDesktopMotion from "@/hooks/useDesktopMotion";
 
 /**
  * Vanta.js BIRDS background for the Hero section only. Renders a plain div
@@ -15,9 +14,8 @@ import useDesktopMotion from "@/hooks/useDesktopMotion";
  * never sits above Hero text, images, or buttons (all of which already use
  * z-index 1+ via `.hero-v2 .section-shell`).
  *
- * Runs only when a desktop device and network have enough headroom. On
- * constrained devices the same hero uses its CSS background, keeping the
- * content and controls immediate while avoiding a competing WebGL context.
+ * Uses a smaller flock and a lower render resolution on touch devices so the
+ * effect remains visible on phones without paying the desktop rendering cost.
  *
  * Skipped entirely when the visitor prefers reduced motion.
  */
@@ -36,7 +34,6 @@ export default function HeroBirdsBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);
   const shouldReduceMotion = useReducedMotion();
-  const desktopMotionEnabled = useDesktopMotion();
   // Resolved after mount so server and client markup agree on first render.
   const [isTouch, setIsTouch] = useState(false);
   const [isLightTheme, setIsLightTheme] = useState(false);
@@ -88,7 +85,7 @@ export default function HeroBirdsBackground() {
   }, []);
 
   useEffect(() => {
-    if (shouldReduceMotion || !desktopMotionEnabled || !portalReady) return undefined;
+    if (shouldReduceMotion || !portalReady) return undefined;
 
     const container = containerRef.current;
     if (!container) return undefined;
@@ -147,16 +144,23 @@ export default function HeroBirdsBackground() {
       });
     };
 
-    void initializeVanta();
+    void initializeVanta().catch(() => {
+      // WebGL can be unavailable even when canvas exists (for example in an
+      // embedded browser or when hardware acceleration is disabled). Keep the
+      // CSS hero background as a graceful fallback instead of surfacing an
+      // unhandled initialization error.
+      effectRef.current?.destroy();
+      effectRef.current = null;
+    });
 
     return () => {
       cancelled = true;
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, [desktopMotionEnabled, isLightTheme, isTouch, portalReady, shouldReduceMotion]);
+  }, [isLightTheme, isTouch, portalReady, shouldReduceMotion]);
 
-  if (shouldReduceMotion || !desktopMotionEnabled) return null;
+  if (shouldReduceMotion) return null;
 
   return (
     <div

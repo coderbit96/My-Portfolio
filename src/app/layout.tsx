@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import AppProviders from "@/providers/AppProviders";
-import Analytics from "@/components/seo/Analytics";
 import GoogleTagManager from "@/components/seo/GoogleTagManager";
 import GoogleTagManagerNoScript from "@/components/seo/GoogleTagManagerNoScript";
 import { siteConfig } from "@/data/site";
@@ -366,7 +365,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
-        <Analytics />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>
