@@ -59,11 +59,12 @@ function AnimatedRole({ shouldReduceMotion }: { shouldReduceMotion: boolean }) {
   }, [shouldReduceMotion]);
 
   const role = heroRoles[roleIndex];
+  const article = role.startsWith("AI ") ? "an" : "a";
 
   return (
     <div className="hero-role-intro">
-      <span>I&apos;m a</span>
-      <span className="hero-role-viewport" aria-hidden="true">
+      <span>I&apos;m {article}</span>
+      <span className="hero-role-viewport">
         {shouldReduceMotion ? (
           <span className="hero-role-word">{role}</span>
         ) : (
@@ -81,7 +82,6 @@ function AnimatedRole({ shouldReduceMotion }: { shouldReduceMotion: boolean }) {
           </AnimatePresence>
         )}
       </span>
-      <span className="sr-only">AI Full Stack Developer, AI Developer, and Creative Coder.</span>
     </div>
   );
 }
@@ -152,7 +152,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           <motion.h1
             variants={fadeUp}
             data-hero-entry="heading"
-            className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-white"
+            className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.02em] text-white"
           >
             <span className="inline-block whitespace-nowrap">Joydip Ghosh</span>{" "}
             <GradientText className="inline-block whitespace-nowrap">Full Stack Developer</GradientText>{" "}
@@ -171,7 +171,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             className="hero-description section-intro-copy"
           >
             I design and develop modern web applications with Next.js, React,
-            TypeScript, Node.js, and MongoDB — focused on clean architecture,
+            TypeScript, Node.js, and MongoDB, focusing on clean architecture,
             responsive interfaces, and reliable user experiences.
           </p>
 

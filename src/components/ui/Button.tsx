@@ -6,6 +6,7 @@ import type {
 } from "react";
 import { cn } from "@/lib/cn";
 import useMagnetic from "@/hooks/useMagnetic";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -62,7 +63,7 @@ export default function Button({
         className={classes}
         {...props}
       >
-        {children}
+        <ButtonSweepText>{children}</ButtonSweepText>
       </a>
     );
   }
@@ -77,7 +78,7 @@ export default function Button({
       className={classes}
       {...props}
     >
-      {children}
+      <ButtonSweepText>{children}</ButtonSweepText>
     </button>
   );
 }

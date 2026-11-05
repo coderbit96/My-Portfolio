@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { FaArrowLeft, FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import AuroraBackground from "@/components/animations/AuroraBackground";
 import ScrollProgressBar from "@/components/animations/ScrollProgressBar";
 import Footer from "@/components/layout/Footer";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {};
 
   const title = `${project.title} Project`;
-  const description = `${project.description} Built by Joydip Ghosh, AI Full Stack Developer and Website Developer in Kolkata.`;
+  const description = `${project.shortDescription} Built by Joydip Ghosh, Full Stack Developer in Kolkata.`;
   const image = project.thumbnail || "/opengraph-image";
 
   return {
@@ -38,6 +39,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       title: `${title} | Joydip Ghosh`,
       description,
       url: `/projects/${project.slug}`,
+      siteName: "Joydip Ghosh Portfolio",
+      locale: "en_IN",
       type: "article",
       images: [{ url: image, alt: `${project.title} project by Joydip Ghosh` }]
     },
@@ -105,7 +108,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <p className="case-study-kicker">{project.category} Project</p>
               <h1>{project.title}</h1>
               <p>
-                {project.shortDescription} Created by Joydip Ghosh, an AI Full Stack Developer and Website Developer based in Kolkata, India.
+                {project.shortDescription} Created by Joydip Ghosh, a full-stack developer based in Kolkata, India.
               </p>
             </div>
             <div className="project-detail-page__actions">
@@ -115,7 +118,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </a>
               {project.liveUrl ? (
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" className="project-link project-link--primary" data-cursor="link">
-                  Live Project
+                  <ButtonSweepText>Live Project</ButtonSweepText>
                   <FaExternalLinkAlt aria-hidden="true" />
                 </a>
               ) : null}
@@ -150,7 +153,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </section>
 
             <section className="project-detail-page__panel" aria-labelledby="project-features">
-              <h2 id="project-features">Key Features and Outcome</h2>
+              <h2 id="project-features">Key Features</h2>
               <ul>
                 {projectFeatures.map((feature) => <li key={feature}>{feature}</li>)}
               </ul>
@@ -159,7 +162,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <section className="project-detail-page__panel" aria-labelledby="project-role">
               <h2 id="project-role">Joydip&apos;s Role</h2>
               <p>
-                Joydip Ghosh designed and developed this {project.category.toLowerCase()} project, focusing on a clear user experience, responsive implementation, and maintainable web technology choices.
+                Joydip Ghosh built this project with a focus on a clear user experience, responsive layouts, and maintainable code.
               </p>
             </section>
           </div>
@@ -184,12 +187,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <aside className="project-detail-page__next" aria-label="Continue exploring">
             <div>
               <p className="case-study-kicker">Explore More</p>
-              <h2>Looking for an AI Full Stack Developer or Website Developer?</h2>
+              <h2>Looking for a Full Stack Developer?</h2>
               <p>Explore Joydip&apos;s skills, other projects, and contact options for freelance or full-time opportunities.</p>
             </div>
             <div className="project-detail-page__actions">
-              <Link href="/#skills" className="project-link">View Skills <FaArrowRight aria-hidden="true" /></Link>
-              <Link href="/#contact" className="project-link project-link--primary">Contact Joydip <FaArrowRight aria-hidden="true" /></Link>
+              <Link href="/#skills" className="project-link"><ButtonSweepText>View Skills</ButtonSweepText> <FaArrowRight aria-hidden="true" /></Link>
+              <Link href="/#contact" className="project-link project-link--primary"><ButtonSweepText>Contact Joydip</ButtonSweepText> <FaArrowRight aria-hidden="true" /></Link>
             </div>
           </aside>
         </article>

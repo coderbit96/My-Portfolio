@@ -21,12 +21,12 @@ export const faqs: FaqItem[] = [
   {
     question: "What technologies does Joydip Ghosh work with?",
     answer:
-      "His core stack is the MERN stack — MongoDB, Express.js, React and Node.js — together with Next.js, TypeScript and Tailwind CSS on the frontend. He also works with REST API development, WordPress, PHP, Java and Python, and handles deployment and performance optimisation."
+      "His core stack is the MERN stack—MongoDB, Express.js, React, and Node.js—along with Next.js, TypeScript, and Tailwind CSS. He also works with REST APIs, WordPress, PHP, Java, and Python, and handles deployment and performance optimization."
   },
   {
     question: "Can I hire Joydip Ghosh as a freelance web developer?",
     answer:
-      "Yes. Joydip Ghosh is available for freelance projects, contract work and full-time roles. He takes on website development, web application development, and React or Next.js projects for clients in Kolkata, across India, and remotely worldwide. You can reach him through the contact form on this site."
+      "Yes. Joydip Ghosh is available for freelance projects, contract work, and full-time roles. He takes on website development, web application development, and React or Next.js projects for clients in Kolkata, elsewhere in India, and around the world. You can reach him through the contact form on this site."
   },
   {
     question: "Where is Joydip Ghosh located?",
@@ -36,7 +36,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What kind of projects does Joydip Ghosh build?",
     answer:
-      "His portfolio includes e-commerce platforms, management systems, healthcare and sustainability applications, booking platforms and currency tools. Each project covers responsive frontend work, backend API design and production deployment."
+      "His portfolio includes e-commerce platforms, management systems, healthcare and sustainability applications, booking platforms, and currency tools. Projects range from responsive frontend experiences to full-stack applications with backend APIs and deployment."
   },
   {
     question: "How can I see Joydip Ghosh's resume?",

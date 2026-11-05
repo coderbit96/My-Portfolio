@@ -42,7 +42,7 @@ export default function ThankYouOutro() {
       root.style.setProperty("--c", curtain.toFixed(4));
       root.style.setProperty("--l1", firstLine.toFixed(4));
       root.style.setProperty("--l2", secondLine.toFixed(4));
-      root.dataset.state = current < 0.0004 ? "off" : curtain > 0.999 ? "full" : "on";
+      root.dataset.state = current < 0.0004 ? "off" : current >= 0.999 ? "full" : "on";
 
       frame = current === target ? 0 : window.requestAnimationFrame(draw);
     };
@@ -116,12 +116,8 @@ export default function ThankYouOutro() {
           flex-direction: column;
           justify-content: center;
           padding: 0 clamp(1.5rem, 6vw, 6rem);
-          border-top: 1px solid rgb(var(--accent-rgb) / 0.45);
-          background:
-            radial-gradient(circle at 13% 18%, rgb(var(--accent-rgb) / 0.24), transparent 26rem),
-            radial-gradient(circle at 88% 78%, rgb(61 220 151 / 0.18), transparent 28rem),
-            radial-gradient(circle at 68% 12%, rgb(var(--accent-rgb) / 0.1), transparent 20rem),
-            linear-gradient(135deg, var(--ty-bg) 0%, var(--section) 54%, var(--ty-bg) 100%);
+          border-top: 1px solid rgba(var(--accent-rgb), 0.45);
+          background: var(--ty-bg);
           will-change: transform;
           transform: translate3d(0, calc((1 - var(--c)) * 100%), 0);
           border-radius: 50% 50% 0 0 / calc((1 - var(--c)) * 18vh) calc((1 - var(--c)) * 18vh) 0 0;
@@ -134,9 +130,9 @@ export default function ThankYouOutro() {
           z-index: 1;
           font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
           font-weight: 700;
-          font-size: clamp(2.75rem, 13.5vw, 11rem);
+          font-size: clamp(2.75rem, 10.5vw, 11rem);
           line-height: 0.95;
-          letter-spacing: -0.045em;
+          letter-spacing: -0.02em;
           text-shadow: 0 1rem 3.5rem rgb(0 0 0 / 0.38);
         }
         .ty-line {
@@ -147,27 +143,64 @@ export default function ThankYouOutro() {
         }
         .ty-line > span {
           display: block;
+          white-space: nowrap;
           transform: translate3d(0, calc((1 - var(--l1)) * 130%), 0);
           will-change: transform, opacity;
         }
         .ty-line:first-child > span {
-          background: var(--brand-gradient);
+          background: none;
           -webkit-background-clip: text;
           background-clip: text;
-          color: transparent;
+          color: var(--accent-purple);
         }
         .ty-line.ty-2 {
           /* Align the V with the y in "you" above on desktop. */
-          padding-left: 42%;
+          padding-left: clamp(20%, calc(27vw + 11.875rem), 42%);
         }
         .ty-line.ty-2 > span {
           transform: translate3d(0, calc((1 - var(--l2)) * 130%), 0);
-          background: linear-gradient(105deg, var(--text-primary) 24%, #d3ffe8 100%);
+          background: none;
           -webkit-background-clip: text;
           background-clip: text;
-          color: transparent;
+          color: var(--accent-purple);
+        }
+        @supports (background-clip: text) or (-webkit-background-clip: text) {
+          .ty-line:first-child > span,
+          .ty-line.ty-2 > span {
+            /* The wave starts and ends outside the glyphs, hiding the reset. */
+            background-image: linear-gradient(
+              90deg,
+              var(--accent-purple) 42%,
+              #39e879 50%,
+              var(--accent-purple) 58%
+            );
+            background-size: 300% 100%;
+            background-position: 100% 50%;
+            background-repeat: no-repeat;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            /* Keep the inherited shadow from tinting the clipped colors. */
+            text-shadow: none;
+          }
+          .ty-root[data-state="full"] .ty-line > span {
+            /* Eight-second sweep followed by a two-second pause. */
+            animation: ty-color-sweep 10s ease-in-out infinite;
+          }
+        }
+        @keyframes ty-color-sweep {
+          0% {
+            background-position: 100% 50%;
+          }
+          80%, 100% {
+            background-position: 0% 50%;
+          }
         }
         @media (prefers-reduced-motion: reduce) {
+          .ty-root[data-state="full"] .ty-line > span {
+            animation: none;
+          }
           .ty-panel {
             transform: none;
             border-radius: 0;
@@ -185,6 +218,9 @@ export default function ThankYouOutro() {
           }
         }
         @media (max-width: 640px) {
+          .ty-type {
+            font-size: clamp(2rem, 13.5vw, 3.25rem);
+          }
           .ty-line.ty-2 {
             padding-left: 12%;
           }

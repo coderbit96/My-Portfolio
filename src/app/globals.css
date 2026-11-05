@@ -2,16 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Strictly 4 colors site-wide, no derived tints/shades:
- *   #0F172A navy, #22D3EE cyan, #64748B cool gray, #F4F4F4 near-white.
- * Cards/surfaces don't get a separate lighter tone — they share the page
- * background and are differentiated by border/shadow only. Roles swap
- * between the same 4 values per theme rather than deriving new ones — e.g.
- * cyan reads fine as an accent on dark navy but fails contrast as text on
- * the near-white background, so light mode reuses navy for that role
- * instead of introducing a darker cyan shade.
- */
+/* Purple and red in both themes, with separate readable text and button pairs. */
 :root {
   color-scheme: dark;
   --font-display: var(--font-bricolage);
@@ -26,51 +17,54 @@
 :root {
   color-scheme: dark;
 
-  --background: #080B10;
-  --section: #0B1017;
-  --card: #0F151E;
-  --card-elevated: #141B26;
-  --border: rgba(238, 241, 246, 0.11);
+  --background: #160D26;
+  --section: #1C112F;
+  --card: #241735;
+  --card-elevated: #302044;
+  --border: #48345D;
 
-  --text-primary: #EEF1F6;
-  --text-secondary: #97A3B6;
-  /* Lightened from the original muted grey, which fell to 4.3:1 on the
-     raised card surface and missed AA. */
-  --text-muted: #7C8A9C;
+  --text-primary: #F7F2FF;
+  --text-secondary: #C9BED8;
+  --text-muted: #B5A6C7;
 
   /*
-   * Single accent. The yellow is identical in both themes and always
-   * carries dark navy labels; only `--accent-text`, used where the yellow
-   * itself becomes text, deepens on light to stay readable.
+   Legacy yellow/gold token names map to red for compatibility.
+ * Accent text and filled buttons use their own contrast-safe theme pairs.
    */
-  --yellow-accent: #FFC21A;
-  --yellow-ink: #0B1220;
-  --accent-text: #FFC21A;
+  --yellow-accent: #F87171;
+  --yellow-ink: #160D26;
+  --accent-text: #FF8B94;
+  --button-background: #C51D3A;
+  --button-text: #FFFFFF;
+  --ambient-accent: #8B5CF6;
+  --ambient-rgb: 139, 92, 246;
 
   /*
    * Fixed light/dark values that do NOT flip with the theme. Some surfaces
-   * stay dark navy in both modes (the nav, project visuals, `.dark-surface`),
+   * stay dark plum in both modes (project visuals and `.dark-surface`),
    * so text on them must stay near-white — `--text-primary` would invert to
-   * navy on light and disappear.
+   * plum on light and disappear.
    */
-  --on-dark: #EEF1F6;
-  --on-dark-muted: #97A3B6;
+  --on-dark: #F7F2FF;
+  --on-dark-muted: #C9BED8;
 
   /* Success used as text. The bright mint reads well on dark but is only
      1.6:1 on the light surface, so light mode uses a deep green. */
-  --success-text: #3DDC97;
+  --success-text: #6EE7B7;
+  --error-text: #FDA4AF;
+  --on-dark-success: #6EE7B7;
+  --on-dark-error: #FDA4AF;
 
   /* RGB channels so rgb()/color-mix can build the many translucent
      borders, glows and fills from the one accent value. */
-  --accent-rgb: 255, 194, 26;
+  --accent-rgb: 248, 113, 113;
 
-  --brand-blue: #FFC21A;
-  --accent-cyan: #FFC21A;
-  --accent-purple: #FFC21A;
-  --success: #3DDC97;
-  /* Warm gold sweep for accent words in headings: deeper amber at the
-     edges, brighter in the middle, so long phrases keep some movement. */
-  --brand-gradient: linear-gradient(100deg, #F5A623 0%, #FFD469 42%, #FFC21A 100%);
+  --brand-blue: var(--yellow-accent);
+  --accent-cyan: var(--yellow-accent);
+  --accent-purple: #A78BFA;
+  --success: #34D399;
+  /* Solid purple accents, readable against the dark surfaces. */
+  --brand-gradient: var(--accent-purple);
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -78,9 +72,9 @@
   --radius-xl: 1.25rem;
   --container: 1180px;
   --section-padding: clamp(5rem, 10vw, 8.5rem);
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
-  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.34);
-  --shadow-focus: 0 0 0 4px rgba(255, 194, 26, 0.24);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.24);
+  --shadow-focus: 0 0 0 3px var(--accent-text);
 
   --bg: var(--background);
   --surface: var(--section);
@@ -94,33 +88,32 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #F2F5F9;
-  --section: #E9EEF5;
+  --background: #FAF7FF;
+  --section: #F1EBF7;
   --card: #FFFFFF;
   --card-elevated: #FFFFFF;
-  --border: rgba(11, 18, 32, 0.14);
+  --border: #DFD4EA;
 
-  --text-primary: #0B1220;
-  --text-secondary: #526074;
-  /* Darkened from the original muted grey, which only reached 4.0:1 on the
-     light page and failed AA. */
-  --text-muted: #5E6C80;
+  --text-primary: #2D1645;
+  --text-secondary: #665575;
+  --text-muted: #71617F;
 
   /*
-   * The yellow itself is unchanged so buttons and marks look identical in
-   * both themes. Only yellow-as-text deepens to amber: #FFC21A on white is
-   * about 1.5:1 and unreadable, while #8A5300 clears AA.
+   Deep red text and buttons on pale lavender surfaces.
    */
-  --accent-text: #8A5300;
-  --success-text: #0E6B45;
+  --accent-text: #B91C3B;
+  --button-background: #B91C3B;
+  --button-text: #FFFFFF;
+  --ambient-accent: #7C3AED;
+  --ambient-rgb: 124, 58, 237;
+  --success-text: #047857;
+  --error-text: #BE123C;
 
-  /* The bright gold gradient is only ~1.5:1 on white, so accent words in
-     headings use a deep amber sweep on light instead. */
-  --brand-gradient: linear-gradient(100deg, #7A4A00 0%, #9A5E00 42%, #855100 100%);
+  /* Deep purple headings remain readable in light mode. */
+  --brand-gradient: var(--accent-purple);
 
-  --shadow-soft: 0 10px 30px rgba(11, 18, 32, 0.1);
-  --shadow-card: 0 18px 50px rgba(11, 18, 32, 0.15);
-  --shadow-focus: 0 0 0 4px rgba(255, 194, 26, 0.28);
+  --shadow-soft: 0 8px 24px rgba(43, 23, 69, 0.06);
+  --shadow-card: 0 16px 40px rgba(43, 23, 69, 0.1);
 
   --bg: var(--background);
   --surface: var(--section);
@@ -130,6 +123,7 @@
   --blue: var(--brand-blue);
   --blue-light: var(--accent-cyan);
   --yellow: var(--yellow-accent);
+  --accent-purple: #6D28D9;
 }
 
 /*
@@ -209,7 +203,7 @@ body::selection {
   aspect-ratio: 1;
   translate: -50% -50%;
   pointer-events: none;
-  background: radial-gradient(circle, color-mix(in srgb, var(--motion-glow, var(--brand-blue)) 18%, transparent), transparent 68%);
+  background: transparent;
   filter: blur(24px);
 }
 
@@ -230,7 +224,7 @@ body::selection {
 
 .motion-equalizer { display: inline-flex; height: 0.75rem; align-items: end; gap: 2px; }
 .motion-equalizer i { width: 2px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; }
-.motion-skills-marquee { width: 100%; margin-top: -0.5rem; overflow: hidden; color: #32cd32; font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; white-space: nowrap; }
+.motion-skills-marquee { width: 100%; margin-top: -0.5rem; overflow: hidden; color: var(--accent-text); font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; white-space: nowrap; }
 .motion-skills-marquee__track {
   width: max-content;
   padding-inline: 1.5rem;
@@ -382,7 +376,7 @@ body::selection {
   z-index: -1;
   inset: 0 -1.25rem;
   border-radius: var(--radius-md);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-cyan) 9%, transparent), transparent 52%);
+  background: rgba(var(--accent-rgb), 0.06);
   opacity: 0;
   transition: opacity 200ms ease;
 }
@@ -447,7 +441,6 @@ body::selection {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.12), transparent 28rem),
     var(--background);
 }
 
@@ -488,12 +481,12 @@ body::selection {
 }
 
 .premium-loader__hello {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--accent-purple);
   font-size: clamp(1.8rem, 5vw, 3.5rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
 }
 
 .premium-loader__word {
@@ -660,7 +653,7 @@ svg {
   inset: -18%;
   z-index: 0;
   overflow: hidden;
-  opacity: 0.24;
+  opacity: 0.06;
   /* Isolates the orbs' paint from the rest of the page, so their blur never
      forces layout or paint work on the document flow behind them. */
   contain: strict;
@@ -704,7 +697,7 @@ svg {
   left: -6%;
   width: clamp(24rem, 46vw, 48rem);
   height: clamp(24rem, 46vw, 48rem);
-  background: var(--blue);
+  background: var(--ambient-accent);
 }
 
 .cosmic-aurora__orb--cyan {
@@ -713,7 +706,7 @@ svg {
   right: -8%;
   width: clamp(22rem, 42vw, 44rem);
   height: clamp(22rem, 42vw, 44rem);
-  background: var(--yellow);
+  background: var(--ambient-accent);
 }
 
 .cosmic-aurora__orb--lime {
@@ -722,7 +715,7 @@ svg {
   left: 32%;
   width: clamp(20rem, 38vw, 40rem);
   height: clamp(20rem, 38vw, 40rem);
-  background: var(--blue-light);
+  background: var(--ambient-accent);
 }
 
 .cosmic-aurora__chakra {
@@ -1118,7 +1111,7 @@ textarea,
 @media (max-width: 640px) {
   .cosmic-aurora {
     inset: -10%;
-    opacity: 0.18;
+    opacity: 0.06;
   }
 
   .cosmic-aurora__orb {
@@ -1189,9 +1182,7 @@ textarea,
 .project-card {
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-lg) !important;
-  background:
-    linear-gradient(180deg, rgba(245, 247, 250, 0.035), rgba(245, 247, 250, 0.015)),
-    var(--card) !important;
+  background: var(--card) !important;
   box-shadow: var(--shadow-soft) !important;
 }
 
@@ -1222,10 +1213,8 @@ textarea,
   line-height: 1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  box-shadow:
-    0 0 10px rgba(var(--accent-rgb), 0.24),
-    0 0 22px rgba(var(--accent-rgb), 0.1);
-  animation: section-badge-glow 2.6s ease-in-out infinite;
+  box-shadow: none;
+  animation: none;
 }
 
 @keyframes section-badge-glow {
@@ -1264,12 +1253,11 @@ textarea,
     box-shadow 180ms ease;
 }
 
-/* Solid accent fill, so the label is dark ink in both themes — white on
-   yellow is about 1.9:1 and fails badly. */
+/* Red primary actions use white labels in both modes. */
 .btn-v2--primary,
 .magnetic-target {
-  background: var(--yellow-accent) !important;
-  color: var(--yellow-ink) !important;
+  background: var(--button-background) !important;
+  color: var(--button-text) !important;
 }
 
 .btn-v2--secondary {
@@ -1289,10 +1277,10 @@ textarea,
 }
 
 .gradient-text-v2 {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--accent-purple);
 }
 
 .brand-gradient {
@@ -1351,7 +1339,7 @@ textarea,
 }
 
 .cosmic-aurora {
-  opacity: 0.18;
+  opacity: 0.06;
 }
 
 .cosmic-aurora__orb {
@@ -1359,25 +1347,25 @@ textarea,
 }
 
 .cosmic-aurora__orb--blue {
-  background: var(--brand-blue);
+  background: var(--ambient-accent);
 }
 
 .cosmic-aurora__orb--cyan {
-  background: var(--accent-cyan);
+  background: var(--ambient-accent);
 }
 
 .cosmic-aurora__orb--lime {
-  background: var(--accent-purple);
+  background: var(--ambient-accent);
 }
 
 .tricolor-nav {
   border-color: var(--border) !important;
-  background: rgba(13, 18, 26, 0.78) !important;
+  background: rgba(28, 17, 47, 0.78) !important;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24) !important;
 }
 
 .tricolor-nav::after {
-  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.8), transparent);
+  background: var(--accent-purple);
 }
 
 .tricolor-badge {
@@ -1388,7 +1376,7 @@ textarea,
 }
 
 .project-visual__overlay {
-  background: rgba(8, 11, 16, 0.5);
+  background: rgba(22, 13, 38, 0.5);
 }
 
 .dynamic-hover-card::after {
@@ -1399,7 +1387,7 @@ input,
 textarea,
 select {
   border-color: var(--border) !important;
-  background: rgba(24, 33, 45, 0.72) !important;
+  background: var(--card-elevated) !important;
   color: var(--text-primary) !important;
 }
 
@@ -1421,19 +1409,21 @@ a:focus-visible {
     background-color 220ms ease,
     border-color 220ms ease,
     box-shadow 220ms ease;
+  border-color: var(--border);
+  box-shadow: var(--shadow-soft);
 }
 
 .site-navbar[data-scrolled="true"] {
-  border-color: rgba(34, 44, 58, 0.86);
+  border-color: var(--border);
   background: var(--section);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--shadow-soft);
 }
 
 @media (max-width: 767px) {
   .site-navbar {
-    border-color: rgba(34, 44, 58, 0.86);
+    border-color: var(--border);
     background: var(--section);
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.24);
+    box-shadow: var(--shadow-soft);
   }
 
   :root[data-theme="light"] .site-navbar {
@@ -1447,8 +1437,7 @@ a:focus-visible {
 .brand-mark {
   border: 1px solid rgba(var(--accent-rgb), 0.48);
   background:
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.08)),
-    rgba(19, 26, 36, 0.68);
+    var(--card);
   color: var(--text-primary);
 }
 
@@ -1474,8 +1463,8 @@ a:focus-visible {
   z-index: -1;
   inset: -0.35rem;
   border-radius: inherit;
-  background: radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.3), transparent 68%);
-  filter: blur(9px);
+  background: none;
+  filter: none;
   opacity: 0;
   transform: scale(0.86);
   transition: opacity 180ms ease, transform 180ms ease;
@@ -1492,22 +1481,22 @@ a:focus-visible {
   transform: scaleX(0);
   transform-origin: center;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-blue), var(--accent-cyan));
+  background: var(--accent-text);
   opacity: 0;
   transition: transform 180ms ease, opacity 180ms ease;
 }
 
 .navbar-link:hover,
 .navbar-link:focus-visible {
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.13));
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent-text);
-  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22), 0 0 16px rgba(var(--accent-rgb), 0.25), 0 0 30px rgba(var(--accent-rgb), 0.16);
+  box-shadow: none;
 }
 
 .navbar-link--active {
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.13));
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary);
-  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22), 0 0 16px rgba(var(--accent-rgb), 0.25), 0 0 30px rgba(var(--accent-rgb), 0.16);
+  box-shadow: none;
 }
 
 .navbar-link:hover::before,
@@ -1585,7 +1574,7 @@ a:focus-visible {
 
 .navbar-menu-button {
   border: 1px solid var(--border);
-  background: rgba(19, 26, 36, 0.72);
+  background: rgba(36, 23, 53, 0.72);
   color: var(--text-primary);
   transition: background-color 180ms ease, border-color 180ms ease;
 }
@@ -1745,8 +1734,6 @@ a:focus-visible {
 
 .hero-v2 {
   background:
-    radial-gradient(circle at 18% 18%, rgba(var(--accent-rgb), 0.12), transparent 32rem),
-    radial-gradient(circle at 82% 26%, rgba(var(--accent-rgb), 0.1), transparent 30rem),
     var(--background);
 }
 
@@ -1755,6 +1742,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 0;
+  opacity: 0.32;
   overflow: hidden;
 }
 
@@ -1768,10 +1756,9 @@ a:focus-visible {
   inset: 0;
   z-index: 0;
   background-image:
-    linear-gradient(rgba(154, 166, 181, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(154, 166, 181, 0.055) 1px, transparent 1px);
+    none;
   background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 82%);
+  mask-image: none;
 }
 
 .hero-v2-spotlight {
@@ -1780,12 +1767,7 @@ a:focus-visible {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(
-      circle 420px at var(--hero-spotlight-x, 50%) var(--hero-spotlight-y, 42%),
-      rgba(var(--accent-rgb), 0.12),
-      rgba(var(--accent-rgb), 0.045) 36%,
-      transparent 68%
-    );
+    transparent;
   opacity: 0.82;
   transition: opacity 220ms ease;
 }
@@ -1806,7 +1788,7 @@ a:focus-visible {
 :root[data-theme="light"] input,
 :root[data-theme="light"] textarea,
 :root[data-theme="light"] select {
-  background: rgba(255, 255, 255, 0.88) !important;
+  background: var(--card) !important;
 }
 
 .hero-description {
@@ -1898,7 +1880,7 @@ a:focus-visible {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  animation: hero-role-glow 1.8s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes hero-role-glow {
@@ -1921,25 +1903,21 @@ a:focus-visible {
   gap: 0.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(19, 26, 36, 0.5);
+  background: var(--card);
   padding-inline: 0.85rem;
   color: var(--text-primary);
   font-weight: 700;
-  box-shadow:
-    0 0 10px rgba(var(--accent-rgb), 0.24),
-    0 0 20px rgba(74, 222, 128, 0.14);
-  animation: footer-social-glow 2.2s ease-in-out infinite;
+  box-shadow: none;
+  animation: none;
   transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .hero-social-link:hover,
 .hero-social-link:focus-visible {
-  border-color: rgba(74, 222, 128, 0.7);
-  background: rgba(74, 222, 128, 0.12);
+  border-color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--text-primary);
-  box-shadow:
-    0 0 14px rgba(var(--accent-rgb), 0.5),
-    0 0 30px rgba(74, 222, 128, 0.42);
+  box-shadow: var(--shadow-soft);
   transform: translateY(-1px);
 }
 
@@ -1958,8 +1936,7 @@ a:focus-visible {
   inset: 12%;
   border-radius: 999px;
   background:
-    radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.16), transparent 62%),
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.08));
+    transparent;
   filter: blur(4px);
 }
 
@@ -1973,8 +1950,9 @@ a:focus-visible {
   inset: 4%;
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   background:
-    conic-gradient(from 90deg, transparent 0deg, rgba(var(--accent-rgb), 0.7) 26deg, transparent 60deg, transparent 210deg, rgba(var(--accent-rgb), 0.5) 236deg, transparent 275deg);
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    transparent;
+  mask: none;
+  box-shadow: inset 0 0 0 2px var(--accent-purple);
 }
 
 .hero-orbit-ring--inner {
@@ -1989,8 +1967,7 @@ a:focus-visible {
   border-radius: 1.65rem;
   padding: 0.55rem;
   background:
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.48), rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.34)),
-    rgba(19, 26, 36, 0.9);
+    var(--accent-purple);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.36);
 }
 
@@ -2030,12 +2007,12 @@ a:focus-visible {
   gap: 0.55rem;
   border: 1px solid rgba(34, 44, 58, 0.92);
   border-radius: var(--radius-md);
-  background: rgba(13, 18, 26, 0.78);
+  background: var(--card);
   padding: 0.55rem 0.75rem;
   color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 800;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -2072,6 +2049,8 @@ a:focus-visible {
     transform: none !important;
     font-size: 0.72rem;
     min-height: 2.35rem;
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
   }
 
   .hero-photo-shell {
@@ -2095,8 +2074,7 @@ a:focus-visible {
 .about-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 12% 20%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
-    linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.42) 48%, transparent);
+    var(--section);
 }
 
 .about-capability-card {
@@ -2105,8 +2083,7 @@ a:focus-visible {
   border-color: rgba(var(--accent-rgb), 0.32);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 4% 0%, rgba(var(--accent-rgb), 0.12), transparent 38%),
-    linear-gradient(135deg, rgba(19, 26, 36, 0.9), rgba(13, 18, 26, 0.88));
+    var(--card);
   transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -2115,7 +2092,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), transparent 52%);
+  background: transparent;
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -2130,7 +2107,7 @@ a:focus-visible {
 }
 
 .about-capability-card:hover::before {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), transparent 52%);
+  background: rgba(var(--accent-rgb), 0.06);
   opacity: 1;
 }
 
@@ -2184,7 +2161,7 @@ a:focus-visible {
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--accent-cyan), var(--brand-blue));
+  background: var(--accent-text);
   visibility: hidden;
 }
 
@@ -2207,8 +2184,7 @@ a:focus-visible {
 .skills-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 85% 14%, rgba(var(--accent-rgb), 0.07), transparent 26rem),
-    linear-gradient(180deg, rgba(13, 18, 26, 0.28), transparent 48%);
+    var(--section);
 }
 
 .skills-v2 .section-shell {
@@ -2248,7 +2224,7 @@ a:focus-visible {
   min-height: 2.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: rgba(19, 26, 36, 0.6);
+  background: rgba(36, 23, 53, 0.6);
   padding-inline: 0.7rem;
   color: var(--text-secondary);
   font-size: 0.78rem;
@@ -2271,10 +2247,8 @@ a:focus-visible {
   overflow: hidden;
   border-radius: 50% !important;
   justify-content: center;
-  border-color: color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 55%, transparent) !important;
-  box-shadow:
-    0 0 8px color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 35%, transparent),
-    inset 0 0 10px color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 12%, transparent) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -2314,12 +2288,7 @@ a:focus-visible {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(
-      circle 90px at var(--skill-spotlight-x, 50%) var(--skill-spotlight-y, 0%),
-      rgba(var(--accent-rgb), 0.18),
-      rgba(var(--accent-rgb), 0.07) 42%,
-      transparent 72%
-    );
+    transparent;
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -2327,11 +2296,8 @@ a:focus-visible {
 .skill-card-v2:hover,
 .skill-card-v2:focus-within {
   transform: translateY(-4px) scale(1.05);
-  border-color: color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 90%, transparent) !important;
-  box-shadow:
-    0 0 22px color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 65%, transparent),
-    0 0 44px color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 32%, transparent),
-    0 18px 40px rgba(0, 0, 0, 0.34) !important;
+  border-color: var(--accent-text) !important;
+  box-shadow: var(--shadow-soft) !important;
 }
 
 .skill-card-v2:hover::before,
@@ -2366,8 +2332,7 @@ a:focus-visible {
 .experience-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 84% 12%, rgba(var(--accent-rgb), 0.1), transparent 28rem),
-    linear-gradient(180deg, rgba(13, 18, 26, 0.22), transparent 42%);
+    var(--section);
 }
 
 .experience-v2::before {
@@ -2376,7 +2341,7 @@ a:focus-visible {
   inset: -18% -45%;
   pointer-events: none;
   content: "";
-  background: linear-gradient(90deg, transparent 40%, rgba(var(--accent-rgb), 0.18) 50%, transparent 60%);
+  background: transparent;
   opacity: 0.36;
   transform: skewX(-16deg);
   animation: experience-background-scan 14s ease-in-out infinite;
@@ -2459,8 +2424,7 @@ a:focus-visible {
   border: 1px solid rgba(var(--accent-rgb), 0.5);
   border-radius: 999px;
   background:
-    radial-gradient(circle, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.1)),
-    var(--section);
+    var(--card);
   color: var(--accent-text);
   box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.08), 0 0 28px rgba(var(--accent-rgb), 0.16);
 }
@@ -2468,11 +2432,9 @@ a:focus-visible {
 .experience-timeline-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background:
-    linear-gradient(180deg, rgba(245, 247, 250, 0.035), rgba(245, 247, 250, 0.012)),
-    rgba(19, 26, 36, 0.76);
+  background: var(--card);
   padding: clamp(1.15rem, 3vw, 1.65rem);
   box-shadow: var(--shadow-soft);
   transition:
@@ -2487,23 +2449,20 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), transparent 45%);
+  background: transparent;
   opacity: 0;
   transition: opacity 180ms ease;
 }
 
 .experience-timeline-card:hover {
   border-width: 1px;
-  border-color: rgba(180, 91, 57, 0.95);
-  box-shadow:
-    0 0 0 1px rgba(138, 66, 43, 0.2),
-    0 16px 38px rgba(138, 66, 43, 0.2),
-    0 0 42px rgba(138, 66, 43, 0.16);
+  border-color: var(--accent-text);
+  box-shadow: var(--shadow-card);
   transform: translateY(-2px);
 }
 
 .experience-timeline-card:hover::before {
-  background: linear-gradient(135deg, rgba(138, 66, 43, 0.18), transparent 48%);
+  background: rgba(var(--accent-rgb), 0.04);
   opacity: 1;
 }
 
@@ -2550,7 +2509,7 @@ a:focus-visible {
 }
 
 .skill-card-v2__icon svg {
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--skill-color, var(--accent-cyan)) 72%, transparent));
+  filter: none;
   transform: scale(1.08);
 }
 
@@ -2615,8 +2574,7 @@ a:focus-visible {
 .education-v2 {
   isolation: isolate;
   background:
-    radial-gradient(circle at 18% 16%, rgba(var(--accent-rgb), 0.07), transparent 24rem),
-    linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.18), transparent);
+    var(--section);
 }
 
 .education-v2 .section-shell {
@@ -2641,7 +2599,7 @@ a:focus-visible {
 
 .contact-v2 {
   isolation: isolate;
-  background: radial-gradient(circle at 50% 100%, rgba(var(--accent-rgb), 0.1), transparent 34rem);
+  background: var(--section);
 }
 
 .contact-v2::before {
@@ -2684,7 +2642,7 @@ a:focus-visible {
   min-height: inherit;
   overflow: hidden;
   padding: clamp(1rem, 2vw, 1.2rem);
-  border-color: rgba(var(--accent-rgb), 0.42) !important;
+  border-color: var(--border) !important;
   transform-origin: center;
   transform-style: preserve-3d;
   backface-visibility: visible;
@@ -2709,6 +2667,19 @@ a:focus-visible {
   will-change: transform;
 }
 
+/* The flip is desktop-only. Keep mobile text out of 3D compositor layers. */
+@media (max-width: 767px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .education-card-shell,
+  .education-card,
+  .education-card__content {
+    perspective: none;
+    transform: none !important;
+    transform-style: flat;
+    backface-visibility: visible;
+    will-change: auto;
+  }
+}
+
 .education-card::before {
   pointer-events: none;
   content: "";
@@ -2716,23 +2687,15 @@ a:focus-visible {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(
-      circle 190px at var(--edu-spotlight-x, 50%) var(--edu-spotlight-y, 0%),
-      rgba(var(--accent-rgb), 0.18),
-      rgba(var(--accent-rgb), 0.07) 42%,
-      transparent 72%
-    );
+    transparent;
   opacity: 0;
   transition: opacity 180ms ease;
 }
 
 .education-card:hover,
 .education-card:focus-within {
-  border-color: rgba(var(--accent-rgb), 0.78) !important;
-  box-shadow:
-    0 0 0 1px rgba(var(--accent-rgb), 0.24),
-    0 18px 42px rgba(var(--accent-rgb), 0.22),
-    0 0 48px rgba(var(--accent-rgb), 0.18) !important;
+  border-color: var(--accent-text) !important;
+  box-shadow: var(--shadow-card) !important;
 }
 
 .education-card__content > div:not(.education-card__icon) {
@@ -2745,9 +2708,7 @@ a:focus-visible {
 }
 
 .education-card--featured {
-  background:
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), transparent 52%),
-    rgba(19, 26, 36, 0.78) !important;
+  background: var(--card) !important;
 }
 
 .education-card__icon {
@@ -2833,10 +2794,8 @@ a:focus-visible {
 }
 
 .footer-social-link {
-  box-shadow:
-    0 0 10px rgba(var(--accent-rgb), 0.3),
-    0 0 22px rgba(74, 222, 128, 0.16);
-  animation: footer-social-glow 2.2s ease-in-out infinite;
+  box-shadow: none;
+  animation: none;
 }
 
 .footer-social-link::before {
@@ -2845,16 +2804,14 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle, rgba(74, 222, 128, 0.3), transparent 68%);
+  background: none;
   opacity: 0.45;
   transition: opacity 180ms ease;
 }
 
 .footer-social-link:hover,
 .footer-social-link:focus-visible {
-  box-shadow:
-    0 0 14px rgba(var(--accent-rgb), 0.56),
-    0 0 30px rgba(74, 222, 128, 0.4);
+  box-shadow: var(--shadow-soft);
 }
 
 .footer-social-link:hover::before,
@@ -2863,10 +2820,8 @@ a:focus-visible {
 }
 
 .footer-role-badge {
-  box-shadow:
-    0 0 10px rgba(var(--accent-rgb), 0.34),
-    0 0 24px rgba(var(--accent-rgb), 0.2);
-  animation: footer-role-glow 2.4s ease-in-out infinite;
+  box-shadow: none;
+  animation: none;
 }
 
 .footer-nav-link {
@@ -2880,8 +2835,8 @@ a:focus-visible {
 .footer-nav-link:hover,
 .footer-nav-link:focus-visible {
   color: var(--accent-text);
-  background: rgba(var(--accent-rgb), 0.12);
-  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.2);
+  background: rgba(var(--accent-rgb), 0.08);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -2892,7 +2847,7 @@ a:focus-visible {
 .footer-nav-link:hover span,
 .footer-nav-link:focus-visible span {
   background: var(--yellow-accent);
-  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
+  box-shadow: none;
   transform: scale(1.25);
 }
 
@@ -2963,9 +2918,7 @@ a:focus-visible {
 
 .projects-showcase-section {
   background:
-    radial-gradient(circle at 14% 8%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
-    radial-gradient(circle at 78% 34%, rgba(var(--accent-rgb), 0.12), transparent 34rem),
-    linear-gradient(180deg, transparent, rgba(13, 18, 26, 0.34));
+    var(--section);
   isolation: isolate;
 }
 
@@ -2979,8 +2932,7 @@ a:focus-visible {
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(8, 11, 16, 0.72), rgba(8, 11, 16, 0.36) 38%, rgba(8, 11, 16, 0.1) 76%),
-    linear-gradient(180deg, rgba(8, 11, 16, 0.86), transparent 19%, transparent 78%, rgba(8, 11, 16, 0.66));
+    transparent;
 }
 
 .projects-showcase-section::after {
@@ -2990,8 +2942,7 @@ a:focus-visible {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 18% 18%, rgba(8, 11, 16, 0.58), transparent 22rem),
-    radial-gradient(circle at 50% 50%, rgba(8, 11, 16, 0.18), transparent 30rem);
+    transparent;
   animation: projects-background-breathe 16s ease-in-out infinite alternate;
 }
 
@@ -3006,7 +2957,7 @@ a:focus-visible {
   min-height: 2.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: rgba(19, 26, 36, 0.54);
+  background: rgba(36, 23, 53, 0.54);
   padding-inline: 0.9rem;
   color: var(--text-secondary);
   font-size: 0.82rem;
@@ -3176,7 +3127,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.09), transparent 48%);
+  background: transparent;
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -3188,8 +3139,7 @@ a:focus-visible {
   inset: -1px;
   border-radius: inherit;
   background:
-    linear-gradient(112deg, transparent 0 34%, rgba(var(--accent-rgb), 0.2) 43%, rgba(var(--accent-rgb), 0.24) 52%, transparent 64%),
-    linear-gradient(90deg, rgba(var(--accent-rgb), 0.12), transparent 42%, rgba(var(--accent-rgb), 0.16));
+    transparent;
   opacity: 0.72;
   transform: translateZ(-1px);
 }
@@ -3236,7 +3186,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.58));
+  background: rgba(22, 13, 38, 0.22);
 }
 
 .project-secondary-card__image-background {
@@ -3269,8 +3219,6 @@ a:focus-visible {
 .project-detail-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 16% 8%, rgba(var(--accent-rgb), 0.12), transparent 30rem),
-    radial-gradient(circle at 82% 18%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
     var(--background);
 }
 
@@ -3349,9 +3297,9 @@ a:focus-visible {
   position: relative;
   overflow: hidden;
   margin-top: 2.25rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: rgba(19, 26, 36, 0.72);
+  background: var(--card);
   box-shadow: var(--shadow-card);
 }
 
@@ -3370,9 +3318,9 @@ a:focus-visible {
 }
 
 .project-detail-page__panel {
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: rgba(19, 26, 36, 0.68);
+  background: var(--card);
   padding: clamp(1.15rem, 3vw, 1.65rem);
 }
 
@@ -3429,15 +3377,13 @@ a:focus-visible {
   margin-top: 1.25rem;
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.14), rgba(var(--accent-rgb), 0.06));
+  background: var(--card);
   padding: clamp(1.2rem, 3vw, 1.8rem);
 }
 
 .resume-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 16% 8%, rgba(var(--accent-rgb), 0.12), transparent 30rem),
-    radial-gradient(circle at 82% 18%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
     var(--background);
 }
 
@@ -3480,9 +3426,9 @@ a:focus-visible {
   position: relative;
   overflow: hidden;
   margin-top: 2rem;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: rgba(19, 26, 36, 0.72);
+  background: var(--card);
   box-shadow: var(--shadow-card);
 }
 
@@ -3513,7 +3459,7 @@ a:focus-visible {
   gap: 0.55rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: rgba(19, 26, 36, 0.62);
+  background: rgba(36, 23, 53, 0.62);
   padding-inline: 0.95rem;
   color: var(--text-secondary);
   font-size: 0.86rem;
@@ -3697,7 +3643,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.35rem;
   border-radius: 0.4rem;
-  background: rgba(8, 11, 16, 0.46);
+  background: rgba(22, 13, 38, 0.46);
   padding: 0.25rem 0.42rem;
   color: var(--accent-text);
   font-size: 0.62rem;
@@ -3876,8 +3822,7 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .experience-v2,
 :root[data-theme="light"] .education-v2 {
   background:
-    radial-gradient(circle at 18% 12%, rgba(var(--accent-rgb), 0.08), transparent 28rem),
-    linear-gradient(180deg, transparent, rgba(216, 224, 234, 0.38), transparent);
+    var(--section);
 }
 
 :root[data-theme="light"] .skills-webgl-background,
@@ -3890,28 +3835,24 @@ a.contact-details__item:focus-visible {
 
 :root[data-theme="light"] .projects-showcase-section {
   background:
-    radial-gradient(circle at 14% 8%, rgba(var(--accent-rgb), 0.1), transparent 28rem),
-    radial-gradient(circle at 78% 34%, rgba(var(--accent-rgb), 0.08), transparent 34rem),
-    var(--background);
+    var(--section);
 }
 
 :root[data-theme="light"] .projects-showcase-section::before {
   background:
-    linear-gradient(90deg, rgba(246, 248, 252, 0.82), rgba(246, 248, 252, 0.38) 38%, rgba(246, 248, 252, 0.08) 76%),
-    linear-gradient(180deg, rgba(246, 248, 252, 0.88), transparent 19%, transparent 78%, rgba(246, 248, 252, 0.7));
+    transparent;
 }
 
 :root[data-theme="light"] .projects-showcase-section::after {
   background:
-    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.44), transparent 22rem),
-    var(--background);
+    transparent;
 }
 
 /* The stack cards are a dark gradient by default. On light they become the
    white card surface, so their copy — which uses the theme text tokens —
    stays readable instead of sitting dark-on-dark. */
 :root[data-theme="light"] .showcase-card__inner {
-  background: linear-gradient(170deg, var(--card), var(--card));
+  background: var(--card);
 }
 
 :root[data-theme="light"] .showcase-card__dim {
@@ -3990,12 +3931,11 @@ a.contact-details__item:focus-visible {
 
 :root[data-theme="light"] .btn-v2--primary,
 :root[data-theme="light"] .magnetic-target {
-  color: var(--yellow-ink) !important;
+  color: var(--button-text) !important;
 }
 
 :root[data-theme="light"] .premium-loader__backdrop {
   background:
-    radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.14), transparent 28rem),
     var(--background);
 }
 
@@ -4019,7 +3959,7 @@ a.contact-details__item:focus-visible {
   margin-bottom: 0.7rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: rgba(13, 18, 26, 0.97);
+  background: var(--card);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(20px);
 }
@@ -4132,7 +4072,7 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__messages p[data-role="assistant"] {
-  background: rgba(245, 247, 250, 0.06);
+  background: var(--section);
   color: var(--text-secondary);
 }
 
@@ -4192,13 +4132,13 @@ a.contact-details__item:focus-visible {
 /* Final light-mode contrast pass for brand icons and persistent controls. */
 :root[data-theme="light"] .skill-card-v2 {
   border-color: var(--border) !important;
-  background: #ffffff !important;
-  box-shadow: 0 12px 28px rgba(43, 58, 82, 0.16) !important;
+  background: var(--card) !important;
+  box-shadow: none !important;
 }
 
 :root[data-theme="light"] .skill-card-v2__icon {
-  border-color: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 42%, #9aa8bb) !important;
-  background: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 10%, #f3f6fa) !important;
+  border-color: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 42%, var(--text-muted)) !important;
+  background: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 10%, var(--card)) !important;
   color: color-mix(in srgb, var(--skill-color, var(--brand-blue)) 38%, var(--text-primary)) !important;
   font-size: 1.1rem;
 }
@@ -4222,13 +4162,13 @@ a.contact-details__item:focus-visible {
 
 :root[data-theme="light"] .portfolio-assistant__trigger:hover,
 :root[data-theme="light"] .portfolio-assistant__trigger:focus-visible {
-  background: #ffffff;
+  background: var(--card);
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .portfolio-assistant__panel {
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 20px 48px rgba(30, 41, 59, 0.16);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
 }
 
 :root[data-theme="light"] .portfolio-assistant__header button:hover,
@@ -4242,7 +4182,7 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .portfolio-assistant__suggestions button,
 :root[data-theme="light"] .portfolio-assistant__form input {
   border-color: var(--border);
-  background: var(--text-primary);
+  background: var(--section);
   color: var(--text-primary);
 }
 
@@ -4262,7 +4202,7 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .case-study-back-link:hover,
 :root[data-theme="light"] .case-study-back-link:focus-visible {
   border-color: rgba(var(--accent-rgb), 0.52);
-  background: #ffffff;
+  background: var(--card);
   color: var(--text-primary);
 }
 
@@ -4273,22 +4213,22 @@ a.contact-details__item:focus-visible {
 :root[data-theme="light"] .experience-tag-list span,
 :root[data-theme="light"] .project-tech-list span,
 :root[data-theme="light"] .project-secondary-card__tech {
-  border-color: #cbd7e5;
+  border-color: var(--border);
   /*
    * Was `var(--text-primary)`, which in this theme is the dark ink #0B1220 —
    * it painted a near-black chip and then set dark slate text on top of it
    * (2.3:1, unreadable). These chips are meant to read as a pale surface,
    * matching the translucent-light treatment the dark theme uses.
    */
-  background: #F4F7FB;
-  color: #40516a;
+  background: var(--section);
+  color: var(--text-secondary);
   box-shadow: 0 3px 10px rgba(30, 41, 59, 0.06);
 }
 
 :root[data-theme="light"] .experience-timeline-card__period {
   border-color: rgba(var(--accent-rgb), 0.38);
   background: rgba(var(--accent-rgb), 0.1);
-  color: #25467a;
+  color: var(--accent-text);
 }
 
 /* ==========================================================================
@@ -4387,11 +4327,11 @@ main > section#projects {
   flex-direction: column;
   gap: 0.9rem;
   overflow: hidden;
-  border: 2px solid #99613D;
+  border: 2px solid var(--border);
   border-radius: var(--radius-xl);
   /* Fully opaque: the cards now pass over the skills marquee, and any
      transparency here would let its text show through them. */
-  background: linear-gradient(170deg, rgb(19, 27, 40), rgb(13, 19, 28));
+  background: var(--card);
   padding: 0.9rem;
   box-shadow: var(--shadow-card);
 }
@@ -4424,7 +4364,7 @@ main > section#projects {
   z-index: 3;
   inset: 0;
   border-radius: inherit;
-  background: #080b10;
+  background: #160D26;
   opacity: 0;
 }
 
@@ -4574,15 +4514,15 @@ main > section#projects {
 
 .showcase-card__link--primary {
   border-color: var(--accent-text);
-  background: var(--accent-cyan);
-  color: var(--yellow-ink);
+  background: var(--button-background);
+  color: var(--button-text);
 }
 
 .showcase-card__link--primary:hover,
 .showcase-card__link--primary:focus-visible {
   border-color: var(--accent-text);
-  background: color-mix(in srgb, var(--accent-cyan) 85%, white);
-  color: var(--yellow-ink);
+  background: color-mix(in srgb, var(--button-background) 92%, var(--button-text));
+  color: var(--button-text);
 }
 
 /* --- desktop: image left, copy right ------------------------------------- */
@@ -4597,6 +4537,8 @@ main > section#projects {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 1.4rem;
     padding: 1rem;
+    background: var(--card);
+    border: 2px solid var(--border);
   }
 
   .showcase-card__media {
@@ -4655,6 +4597,8 @@ main > section#projects {
   .showcase-card__inner {
     gap: 0.7rem;
     padding: 0.7rem;
+    background: var(--card);
+    border: 2px solid var(--border);
   }
 
   .showcase-card__media {
@@ -4744,6 +4688,7 @@ main > section#projects {
 
   .portfolio-assistant__panel {
     width: min(23rem, calc(100vw - 1.5rem));
+    background: var(--card);
   }
 
   .whatsapp-float {
@@ -4761,8 +4706,6 @@ main > section#projects {
   min-height: 100vh;
   align-items: center;
   background:
-    radial-gradient(circle at 18% 12%, rgba(var(--accent-rgb), 0.12), transparent 30rem),
-    radial-gradient(circle at 80% 22%, rgba(var(--accent-rgb), 0.07), transparent 28rem),
     var(--background);
 }
 
@@ -5102,13 +5045,7 @@ button.project-link.project-link--primary {
 }
 
 /*
- * Yellow-as-text in light mode.
- *
- * `--accent-cyan` (#FFC21A) is deliberately shared by both themes so marks
- * and buttons look identical, but as *text* on the light background it is
- * only ~1.6:1. These few spots opt into `--accent-text` (#8A5300), the
- * deep amber the light theme already defines for this purpose, which clears
- * AA while reading as the same accent colour.
+ Light-mode accent text uses deep red rather than the brighter decorative red.
  */
 :root[data-theme="light"] [data-motion-back-to-top],
 :root[data-theme="light"] .project-detail-page__related-category {
@@ -5203,5 +5140,86 @@ button.project-link.project-link--primary {
   .premium-loader__word {
     transition-duration: 1ms;
     animation-duration: 1ms;
+  }
+}
+
+/* Theme-aware states shared by forms, assistant controls and card links. */
+
+.feedback-success { color: var(--success-text) !important; }
+
+.feedback-error { color: var(--error-text) !important; }
+
+.dark-surface .feedback-success { color: var(--on-dark-success) !important; }
+
+.dark-surface .feedback-error { color: var(--on-dark-error) !important; }
+
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error-text) !important; }
+
+input:focus-visible, textarea:focus-visible, select:focus-visible,
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.dark-surface button:focus-visible, .dark-surface a:focus-visible {
+  outline-color: var(--yellow-accent);
+  box-shadow: 0 0 0 3px var(--yellow-accent) !important;
+}
+
+.showcase-card__inner:hover, .showcase-card__inner:focus-within {
+  border-color: var(--accent-text);
+}
+
+:root[data-theme="light"] .education-card:hover,
+:root[data-theme="light"] .education-card:focus-within,
+:root[data-theme="light"] .experience-timeline-card:hover,
+:root[data-theme="light"] .skill-card-v2:hover,
+:root[data-theme="light"] .skill-card-v2:focus-within {
+  border-color: var(--accent-text) !important;
+}
+
+:root[data-theme="light"] .portfolio-assistant__suggestions button:hover,
+:root[data-theme="light"] .portfolio-assistant__suggestions button:focus-visible {
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+.footer-social-link, :root[data-theme="light"] .footer-social-link {
+  color: var(--text-secondary) !important;
+  background: var(--card);
+}
+
+.footer-social-link:hover, .footer-social-link:focus-visible,
+:root[data-theme="light"] .footer-social-link:hover,
+:root[data-theme="light"] .footer-social-link:focus-visible {
+  color: var(--accent-text) !important;
+  background: var(--card-elevated);
+  border-color: var(--accent-text) !important;
+}
+.button-color-sweep {
+  display: inline;
+  background-image: linear-gradient(90deg, currentColor 42%, #39e879 50%, currentColor 58%);
+  background-size: 300% 100%;
+  background-position: 100% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: inherit;
+  animation: button-color-sweep 10s ease-in-out infinite;
+}
+
+@keyframes button-color-sweep {
+  0% { background-position: 100% 50%; }
+  80%, 100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-color-sweep {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: inherit;
   }
 }

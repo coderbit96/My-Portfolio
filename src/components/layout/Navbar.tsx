@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FaBars, FaDownload, FaMoon, FaSun, FaTimes } from "react-icons/fa";
 import InstallAppButton from "@/components/pwa/InstallAppButton";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { navbarItems } from "@/data/navigation";
 import { publicAssetUrl } from "@/lib/publicAssetUrl";
 import { useScrollSpy } from "@/providers/ScrollSpyProvider";
@@ -153,7 +154,7 @@ export default function Navbar() {
             aria-label="Download Resume - Joydip Ghosh"
           >
             <FaDownload aria-hidden="true" />
-            Download Resume
+            <ButtonSweepText>Download Resume</ButtonSweepText>
           </a>
         </div>
 
@@ -212,7 +213,7 @@ export default function Navbar() {
               aria-label="Download Joydip Ghosh resume"
             >
               <FaDownload aria-hidden="true" />
-              Download Resume
+              <ButtonSweepText>Download Resume</ButtonSweepText>
             </a>
             <button
               type="button"
@@ -221,7 +222,7 @@ export default function Navbar() {
               aria-label={themeToggleLabel}
             >
               {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
-              {theme === "dark" ? "Light mode" : "Dark mode"}
+              <ButtonSweepText>{theme === "dark" ? "Light mode" : "Dark mode"}</ButtonSweepText>
             </button>
           </motion.div>
         ) : null}

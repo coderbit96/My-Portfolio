@@ -57,7 +57,7 @@ export default function ScrollProgressBar() {
   return (
     <div
       ref={barRef}
-      className="scroll-progress-bar fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-brandBlue via-accentCyan to-accentPurple opacity-85"
+      className="scroll-progress-bar fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accentPurple opacity-85"
       aria-hidden="true"
     />
   );

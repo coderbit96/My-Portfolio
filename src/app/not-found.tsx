@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import AuroraBackground from "@/components/animations/AuroraBackground";
 import { projects } from "@/data/projects";
@@ -40,17 +41,17 @@ export default function NotFound() {
           </p>
           <h1 className="status-page__title">This page could not be found.</h1>
           <p className="status-page__lead">
-            The link may be out of date, or the address may have a typo. Everything else on the
-            portfolio is still one click away.
+            The link may be out of date, or the address may contain a typo. You can still explore
+            the portfolio&apos;s projects, skills, and contact page.
           </p>
 
           <div className="status-page__actions">
             <Link href="/" className="project-link project-link--primary">
               <FaArrowLeft aria-hidden="true" />
-              Back to Home
+              <ButtonSweepText>Back to Home</ButtonSweepText>
             </Link>
             <Link href="/#projects" className="project-link">
-              View Projects
+              <ButtonSweepText>View Projects</ButtonSweepText>
               <FaArrowRight aria-hidden="true" />
             </Link>
             <Link href="/#contact" className="project-link">

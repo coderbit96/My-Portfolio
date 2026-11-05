@@ -20,7 +20,8 @@ export default function robots(): MetadataRoute.Robots {
          * case-study thumbnails are eligible for Google Images.
          */
         userAgent: "Googlebot-Image",
-        allow: ["/images/", "/opengraph-image"]
+        allow: ["/images/", "/opengraph-image"],
+        disallow: ["/api/"]
       },
       {
         /*

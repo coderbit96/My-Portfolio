@@ -44,8 +44,8 @@ export default function Experience() {
             <GradientText>Journey</GradientText>
           </motion.h2>
           <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
-            A concise timeline of Joydip&apos;s current software development role
-            and internship experience.
+            This timeline covers Joydip&apos;s current software development role and
+            earlier internship.
           </motion.p>
         </Reveal>
 

@@ -71,9 +71,9 @@ export default function Contact() {
       <div className="section-shell">
         <SectionHeading
           eyebrow="Contact"
-          title="Hire a Full Stack Developer &mdash; Have an Idea?"
-          accent="Let's Build It."
-          description="Open to job opportunities, collaboration, freelance projects, and technical conversations — share a few details and I'll get back to you soon."
+          title="Have a project in mind?"
+          accent="Let’s build it."
+          description="I’m open to job opportunities, collaborations, freelance projects, and technical conversations. Share a few details, and I’ll get back to you soon."
         />
         <div className="mx-auto max-w-2xl">
           <Reveal amount={0.25} className="glass rounded-[8px] p-3 sm:p-4">

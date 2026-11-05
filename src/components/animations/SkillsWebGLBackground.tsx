@@ -52,20 +52,15 @@ export default function SkillsWebGLBackground({ reducedMotion }: SkillsWebGLBack
 
       spriteContext.translate(32, 32);
       spriteContext.rotate(Math.PI / 4);
-      const spriteGradient = spriteContext.createRadialGradient(0, 0, 0, 0, 0, 28);
-      spriteGradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-      spriteGradient.addColorStop(0.28, "rgba(255, 255, 255, 0.9)");
-      spriteGradient.addColorStop(0.62, "rgba(255, 255, 255, 0.24)");
-      spriteGradient.addColorStop(1, "rgba(255, 255, 255, 0)");
-      spriteContext.fillStyle = spriteGradient;
+      spriteContext.fillStyle = "#FFFFFF";
       spriteContext.fillRect(-23, -23, 46, 46);
       const spriteTexture = new THREE.CanvasTexture(spriteCanvas);
 
       const particlesPerLayer = window.innerWidth < 640 ? 110 : 260;
       const layerSettings = [
-        { color: 0xffc21a, size: 0.155, opacity: 0.58, depth: 2 },
-        { color: 0xffd469, size: 0.13, opacity: 0.46, depth: 0 },
-        { color: 0xffb02e, size: 0.11, opacity: 0.38, depth: -2 }
+        { color: 0xa78bfa, size: 0.155, opacity: 0.58, depth: 2 },
+        { color: 0xf87171, size: 0.13, opacity: 0.46, depth: 0 },
+        { color: 0xc4b5fd, size: 0.11, opacity: 0.38, depth: -2 }
       ];
 
       const layers: ParticleLayer[] = layerSettings.map((setting, layerIndex) => {

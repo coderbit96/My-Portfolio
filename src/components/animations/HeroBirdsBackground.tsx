@@ -27,8 +27,8 @@ import useReducedMotion from "@/hooks/useReducedMotion";
  * simulation bound — the full-screen canvas is the expensive part.
  */
 const FLOCK = {
-  touch: { quantity: 4, birdSize: 1.1, wingSpan: 20, speedLimit: 2.5, scale: 2 },
-  desktop: { quantity: 5, birdSize: 0.8, wingSpan: 25, speedLimit: 3, scale: 1 }
+  touch: { quantity: 2, birdSize: 1.1, wingSpan: 20, speedLimit: 2.5, scale: 2 },
+  desktop: { quantity: 3, birdSize: 0.8, wingSpan: 25, speedLimit: 3, scale: 1 }
 } as const;
 export default function HeroBirdsBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -116,10 +116,10 @@ export default function HeroBirdsBackground() {
         mouseControls: true,
         touchControls: true,
         gyroControls: false,
-        backgroundColor: isLightTheme ? 0xf2f5f9 : 0x080b10,
+        backgroundColor: isLightTheme ? 0xfaf7ff : 0x160d26,
         backgroundAlpha: isLightTheme ? 0 : 1,
-        color1: 0x8a422b,
-        color2: 0xb45b39,
+        color1: isLightTheme ? 0x6d28d9 : 0xa78bfa,
+        color2: isLightTheme ? 0xb91c3b : 0xf87171,
         colorMode: "lerp",
         quantity: flock.quantity,
         birdSize: flock.birdSize,

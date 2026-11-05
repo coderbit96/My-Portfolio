@@ -56,19 +56,16 @@ export default function ExperienceWebGLBackground({ reducedMotion }: ExperienceW
         return;
       }
 
-      const gradient = spriteContext.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-      gradient.addColorStop(0.18, "rgba(255, 224, 150, 0.95)");
-      gradient.addColorStop(0.48, "rgba(255, 194, 26, 0.36)");
-      gradient.addColorStop(1, "rgba(255, 194, 26, 0)");
-      spriteContext.fillStyle = gradient;
-      spriteContext.fillRect(0, 0, 64, 64);
+      spriteContext.fillStyle = "#FFFFFF";
+      spriteContext.beginPath();
+      spriteContext.arc(32, 32, 28, 0, Math.PI * 2);
+      spriteContext.fill();
 
       const spriteTexture = new THREE.CanvasTexture(spriteCanvas);
       const particlesGeometry = new THREE.BufferGeometry();
       particlesGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const particlesMaterial = new THREE.PointsMaterial({
-        color: 0xffc21a,
+        color: 0xa78bfa,
         map: spriteTexture,
         size: 0.115,
         sizeAttenuation: true,
@@ -80,10 +77,10 @@ export default function ExperienceWebGLBackground({ reducedMotion }: ExperienceW
       const particles = new THREE.Points(particlesGeometry, particlesMaterial);
       scene.add(particles);
 
-      const motion = { rotation: -0.035, spread: 1, opacity: 0.68, hue: 0.53 };
+      const motion = { rotation: -0.035, spread: 1, opacity: 0.68, hue: 0.74 };
       const timeline = gsap.timeline({ repeat: -1, yoyo: true })
-        .to(motion, { rotation: 0.045, spread: 1.04, opacity: 0.88, hue: 0.57, duration: 12, ease: "sine.inOut" })
-        .to(motion, { rotation: -0.04, spread: 0.98, opacity: 0.58, hue: 0.61, duration: 13, ease: "sine.inOut" });
+        .to(motion, { rotation: 0.045, spread: 1.04, opacity: 0.88, hue: 0.86, duration: 12, ease: "sine.inOut" })
+        .to(motion, { rotation: -0.04, spread: 0.98, opacity: 0.58, hue: 0.98, duration: 13, ease: "sine.inOut" });
 
       const pointer = { x: 0, y: 0 };
       const onPointerMove = (event: PointerEvent) => {

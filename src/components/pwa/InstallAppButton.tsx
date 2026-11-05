@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FaDownload, FaTimes } from "react-icons/fa";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -98,7 +99,7 @@ export default function InstallAppButton() {
         aria-expanded={showInstructions}
       >
         <FaDownload aria-hidden="true" />
-        Install app
+        <ButtonSweepText>Install app</ButtonSweepText>
       </button>
       {showInstructions ? (
         <p className="pwa-install-instructions">

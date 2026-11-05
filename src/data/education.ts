@@ -4,7 +4,7 @@ export const education: EducationItem[] = [
   {
     degree: "B.Tech in Electronics Engineering",
     description:
-      "Engineering degree documentation is available through the preserved B.Tech result PDF from the original portfolio.",
+      "The original portfolio's B.Tech result document is available as a PDF.",
     documentLabel: "B.Tech Result",
     documentFileName: "B-Tech-Reasult.pdf",
     featured: true
@@ -12,14 +12,14 @@ export const education: EducationItem[] = [
   {
     degree: "Higher Secondary Examination",
     description:
-      "Higher Secondary academic result document preserved from the original portfolio.",
+      "A copy of the Higher Secondary result document is preserved from the original portfolio.",
     documentLabel: "Higher Secondary Result",
     documentFileName: "Higher-Secondary-Examination-Reasult.pdf"
   },
   {
     degree: "Madhyamik Examination",
     description:
-      "Madhyamik academic result document preserved from the original portfolio.",
+      "A copy of the Madhyamik result document is preserved from the original portfolio.",
     documentLabel: "Madhyamik Result",
     documentFileName: "Madhyamik-Reasult.pdf"
   }

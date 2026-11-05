@@ -7,6 +7,7 @@ import {
   type ReactNode
 } from "react";
 import useDesktopMotion from "@/hooks/useDesktopMotion";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -83,7 +84,7 @@ export default function MagneticButton({
       onPointerLeave={active ? reset : undefined}
       className={`${baseClass} ${magnetic ? "magnetic-target" : ""} ${className}`}
     >
-      {children}
+      <ButtonSweepText>{children}</ButtonSweepText>
     </span>
   );
 

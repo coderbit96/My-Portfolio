@@ -12,6 +12,7 @@ import { FaExternalLinkAlt, FaGraduationCap } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GradientText from "@/components/ui/GradientText";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { education } from "@/data/education";
 import type { EducationItem } from "@/types/portfolio";
 import useDesktopMotion from "@/hooks/useDesktopMotion";
@@ -137,7 +138,7 @@ function EducationCard({
                 rel="noreferrer"
                 className="education-card__link"
               >
-                {item.documentLabel}
+                <ButtonSweepText>{item.documentLabel}</ButtonSweepText>
                 <FaExternalLinkAlt aria-hidden="true" />
               </a>
             ) : null}
@@ -172,8 +173,8 @@ export default function Education() {
             <GradientText>Foundation</GradientText>
           </motion.h2>
           <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
-            Academic documents preserved from the original portfolio, kept compact
-            and easy to verify.
+            The original portfolio&apos;s academic documents are preserved here in a
+            compact format that is easy to verify.
           </motion.p>
         </Reveal>
 

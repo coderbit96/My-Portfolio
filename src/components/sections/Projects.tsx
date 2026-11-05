@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GradientText from "@/components/ui/GradientText";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { projects, type Project } from "@/data/projects";
 import { createProjectListJsonLd, serializeJsonLd } from "@/lib/structuredData";
 import { initProjectStack } from "@/lib/motion/projects";
@@ -116,7 +117,7 @@ function ProjectCard({
               href={`/projects/${project.slug}`}
               className="showcase-card__link"
             >
-              Case study
+              <ButtonSweepText>Case study</ButtonSweepText>
               <FaArrowRight aria-hidden="true" />
               <span className="sr-only"> for {project.title}</span>
             </Link>
@@ -129,7 +130,7 @@ function ProjectCard({
               data-cursor="link"
             >
               <FaGithub aria-hidden="true" />
-              Code
+              <ButtonSweepText>Code</ButtonSweepText>
               <span className="sr-only"> for {project.title} on GitHub</span>
             </a>
 
@@ -141,7 +142,7 @@ function ProjectCard({
                 className="showcase-card__link showcase-card__link--primary"
                 data-cursor="link"
               >
-                Live demo
+                <ButtonSweepText>Live demo</ButtonSweepText>
                 <FaExternalLinkAlt className="text-[0.62rem]" aria-hidden="true" />
                 <span className="sr-only"> of {project.title}</span>
               </a>
@@ -212,9 +213,9 @@ export default function Projects() {
           </motion.h2>
 
           <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
-            A selection of {showcaseProjects.length} thoughtful digital experiences built
-            with clean design and dependable engineering, using React, Next.js,
-            TypeScript and the MERN stack.
+            These {showcaseProjects.length} projects showcase thoughtful digital
+            experiences built with clean design and dependable engineering. They use
+            React, Next.js, TypeScript, and the MERN stack.
           </motion.p>
         </motion.header>
 

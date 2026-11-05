@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { FormEvent, useRef, useState } from "react";
 import { FaPaperPlane, FaRobot, FaSpinner, FaTimes } from "react-icons/fa";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 
 type Message = {
   role: "assistant" | "user";
@@ -92,7 +93,7 @@ export default function PortfolioAssistant() {
                   <div className="portfolio-assistant__suggestions">
                     {starterQuestions.map((starterQuestion) => (
                       <button key={starterQuestion} type="button" onClick={() => void askQuestion(starterQuestion)}>
-                        {starterQuestion}
+                        <ButtonSweepText>{starterQuestion}</ButtonSweepText>
                       </button>
                     ))}
                   </div>
@@ -132,7 +133,7 @@ export default function PortfolioAssistant() {
         aria-controls="portfolio-assistant-panel"
       >
         <FaRobot aria-hidden="true" />
-        Ask Joydip <span aria-hidden="true">✨</span>
+        <ButtonSweepText>Ask Joydip</ButtonSweepText> <span aria-hidden="true">✨</span>
       </button>
     </aside>
   );

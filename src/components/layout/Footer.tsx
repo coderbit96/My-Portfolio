@@ -97,7 +97,7 @@ export default function Footer() {
           href="https://wa.me/919641212416"
           target="_blank"
           rel="noreferrer"
-          className="group relative grid h-14 w-14 place-items-center rounded-full border border-goldGlow/60 bg-goldGlow text-[1.85rem] text-ink shadow-[0_0_28px_rgba(255,194,26,0.45)] transition duration-300 hover:scale-110 hover:shadow-[0_0_38px_rgba(255,194,26,0.65)] focus:outline-none focus:ring-2 focus:ring-goldGlow focus:ring-offset-2 focus:ring-offset-ink sm:h-16 sm:w-16"
+          className="group relative grid h-14 w-14 place-items-center rounded-full border border-goldGlow/60 bg-goldGlow text-[1.85rem] text-ink shadow-[0_0_28px_rgba(248,113,113,0.45)] transition duration-300 hover:scale-110 hover:shadow-[0_0_38px_rgba(248,113,113,0.65)] focus:outline-none focus:ring-2 focus:ring-goldGlow focus:ring-offset-2 focus:ring-offset-ink sm:h-16 sm:w-16"
           aria-label="Chat with Joydip on WhatsApp"
           title="Chat on WhatsApp"
           data-cursor="link"
@@ -105,7 +105,7 @@ export default function Footer() {
           <span className="whatsapp-pulse pointer-events-none absolute inset-0 rounded-full border-2 border-goldGlow" aria-hidden="true" />
           <span className="whatsapp-pulse whatsapp-pulse--motion pointer-events-none absolute inset-0 rounded-full border-2 border-goldGlow" aria-hidden="true" />
           <span className="dark-surface pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-[8px] border border-white/10 bg-ink/95 px-3 py-2 text-xs font-semibold text-slate-100 opacity-0 shadow-card backdrop-blur-xl transition duration-200 translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 group-focus:translate-x-0 group-focus:opacity-100">
-            Please Free To Contact Me
+            Feel free to contact me.
           </span>
           <FaWhatsapp className="relative z-[1]" aria-hidden="true" />
         </a>

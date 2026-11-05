@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           display: "flex",
           position: "relative",
           overflow: "hidden",
-          background: "#080B10",
-          color: "#F5F7FA",
+          background: "#160D26",
+          color: "#F7F2FF",
           fontFamily: "Arial, Helvetica, sans-serif"
         }}
       >
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
             position: "absolute",
             inset: 0,
             background:
-              "radial-gradient(circle at 18% 18%, rgba(59,130,246,0.34), transparent 300px), radial-gradient(circle at 82% 28%, rgba(139,92,246,0.25), transparent 280px), radial-gradient(circle at 64% 78%, rgba(34,211,238,0.22), transparent 260px)"
+              "#160D26"
           }}
         />
         <div
@@ -57,9 +57,9 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "1px solid rgba(34,211,238,0.55)",
+              border: "1px solid #A78BFA",
               borderRadius: 18,
-              background: "rgba(59,130,246,0.18)",
+              background: "#241735",
               fontSize: 24,
               fontWeight: 900,
               letterSpacing: -1
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              color: "#22D3EE",
+              color: "#A78BFA",
               fontSize: 22,
               fontWeight: 800,
               letterSpacing: 5,
@@ -107,7 +107,7 @@ export default function OpenGraphImage() {
               marginTop: 32,
               fontSize: 42,
               fontWeight: 800,
-              color: "#F5F7FA"
+              color: "#F7F2FF"
             }}
           >
             AI Full Stack Developer
@@ -118,7 +118,7 @@ export default function OpenGraphImage() {
               marginTop: 22,
               fontSize: 34,
               fontWeight: 700,
-              color: "#9AA6B5"
+              color: "#C9BED8"
             }}
           >
             Next.js • MERN • TypeScript
@@ -134,9 +134,9 @@ export default function OpenGraphImage() {
             width: 260,
             height: 260,
             borderRadius: 999,
-            border: "1px solid rgba(59,130,246,0.36)",
+            border: "1px solid #F87171",
             background:
-              "linear-gradient(135deg, rgba(59,130,246,0.78), rgba(34,211,238,0.28), rgba(139,92,246,0.66))"
+              "#C51D3A"
           }}
         />
       </div>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
 import GradientText from "@/components/ui/GradientText";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { publicAssetUrl } from "@/lib/publicAssetUrl";
 
 const fadeUp = revealItem();
@@ -114,7 +115,7 @@ export default function About() {
               <span className="about-resume-link__fill" aria-hidden="true" />
               <span className="about-resume-link__label">
                 <FaDownload aria-hidden="true" />
-                Download Resume
+                <ButtonSweepText>Download Resume</ButtonSweepText>
               </span>
             </a>
             <a
@@ -125,7 +126,7 @@ export default function About() {
               data-motion-about-button
             >
               <span className="about-resume-link__fill" aria-hidden="true" />
-              <span className="about-resume-link__label">Preview resume</span>
+              <span className="about-resume-link__label"><ButtonSweepText>Preview resume</ButtonSweepText></span>
             </a>
           </motion.div>
         </Reveal>

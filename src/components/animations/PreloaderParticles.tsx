@@ -64,7 +64,7 @@ export default function PreloaderParticles({ progress, visible }: PreloaderParti
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const material = new THREE.PointsMaterial({
-        color: 0xffc21a,
+        color: 0xa78bfa,
         size: 0.046,
         transparent: true,
         opacity: 0,

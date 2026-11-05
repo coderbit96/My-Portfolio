@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowLeft, FaDownload, FaExternalLinkAlt } from "react-icons/fa";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import AuroraBackground from "@/components/animations/AuroraBackground";
 import ScrollProgressBar from "@/components/animations/ScrollProgressBar";
 import { publicAssetUrl } from "@/lib/publicAssetUrl";
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
     description:
       "Preview the professional resume of Joydip Ghosh, Full Stack Developer in Kolkata.",
     url: "/resume",
+    siteName: "Joydip Ghosh Portfolio",
+    locale: "en_IN",
     type: "profile",
     images: [
       {
@@ -79,7 +82,7 @@ export default function ResumePage() {
                 aria-label="Download Joydip Ghosh resume PDF"
                 data-cursor="link"
               >
-                Download Resume
+                <ButtonSweepText>Download Resume</ButtonSweepText>
                 <FaDownload aria-hidden="true" />
               </a>
               <a
@@ -90,7 +93,7 @@ export default function ResumePage() {
                 aria-label="Open Joydip Ghosh resume PDF in a new tab"
                 data-cursor="link"
               >
-                Open PDF
+                <ButtonSweepText>Open PDF</ButtonSweepText>
                 <FaExternalLinkAlt aria-hidden="true" />
               </a>
             </div>

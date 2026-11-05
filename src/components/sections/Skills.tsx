@@ -18,6 +18,7 @@ const SkillsWebGLBackground = dynamic(
 import { skills } from "@/data/skills";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import Card from "@/components/ui/Card";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import GradientText from "@/components/ui/GradientText";
 import useReducedMotion from "@/hooks/useReducedMotion";
 import useDesktopMotion from "@/hooks/useDesktopMotion";
@@ -50,8 +51,10 @@ export default function Skills() {
   };
 
   const playSkillTune = useCallback(
-    (skillIndex: number) => {
+    async (skillIndex: number) => {
       if (soundMuted || typeof window === "undefined") return;
+      // Hover alone cannot unlock audio under the browser's autoplay policy.
+      if (window.navigator.userActivation?.hasBeenActive === false) return;
 
       const now = window.performance.now();
       if (now - lastToneAtRef.current < 90) return;
@@ -62,12 +65,22 @@ export default function Skills() {
 
       if (!AudioContextConstructor) return;
 
-      const audioContext = audioContextRef.current ?? new AudioContextConstructor();
+      const audioContext =
+        audioContextRef.current && audioContextRef.current.state !== "closed"
+          ? audioContextRef.current
+          : new AudioContextConstructor();
       audioContextRef.current = audioContext;
 
       if (audioContext.state === "suspended") {
-        void audioContext.resume();
+        try {
+          await audioContext.resume();
+        } catch {
+          // Unmounting or hot reload can close the context while resume is pending.
+          return;
+        }
       }
+
+      if (audioContextRef.current !== audioContext || audioContext.state !== "running") return;
 
       const frequency = marimbaNotes[skillIndex % marimbaNotes.length];
       const noteStart = audioContext.currentTime;
@@ -124,7 +137,14 @@ export default function Skills() {
 
   useEffect(() => {
     return () => {
-      void audioContextRef.current?.close();
+      const audioContext = audioContextRef.current;
+      audioContextRef.current = null;
+      lastToneAtRef.current = 0;
+      if (audioContext && audioContext.state !== "closed") {
+        void audioContext.close().catch(() => {
+          // Audio cleanup must not surface a runtime error during navigation.
+        });
+      }
     };
   }, []);
 
@@ -156,13 +176,13 @@ export default function Skills() {
               data-motion-sound-toggle
             >
               {soundMuted ? <FaVolumeMute aria-hidden="true" /> : <FaVolumeUp aria-hidden="true" />}
-              <span>{soundMuted ? "Sound Off" : "Sound On"}</span>
+              <ButtonSweepText>{soundMuted ? "Sound Off" : "Sound On"}</ButtonSweepText>
               <span className="motion-equalizer" data-motion-equalizer aria-hidden="true"><i /><i /><i /><i /></span>
             </button>
           </motion.div>
           <motion.p variants={fadeUp} className="section-intro-copy" data-motion-section-copy>
             A practical full-stack toolkit grouped by how I use it across interfaces,
-            APIs, databases, deployments, and day-to-day engineering workflow.
+            APIs, databases, deployments, and day-to-day engineering workflows.
           </motion.p>
         </Reveal>
 

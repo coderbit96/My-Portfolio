@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.author}`
   },
   description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.author, url: siteConfig.url }],
   creator: siteConfig.author,
   publisher: siteConfig.author,
@@ -41,16 +40,6 @@ export const metadata: Metadata = {
     title: "Joydip Ghosh"
   },
   category: "portfolio",
-  alternates: {
-    canonical: "/",
-    // The portfolio is written in English for an Indian audience. Declaring
-    // both variants helps Google select the right canonical result for local
-    // name-and-role searches without creating a duplicate page.
-    languages: {
-      "en-IN": "/",
-      en: "/"
-    }
-  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
@@ -180,7 +169,7 @@ const structuredData = {
       name: siteConfig.author,
       givenName: "Joydip",
       familyName: "Ghosh",
-      alternateName: ["joydip ghosh", "joydipghosh"],
+      alternateName: ["JoydipGhosh", "joydipghosh"],
       url: siteConfig.url,
       email: `mailto:${siteConfig.email}`,
       image: { "@id": `${siteConfig.url}/#profile-image` },
@@ -203,7 +192,7 @@ const structuredData = {
         "@type": "ContactPoint",
         contactType: "professional inquiries",
         email: siteConfig.email,
-        availableLanguage: ["en", "bn"]
+        availableLanguage: ["en", "bn", "hi"]
       },
       hasOccupation: {
         "@type": "Occupation",
@@ -247,7 +236,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       name: siteConfig.name,
-      alternateName: ["Joydip Ghosh", "joydipghosh"],
+      alternateName: ["JoydipGhosh", "joydipghosh"],
       url: siteConfig.url,
       description: siteConfig.description,
       inLanguage: "en",
@@ -266,7 +255,7 @@ const structuredData = {
       "@id": `${siteConfig.url}/#profile`,
       url: siteConfig.url,
       name: "Joydip Ghosh | Full Stack Developer",
-      alternateName: ["joydip ghosh", "joydipghosh"],
+      alternateName: ["JoydipGhosh", "joydipghosh"],
       mainEntity: {
         "@id": `${siteConfig.url}/#person`
       },
@@ -302,7 +291,6 @@ const structuredData = {
       ],
       image: { "@id": `${siteConfig.url}/#profile-image` },
       email: siteConfig.email,
-      priceRange: "$$",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kolkata",

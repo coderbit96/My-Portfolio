@@ -77,7 +77,7 @@ export default function ContactForm() {
             className="w-full rounded-[8px] border border-white/10 bg-white/[0.06] px-3 py-2.5 text-white outline-none transition focus:border-cyanGlow/70 focus:bg-white/[0.09]"
           />
           {errors.name ? (
-            <span id="contact-name-error" role="alert" className="text-xs font-medium text-roseGlow">
+            <span id="contact-name-error" role="alert" className="text-xs font-medium feedback-error">
               {errors.name.message}
             </span>
           ) : null}
@@ -93,7 +93,7 @@ export default function ContactForm() {
             className="w-full rounded-[8px] border border-white/10 bg-white/[0.06] px-3 py-2.5 text-white outline-none transition focus:border-cyanGlow/70 focus:bg-white/[0.09]"
           />
           {errors.email ? (
-            <span id="contact-email-error" role="alert" className="text-xs font-medium text-roseGlow">
+            <span id="contact-email-error" role="alert" className="text-xs font-medium feedback-error">
               {errors.email.message}
             </span>
           ) : null}
@@ -110,7 +110,7 @@ export default function ContactForm() {
           className="w-full rounded-[8px] border border-white/10 bg-white/[0.06] px-3 py-2.5 text-white outline-none transition focus:border-cyanGlow/70 focus:bg-white/[0.09]"
         />
         {errors.subject ? (
-          <span id="contact-subject-error" role="alert" className="text-xs font-medium text-roseGlow">
+          <span id="contact-subject-error" role="alert" className="text-xs font-medium feedback-error">
             {errors.subject.message}
           </span>
         ) : null}
@@ -126,7 +126,7 @@ export default function ContactForm() {
           className="w-full resize-none rounded-[8px] border border-white/10 bg-white/[0.06] px-3 py-2.5 text-white outline-none transition focus:border-cyanGlow/70 focus:bg-white/[0.09]"
         />
         {errors.message ? (
-          <span id="contact-message-error" role="alert" className="text-xs font-medium text-roseGlow">
+          <span id="contact-message-error" role="alert" className="text-xs font-medium feedback-error">
             {errors.message.message}
           </span>
         ) : null}
@@ -147,7 +147,7 @@ export default function ContactForm() {
         </MagneticButton>
         {status.message ? (
           <p
-            className={`text-sm ${status.type === "success" ? "text-mintGlow" : "text-cyanGlow"}`}
+            className={`text-sm ${status.type === "success" ? "feedback-success" : "feedback-error"}`}
             role="status"
           >
             {status.message}
@@ -171,7 +171,7 @@ export default function ContactForm() {
                   : "border-cyanGlow/40 bg-ink/95"
               }`}
             >
-              <span className={`mt-0.5 shrink-0 text-lg ${status.type === "success" ? "text-mintGlow" : "text-cyanGlow"}`}>
+              <span className={`mt-0.5 shrink-0 text-lg ${status.type === "success" ? "feedback-success" : "feedback-error"}`}>
                 {status.type === "success" ? <FaCheckCircle aria-hidden="true" /> : <FaExclamationCircle aria-hidden="true" />}
               </span>
               <p className="text-sm font-semibold leading-6 text-slate-100">{status.message}</p>

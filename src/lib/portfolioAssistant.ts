@@ -47,11 +47,11 @@ export function getDemoPortfolioAnswer(message: string) {
   }
 
   if (/contact|email|reach|hire|linkedin|github/.test(question)) {
-    return `You can contact Joydip at ${contactEmail}. Joydip is based in ${contactLocation}. The portfolio also links to GitHub, LinkedIn, Facebook, and Instagram.`;
+    return `You can email Joydip at ${contactEmail}. He is based in ${contactLocation}, and his GitHub, LinkedIn, Facebook, and Instagram profiles are linked on the portfolio.`;
   }
 
   if (/mern/.test(question)) {
-    return `The portfolio lists these MERN-related projects: ${projectList((project) => project.technologies.some((technology) => technology.toLowerCase().includes("mern")))}.`;
+    return `The portfolio lists these full-stack projects built with MongoDB and React: ${projectList((project) => project.category === "Full Stack" && project.technologies.some((technology) => technology === "MongoDB") && project.technologies.some((technology) => technology === "React"))}.`;
   }
 
   if (/next/.test(question)) {
@@ -60,11 +60,11 @@ export function getDemoPortfolioAnswer(message: string) {
       .map((item) => `${item.role} at ${item.company} (${item.period})`)
       .join("; ");
 
-    return `Next.js is listed in Joydip’s skills under Programming and as an App Router foundation. The portfolio does not claim a separate Next.js job title; related practical experience is listed as ${nextExperience}.`;
+    return `Next.js is listed among Joydip’s frontend skills. The portfolio does not list a separate Next.js job title; related experience includes ${nextExperience}.`;
   }
 
   if (/backend|node|express|mongo|api|database/.test(question)) {
-    return "Joydip’s listed backend technologies include Node.js, Express.js, REST APIs, JWT, MongoDB, Mongoose, Firebase, Firestore, SQL, PHP, and Laravel. The experience data describes practical full-stack features and connecting frontend flows with backend services.";
+    return "Joydip’s listed backend technologies include Node.js, Express.js, REST APIs, JWT, MongoDB, Mongoose, Firebase, Firestore, SQL, PHP, and Laravel. His experience includes building practical full-stack features and connecting frontend workflows to backend services.";
   }
 
   if (/experience|work|job|intern/.test(question)) {

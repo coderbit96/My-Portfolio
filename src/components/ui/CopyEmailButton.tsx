@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FaCheck, FaCopy, FaEnvelope } from "react-icons/fa";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 
 interface CopyEmailButtonProps {
   email: string;
@@ -55,10 +56,10 @@ export default function CopyEmailButton({ email }: CopyEmailButtonProps) {
   return (
     <button type="button" className="copy-email-button" onClick={handleCopy}>
       <FaEnvelope aria-hidden="true" />
-      <span className="copy-email-button__address">{email}</span>
+      <span className="copy-email-button__address"><ButtonSweepText>{email}</ButtonSweepText></span>
       <span className={`copy-email-button__status${copied ? " copy-email-button__status--copied" : ""}`} aria-live="polite">
         {copied ? <FaCheck aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
-        {copied ? "Copied" : "Copy"}
+        <ButtonSweepText>{copied ? "Copied" : "Copy"}</ButtonSweepText>
       </span>
     </button>
   );

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { FaArrowLeft, FaRedo } from "react-icons/fa";
 import AuroraBackground from "@/components/animations/AuroraBackground";
+import ButtonSweepText from "@/components/ui/ButtonSweepText";
 
 interface ErrorPageProps {
   error: Error & { digest?: string };
@@ -39,11 +40,11 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           <div className="status-page__actions">
             <button type="button" onClick={reset} className="project-link project-link--primary">
               <FaRedo aria-hidden="true" />
-              Try Again
+              <ButtonSweepText>Try Again</ButtonSweepText>
             </button>
             <Link href="/" className="project-link">
               <FaArrowLeft aria-hidden="true" />
-              Back to Home
+              <ButtonSweepText>Back to Home</ButtonSweepText>
             </Link>
           </div>
 
