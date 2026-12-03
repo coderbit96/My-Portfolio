@@ -37,6 +37,23 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       // The provider may have unmounted while GSAP was in flight.
       if (disposed) return;
 
+      // ScrollTrigger needs real paragraph positions, not the placeholder
+      // geometry of content-visibility:auto sections below the viewport.
+      // Set this before any heading or paragraph is split or measured.
+      const measuredSections = Array.from(document.querySelectorAll<HTMLElement>(
+        "main > section#experience, main > section#education, main > section#faq, main > section#contact"
+      ));
+      measuredSections.forEach((section) => {
+        const previousVisibility = section.style.contentVisibility;
+        const previousIntrinsicSize = section.style.containIntrinsicSize;
+        section.style.contentVisibility = "visible";
+        section.style.containIntrinsicSize = "auto";
+        cleanup.push(() => {
+          section.style.contentVisibility = previousVisibility;
+          section.style.containIntrinsicSize = previousIntrinsicSize;
+        });
+      });
+
         if (motion.navPill) {
         const nav = document.querySelector<HTMLElement>("[data-motion-nav]");
         const pill = document.querySelector<HTMLElement>("[data-motion-nav-pill]");
@@ -184,10 +201,12 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       // Use About's word-by-word reading reveal for every section introduction.
       // The reduced-motion guard above leaves the original text fully readable.
       if (motion.aboutScrub) {
-        document.querySelectorAll<HTMLElement>("[data-motion-section-copy]").forEach((copy) => {
+        const registeredCopies = new WeakSet<HTMLElement>();
+        const registerCopy = (copy: HTMLElement) => {
+          if (registeredCopies.has(copy)) return false;
+          registeredCopies.add(copy);
           const split = new SplitText(copy, { type: "words", aria: "none" });
-          cleanup.push(() => split.revert());
-          gsap.fromTo(split.words, { opacity: 0.14 }, {
+          const tween = gsap.fromTo(split.words, { opacity: 0.14 }, {
             opacity: 1,
             duration: 1,
             stagger: 0.35,
@@ -199,7 +218,33 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
               scrub: 0.6
             }
           });
+          cleanup.push(() => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+            split.revert();
+          });
+          return true;
+        };
+        document.querySelectorAll<HTMLElement>("[data-motion-section-copy]").forEach(registerCopy);
+
+        // Dynamic sections can mount after the provider's first scan.
+        // Register only newly inserted introductions; never split one twice.
+        const copyObserver = new MutationObserver((records) => {
+          let addedCopy = false;
+          records.forEach((record) => record.addedNodes.forEach((node) => {
+            if (!(node instanceof HTMLElement) || !node.isConnected) return;
+            if (node.matches("[data-motion-section-copy]")) {
+              addedCopy = registerCopy(node) || addedCopy;
+            }
+            node.querySelectorAll<HTMLElement>("[data-motion-section-copy]").forEach((copy) => {
+              addedCopy = registerCopy(copy) || addedCopy;
+            });
+          }));
+          if (addedCopy) ScrollTrigger.refresh();
         });
+        copyObserver.observe(document.body, { childList: true, subtree: true });
+        // Disconnect before split.revert() restores the original text nodes.
+        cleanup.unshift(() => copyObserver.disconnect());
       }
 
       if (motion.aboutScrub) {
