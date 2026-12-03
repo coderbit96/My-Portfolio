@@ -71,7 +71,7 @@ export default function ExperienceWebGLBackground({ reducedMotion }: ExperienceW
         sizeAttenuation: true,
         transparent: true,
         opacity: 0.45,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         depthWrite: false
       });
       const particles = new THREE.Points(particlesGeometry, particlesMaterial);
@@ -116,8 +116,8 @@ export default function ExperienceWebGLBackground({ reducedMotion }: ExperienceW
         particles.rotation.z += (motion.rotation - particles.rotation.z) * 0.006;
         particles.rotation.y = Math.sin(time) * 0.035;
         particles.scale.setScalar(motion.spread);
-        particlesMaterial.opacity = motion.opacity * 0.55;
-        particlesMaterial.color.setHSL(motion.hue, 0.78, 0.68);
+        particlesMaterial.opacity = motion.opacity * 0.75;
+        particlesMaterial.color.setHSL(motion.hue, 0.78, 0.38);
         camera.position.x += (pointer.x - camera.position.x) * 0.025;
         camera.position.y += (-pointer.y - camera.position.y) * 0.025;
         camera.lookAt(scene.position);

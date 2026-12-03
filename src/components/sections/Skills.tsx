@@ -221,9 +221,6 @@ export default function Skills() {
           })}
         </Reveal>
       </div>
-      <div className="motion-skills-marquee" data-motion-skills-marquee aria-hidden="true">
-        <div className="motion-skills-marquee__track">React&nbsp;&nbsp; • &nbsp;&nbsp;Next.js&nbsp;&nbsp; • &nbsp;&nbsp;TypeScript&nbsp;&nbsp; • &nbsp;&nbsp;Node.js&nbsp;&nbsp; • &nbsp;&nbsp;MongoDB&nbsp;&nbsp; • &nbsp;&nbsp;Frontend&nbsp;&nbsp; • &nbsp;&nbsp;Backend&nbsp;&nbsp; • &nbsp;&nbsp;APIs&nbsp;&nbsp; • &nbsp;&nbsp;Deployment&nbsp;&nbsp; • &nbsp;&nbsp;UI Engineering&nbsp;&nbsp; • &nbsp;&nbsp;React&nbsp;&nbsp; • &nbsp;&nbsp;Next.js&nbsp;&nbsp; • &nbsp;&nbsp;TypeScript&nbsp;&nbsp; • &nbsp;&nbsp;Node.js&nbsp;&nbsp; • &nbsp;&nbsp;MongoDB&nbsp;&nbsp; • &nbsp;&nbsp;Frontend&nbsp;&nbsp; • &nbsp;&nbsp;Backend&nbsp;&nbsp; • &nbsp;&nbsp;APIs&nbsp;&nbsp; • &nbsp;&nbsp;Deployment&nbsp;&nbsp; • &nbsp;&nbsp;UI Engineering&nbsp;&nbsp; • &nbsp;&nbsp;React&nbsp;&nbsp; • &nbsp;&nbsp;Next.js&nbsp;&nbsp; • &nbsp;&nbsp;TypeScript&nbsp;&nbsp; • &nbsp;&nbsp;Node.js&nbsp;&nbsp; • &nbsp;&nbsp;MongoDB&nbsp;&nbsp; • &nbsp;&nbsp;Frontend&nbsp;&nbsp; • &nbsp;&nbsp;Backend&nbsp;&nbsp; • &nbsp;&nbsp;APIs&nbsp;&nbsp; • &nbsp;&nbsp;Deployment&nbsp;&nbsp; • &nbsp;&nbsp;UI Engineering&nbsp;&nbsp; •</div>
-      </div>
     </section>
   );
 }

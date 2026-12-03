@@ -6,6 +6,7 @@ import { FaBriefcase } from "react-icons/fa";
 import Reveal, { revealItem } from "@/components/animations/Reveal";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GradientText from "@/components/ui/GradientText";
+import WavyTechTicker from "@/components/animations/WavyTechTicker";
 import dynamic from "next/dynamic";
 import { experience } from "@/data/experience";
 import useReducedMotion from "@/hooks/useReducedMotion";
@@ -76,7 +77,7 @@ export default function Experience() {
                   <FaBriefcase />
                 </motion.span>
 
-                <div className="experience-timeline-card">
+                <div className="experience-timeline-card" data-experience-role={item.role}>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <p className="experience-timeline-card__index">
@@ -110,6 +111,7 @@ export default function Experience() {
           })}
         </div>
       </div>
+      <WavyTechTicker />
     </section>
   );
 }

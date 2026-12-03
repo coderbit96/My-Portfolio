@@ -4,12 +4,12 @@ A responsive single-page portfolio for **Joydip Ghosh**, built with Next.js (App
 
 **Live portfolio:** [https://www.automade.in/](https://www.automade.in/)
 
-Dark mode is the default. Visitors can switch to light mode, and their choice is saved locally in the browser.
+The website always uses light mode, regardless of browser preferences or previously saved theme choices.
 
 ## Features
 
 - Responsive layout for desktop, tablet, and mobile.
-- Solid dark/light theme system with no gradient backgrounds.
+- Permanent light theme with no gradient backgrounds.
 - Animated role headline in the hero section.
 - Profile photo, social links, WhatsApp shortcut, and contact call-to-actions.
 - Native download links for the resume and all three education-result PDFs, plus an in-browser resume preview page (`/resume`).
@@ -162,7 +162,7 @@ When another domain is the public production URL, replace this URL in all files 
 ## Maintenance notes
 
 - The projects section uses the public GitHub API. It needs an internet connection and is subject to GitHub rate limits.
-- The theme preference is stored under `portfolio-theme` in `localStorage`.
+- The light theme is rendered from the first paint; no theme preference is read or stored.
 - `.env`, `node_modules`, and build output are ignored by Git. Do not commit credentials or generated files.
 
 ## License

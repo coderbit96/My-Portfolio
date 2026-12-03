@@ -14,25 +14,25 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: siteConfig.themeColor,
     icons: [
       {
-        src: "/icons/favicon-32.png",
+        src: "/icons/favicon-32.png?v=826f96b2",
         sizes: "32x32",
         type: "image/png",
         purpose: "any"
       },
       {
-        src: "/icons/favicon-192.png",
+        src: "/icons/favicon-192.png?v=826f96b2",
         sizes: "192x192",
         type: "image/png",
         purpose: "any"
       },
       {
-        src: "/icons/favicon-512.png",
+        src: "/icons/favicon-512.png?v=826f96b2",
         sizes: "512x512",
         type: "image/png",
         purpose: "any"
       },
       {
-        src: "/images/logo-180.png",
+        src: "/icons/favicon-180.png?v=826f96b2",
         sizes: "180x180",
         type: "image/png",
         purpose: "any"

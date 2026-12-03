@@ -226,9 +226,10 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
           }
           if (copy) {
             copySplit = new SplitText(copy, { type: "words", aria: "none" });
-            // Reference timing: a long per-word stagger so the paragraph fills in
-            // sequentially across the scrub rather than brightening all at once.
-            gsap.fromTo(copySplit.words, { opacity: 0.14 }, { opacity: 1, duration: 1, stagger: 0.35, ease: "none", scrollTrigger: { trigger: copy, start: "top 82%", end: "bottom 52%", scrub: 0.6 } });
+            // Finish before the paragraph reaches the viewport's middle.
+            // Anchoring both ends to its top keeps wrapped/taller copy from
+            // remaining faded until the reader scrolls past it.
+            gsap.fromTo(copySplit.words, { opacity: 0.14 }, { opacity: 1, duration: 1, stagger: 0.35, ease: "none", scrollTrigger: { trigger: copy, start: "top 90%", end: "top 65%", scrub: 0.2 } });
           }
           if (features.length) {
             const featureList = about.querySelector<HTMLElement>("[data-motion-about-features]") ?? about;

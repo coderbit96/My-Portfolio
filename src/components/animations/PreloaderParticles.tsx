@@ -30,14 +30,14 @@ export default function PreloaderParticles({ progress, visible }: PreloaderParti
 
     const initialize = async () => {
       const THREE = await import("three");
-      if (disposed || !containerRef.current) return;
+      if (disposed || !containerRef.current || !visibleRef.current) return;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
       camera.position.z = 5;
 
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+      renderer.setPixelRatio(1);
       container.appendChild(renderer.domElement);
 
       const particleCount = 280;
@@ -88,6 +88,13 @@ export default function PreloaderParticles({ progress, visible }: PreloaderParti
       window.addEventListener("resize", resize);
 
       const render = () => {
+        // Stop GPU work once the exit fade has made the particles invisible.
+        if (!visibleRef.current && material.opacity < 0.01) {
+          material.opacity = 0;
+          renderer.render(scene, camera);
+          renderer.setAnimationLoop(null);
+          return;
+        }
         const currentProgress = progressRef.current;
         const active = currentProgress >= 12;
         const gathering = currentProgress >= 80;

@@ -21,22 +21,21 @@ import useReducedMotion from "@/hooks/useReducedMotion";
  */
 
 /*
- * Per-device flock tuning. `quantity` is an exponent in Vanta: 5 renders
- * 2^(5*2) = 1,024 birds, 4 renders 256. Phones get the smaller flock and a
- * lower pixel-ratio ceiling because they are fill-rate bound, not
- * simulation bound — the full-screen canvas is the expensive part.
+ * Vanta's GPU flock uses 2^(quantity * 2) birds: 1,024 on desktop.
+ * Touch devices use quantity 4 and a lower render resolution to limit
+ * rendering cost. Vanta's mobile CPU fallback uses 6 * 2^quantity birds.
  */
 const FLOCK = {
-  touch: { quantity: 2, birdSize: 1.1, wingSpan: 20, speedLimit: 2.5, scale: 2 },
-  desktop: { quantity: 3, birdSize: 0.8, wingSpan: 25, speedLimit: 3, scale: 1 }
+  touch: { quantity: 4, birdSize: 1.1, wingSpan: 20, speedLimit: 2.5, scale: 2 },
+  desktop: { quantity: 5, birdSize: 0.8, wingSpan: 25, speedLimit: 3, scale: 1 }
 } as const;
+const BIRD_SIZES = [0.55, 0.8, 1, 1.25, 1.55] as const;
 export default function HeroBirdsBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);
   const shouldReduceMotion = useReducedMotion();
   // Resolved after mount so server and client markup agree on first render.
   const [isTouch, setIsTouch] = useState(false);
-  const [isLightTheme, setIsLightTheme] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
 
   useEffect(() => {
@@ -47,17 +46,6 @@ export default function HeroBirdsBackground() {
     query.addEventListener("change", update);
 
     return () => query.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const updateTheme = () => setIsLightTheme(root.dataset.theme === "light");
-    const observer = new MutationObserver(updateTheme);
-
-    updateTheme();
-    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -110,16 +98,16 @@ export default function HeroBirdsBackground() {
       const THREE_NAMESPACE = { ...THREE };
       const flock = isTouch ? FLOCK.touch : FLOCK.desktop;
 
-      effectRef.current = BIRDS({
+      const effect = BIRDS({
         el: containerRef.current,
         THREE: THREE_NAMESPACE,
         mouseControls: true,
         touchControls: true,
         gyroControls: false,
-        backgroundColor: isLightTheme ? 0xfaf7ff : 0x160d26,
-        backgroundAlpha: isLightTheme ? 0 : 1,
-        color1: isLightTheme ? 0x6d28d9 : 0xa78bfa,
-        color2: isLightTheme ? 0xb91c3b : 0xf87171,
+        backgroundColor: 0xfaf7ff,
+        backgroundAlpha: 0,
+        color1: 0x6d28d9,
+        color2: 0xb91c3b,
         colorMode: "lerp",
         quantity: flock.quantity,
         birdSize: flock.birdSize,
@@ -142,6 +130,32 @@ export default function HeroBirdsBackground() {
         scale: flock.scale,
         scaleMobile: flock.scale
       });
+      effectRef.current = effect;
+
+      // Apply size once per bird, including its wing flap. Keep the original
+      // simulation, flight speed and single GPU draw call unchanged.
+      let mobileBirdIndex = 0;
+      effect.scene?.traverse((object) => {
+        if (!(object instanceof THREE.Mesh)) return;
+        const geometry = object.geometry;
+        const material = object.material;
+        if (material instanceof THREE.ShaderMaterial && geometry.hasAttribute("birdVertex")) {
+          const anchor = "newPosition += pos;";
+          if (!material.vertexShader.includes(anchor)) return;
+          const count = geometry.getAttribute("position").count;
+          const sizes = new Float32Array(count);
+          for (let vertex = 0; vertex < count; vertex++) {
+            sizes[vertex] = BIRD_SIZES[(Math.floor(vertex / 9) * 7) % BIRD_SIZES.length];
+          }
+          geometry.setAttribute("birdScale", new THREE.BufferAttribute(sizes, 1));
+          material.vertexShader = `attribute float birdScale;\n${material.vertexShader}`
+            .replace(anchor, `newPosition *= birdScale;\n${anchor}`);
+          material.needsUpdate = true;
+        } else if (material instanceof THREE.MeshBasicMaterial && geometry.hasAttribute("color")) {
+          // Vanta uses individual meshes for its mobile CPU fallback.
+          object.scale.setScalar(BIRD_SIZES[(mobileBirdIndex++ * 7) % BIRD_SIZES.length]);
+        }
+      });
     };
 
     void initializeVanta().catch(() => {
@@ -158,7 +172,7 @@ export default function HeroBirdsBackground() {
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, [isLightTheme, isTouch, portalReady, shouldReduceMotion]);
+  }, [isTouch, portalReady, shouldReduceMotion]);
 
   if (shouldReduceMotion) return null;
 

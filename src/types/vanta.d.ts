@@ -26,6 +26,7 @@ declare module "vanta/dist/vanta.birds.min" {
   }
 
   interface VantaBirdsEffect {
+    scene?: THREE.Scene;
     destroy: () => void;
     resize?: () => void;
     setOptions?: (_options: Partial<VantaBirdsOptions>) => void;

@@ -19,7 +19,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
   }, [error]);
 
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="light" style={{ colorScheme: "only light" }}>
       <body
         style={{
           margin: 0,
@@ -28,8 +28,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           alignItems: "center",
           justifyContent: "center",
           padding: "1.5rem",
-          backgroundColor: "#160D26",
-          color: "#F7F2FF",
+          backgroundColor: "#FAF7FF",
+          color: "#2D1645",
           fontFamily:
             'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
           textAlign: "center"
@@ -39,7 +39,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           <p
             style={{
               margin: 0,
-              color: "#FF8B94",
+              color: "#B91C3B",
               fontSize: "0.74rem",
               fontWeight: 900,
               letterSpacing: "0.2em",
@@ -62,13 +62,13 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           <p
             style={{
               margin: "1rem 0 0",
-              color: "#C9BED8",
+              color: "#665575",
               fontSize: "1rem",
               lineHeight: 1.8
             }}
           >
             Please reload the page. If the problem continues, reach Joydip directly at{" "}
-            <a href="mailto:joydip.work.mail@gmail.com" style={{ color: "#FF8B94" }}>
+            <a href="mailto:joydip.work.mail@gmail.com" style={{ color: "#B91C3B" }}>
               joydip.work.mail@gmail.com
             </a>
             .
@@ -80,9 +80,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               marginTop: "1.75rem",
               minHeight: "2.85rem",
               padding: "0 1.4rem",
-              border: "1px solid #C51D3A",
+              border: "1px solid #B91C3B",
               borderRadius: "12px",
-              backgroundColor: "#C51D3A",
+              backgroundColor: "#B91C3B",
               color: "#FFFFFF",
               fontSize: "0.9rem",
               fontWeight: 800,
@@ -92,7 +92,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             <span className="error-button-sweep">Try Again</span>
           </button>
           {error.digest ? (
-            <p style={{ marginTop: "1.5rem", color: "#B5A6C7", fontSize: "0.8rem" }}>
+            <p style={{ marginTop: "1.5rem", color: "#71617F", fontSize: "0.8rem" }}>
               Reference code: <code>{error.digest}</code>
             </p>
           ) : null}

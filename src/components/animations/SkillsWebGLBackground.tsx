@@ -58,9 +58,9 @@ export default function SkillsWebGLBackground({ reducedMotion }: SkillsWebGLBack
 
       const particlesPerLayer = window.innerWidth < 640 ? 110 : 260;
       const layerSettings = [
-        { color: 0xa78bfa, size: 0.155, opacity: 0.58, depth: 2 },
-        { color: 0xf87171, size: 0.13, opacity: 0.46, depth: 0 },
-        { color: 0xc4b5fd, size: 0.11, opacity: 0.38, depth: -2 }
+        { color: 0x6d28d9, size: 0.155, opacity: 0.58, depth: 2 },
+        { color: 0xbe123c, size: 0.13, opacity: 0.46, depth: 0 },
+        { color: 0x7c3aed, size: 0.11, opacity: 0.38, depth: -2 }
       ];
 
       const layers: ParticleLayer[] = layerSettings.map((setting, layerIndex) => {
@@ -84,7 +84,7 @@ export default function SkillsWebGLBackground({ reducedMotion }: SkillsWebGLBack
           sizeAttenuation: true,
           transparent: true,
           opacity: setting.opacity,
-          blending: THREE.AdditiveBlending,
+          blending: THREE.NormalBlending,
           depthWrite: false
         });
         const particles = new THREE.Points(geometry, material);

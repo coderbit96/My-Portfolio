@@ -16,6 +16,6 @@ export const siteConfig = {
     "https://www.instagram.com/joydip.88/"
   ],
   locale: "en_IN",
-  themeColor: "#160D26",
+  themeColor: "#FAF7FF",
   location: "Kolkata, West Bengal, India"
 } as const;

@@ -89,6 +89,7 @@ function EducationCard({
       <motion.div
         onPointerMove={onPointerMove}
         className={`card-v2 education-card ${item.featured ? "education-card--featured" : ""}`}
+        data-education-degree={item.degree}
         style={{ rotateY: rotationY }}
       >
         <motion.div className="education-card__content" style={{ rotateY: contentRotationY }}>

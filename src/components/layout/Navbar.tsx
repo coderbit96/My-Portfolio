@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { useEffect, useRef, useState } from "react";
-import { FaBars, FaDownload, FaMoon, FaSun, FaTimes } from "react-icons/fa";
+import { FaBars, FaDownload, FaTimes } from "react-icons/fa";
 import InstallAppButton from "@/components/pwa/InstallAppButton";
 import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { navbarItems } from "@/data/navigation";
@@ -15,7 +15,6 @@ const resumeHref = publicAssetUrl("resume/Joydip-Ghosh-Resume.pdf");
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const { activeHref } = useScrollSpy();
@@ -26,24 +25,6 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  /*
-   * Restore the saved choice on mount. The markup ships data-theme="dark",
-   * so without this a visitor who picked light mode lands back on dark
-   * after every reload.
-   */
-  useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = window.localStorage.getItem("theme");
-    } catch {
-      // Private-mode / blocked storage: fall back to the default theme.
-    }
-
-    const next = saved === "light" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
   }, []);
 
   useEffect(() => {
@@ -68,20 +49,6 @@ export default function Navbar() {
   }, [open]);
 
   const closeMobileMenu = () => setOpen(false);
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-
-    try {
-      window.localStorage.setItem("theme", nextTheme);
-    } catch {
-      // Storage unavailable; the theme still applies for this session.
-    }
-  };
-
-  const themeToggleLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-
   return (
     <motion.header
       initial={{ y: -16, opacity: 0 }}
@@ -101,19 +68,7 @@ export default function Navbar() {
           className="group flex min-w-0 items-center gap-3 rounded-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/50"
           aria-label="Joydip Ghosh home"
         >
-          <span className="brand-mark grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-[12px]">
-            <Image
-              src="/images/logo.png"
-              alt="Joydip Ghosh logo"
-              width={48}
-              height={48}
-              quality={75}
-              className="h-full w-full object-cover"
-            />
-          </span>
-          <span className="block truncate text-[0.86rem] font-semibold uppercase tracking-[0.16em] text-white sm:text-[1rem] sm:tracking-[0.22em]">
-            Joydip Ghosh
-          </span>
+          <BrandLogo />
         </a>
 
         <div className="relative hidden items-center gap-1 lg:flex">
@@ -136,15 +91,6 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={themeToggleLabel}
-            title={themeToggleLabel}
-          >
-            {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
-          </button>
           <a
             href={resumeHref}
             download="Joydip-Ghosh-Resume.pdf"
@@ -215,15 +161,6 @@ export default function Navbar() {
               <FaDownload aria-hidden="true" />
               <ButtonSweepText>Download Resume</ButtonSweepText>
             </a>
-            <button
-              type="button"
-              className="theme-toggle theme-toggle--mobile"
-              onClick={toggleTheme}
-              aria-label={themeToggleLabel}
-            >
-              {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
-              <ButtonSweepText>{theme === "dark" ? "Light mode" : "Dark mode"}</ButtonSweepText>
-            </button>
           </motion.div>
         ) : null}
       </AnimatePresence>

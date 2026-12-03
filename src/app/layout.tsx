@@ -108,25 +108,25 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/icons/favicon-16.png",
+        url: "/icons/favicon-16.png?v=826f96b2",
         sizes: "16x16",
         type: "image/png"
       },
       {
-        url: "/icons/favicon-32.png",
+        url: "/icons/favicon-32.png?v=826f96b2",
         sizes: "32x32",
         type: "image/png"
       },
       {
-        url: "/icons/favicon-512.png",
+        url: "/icons/favicon-512.png?v=826f96b2",
         sizes: "512x512",
         type: "image/png"
       }
     ],
-    shortcut: "/icons/favicon-32.png",
+    shortcut: "/icons/favicon-32.png?v=826f96b2",
     apple: [
       {
-        url: "/images/logo-180.png",
+        url: "/icons/favicon-180.png?v=826f96b2",
         sizes: "180x180",
         type: "image/png"
       }
@@ -139,7 +139,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: siteConfig.themeColor,
-  colorScheme: "dark"
+  colorScheme: "light"
 };
 
 const profileImage = {
@@ -318,25 +318,13 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         {/* Open Graph profile fields give social crawlers the same stable
             identity signals as the Person schema. */}
         <meta property="profile:first_name" content="Joydip" />
         <meta property="profile:last_name" content="Ghosh" />
         <meta property="profile:username" content="joydipghosh" />
-        {/*
-          * Applies the saved theme before first paint. Without it a visitor
-          * who chose light mode sees a flash of the dark default on every
-          * navigation, because the markup ships data-theme="dark" and React
-          * only corrects it after hydration.
-          */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}'
-          }}
-        />
         <GoogleTagManager />
       </head>
       <body className={bricolage.variable}>

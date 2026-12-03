@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Purple and red in both themes, with separate readable text and button pairs. */
+/* Purple and red on light surfaces, with separate readable text and button pairs. */
 :root {
-  color-scheme: dark;
+  color-scheme: only light;
   --font-display: var(--font-bricolage);
 }
 
@@ -15,17 +15,17 @@
  * later steps.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: only light;
 
-  --background: #160D26;
-  --section: #1C112F;
-  --card: #241735;
-  --card-elevated: #302044;
-  --border: #48345D;
+  --background: #FAF7FF;
+  --section: #F1EBF7;
+  --card: #FFFFFF;
+  --card-elevated: #FFFFFF;
+  --border: #DFD4EA;
 
-  --text-primary: #F7F2FF;
-  --text-secondary: #C9BED8;
-  --text-muted: #B5A6C7;
+  --text-primary: #2D1645;
+  --text-secondary: #665575;
+  --text-muted: #71617F;
 
   /*
    Legacy yellow/gold token names map to red for compatibility.
@@ -33,25 +33,19 @@
    */
   --yellow-accent: #F87171;
   --yellow-ink: #160D26;
-  --accent-text: #FF8B94;
-  --button-background: #C51D3A;
+  --accent-text: #B91C3B;
+  --button-background: #B91C3B;
   --button-text: #FFFFFF;
-  --ambient-accent: #8B5CF6;
-  --ambient-rgb: 139, 92, 246;
+  --ambient-accent: #7C3AED;
+  --ambient-rgb: 124, 58, 237;
 
-  /*
-   * Fixed light/dark values that do NOT flip with the theme. Some surfaces
-   * stay dark plum in both modes (project visuals and `.dark-surface`),
-   * so text on them must stay near-white — `--text-primary` would invert to
-   * plum on light and disappear.
-   */
+  /* Readable text for deliberately dark project visuals. */
   --on-dark: #F7F2FF;
   --on-dark-muted: #C9BED8;
 
-  /* Success used as text. The bright mint reads well on dark but is only
-     1.6:1 on the light surface, so light mode uses a deep green. */
-  --success-text: #6EE7B7;
-  --error-text: #FDA4AF;
+  /* Readable status text on light surfaces. */
+  --success-text: #047857;
+  --error-text: #BE123C;
   --on-dark-success: #6EE7B7;
   --on-dark-error: #FDA4AF;
 
@@ -61,7 +55,7 @@
 
   --brand-blue: var(--yellow-accent);
   --accent-cyan: var(--yellow-accent);
-  --accent-purple: #A78BFA;
+  --accent-purple: #6D28D9;
   --success: #34D399;
   /* Solid purple accents, readable against the dark surfaces. */
   --brand-gradient: var(--accent-purple);
@@ -72,8 +66,8 @@
   --radius-xl: 1.25rem;
   --container: 1180px;
   --section-padding: clamp(5rem, 10vw, 8.5rem);
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.18);
-  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.24);
+  --shadow-soft: 0 8px 24px rgba(43, 23, 69, 0.06);
+  --shadow-card: 0 16px 40px rgba(43, 23, 69, 0.1);
   --shadow-focus: 0 0 0 3px var(--accent-text);
 
   --bg: var(--background);
@@ -86,53 +80,9 @@
   --yellow: var(--yellow-accent);
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: #FAF7FF;
-  --section: #F1EBF7;
-  --card: #FFFFFF;
-  --card-elevated: #FFFFFF;
-  --border: #DFD4EA;
 
-  --text-primary: #2D1645;
-  --text-secondary: #665575;
-  --text-muted: #71617F;
 
-  /*
-   Deep red text and buttons on pale lavender surfaces.
-   */
-  --accent-text: #B91C3B;
-  --button-background: #B91C3B;
-  --button-text: #FFFFFF;
-  --ambient-accent: #7C3AED;
-  --ambient-rgb: 124, 58, 237;
-  --success-text: #047857;
-  --error-text: #BE123C;
-
-  /* Deep purple headings remain readable in light mode. */
-  --brand-gradient: var(--accent-purple);
-
-  --shadow-soft: 0 8px 24px rgba(43, 23, 69, 0.06);
-  --shadow-card: 0 16px 40px rgba(43, 23, 69, 0.1);
-
-  --bg: var(--background);
-  --surface: var(--section);
-  --surface-raised: var(--card);
-  --text: var(--text-primary);
-  --muted: var(--text-secondary);
-  --blue: var(--brand-blue);
-  --blue-light: var(--accent-cyan);
-  --yellow: var(--yellow-accent);
-  --accent-purple: #6D28D9;
-}
-
-/*
- * Theme-reactive surfaces: declared unscoped (not inside a data-theme
- * selector) so the transition is present in both directions — scoping it
- * only to `[data-theme="light"] .x { transition: ...; ... }` would smooth
- * the dark-to-light swap but not necessarily light-to-dark, since that rule
- * stops matching the instant the attribute is removed.
- */
+/* Smooth surface hover and focus transitions. */
 .glass,
 .bg-panel,
 .tricolor-badge,
@@ -224,21 +174,76 @@ body::selection {
 
 .motion-equalizer { display: inline-flex; height: 0.75rem; align-items: end; gap: 2px; }
 .motion-equalizer i { width: 2px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; }
-.motion-skills-marquee { width: 100%; margin-top: -0.5rem; overflow: hidden; color: var(--accent-text); font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; white-space: nowrap; }
-.motion-skills-marquee__track {
-  width: max-content;
-  padding-inline: 1.5rem;
+.wavy-tech-ticker {
+  --wt-bg: var(--section);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0 20px;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--wt-bg);
+}
+.wavy-tech-ticker__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  height: 164px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.wavy-tech-ticker__item { flex: none; }
+/* Keep the wave silhouette before hydration too; JS takes over these
+   positions once the ticker is ready without changing its animation. */
+.wavy-tech-ticker__row:not([data-animated="true"]) {
+  --wt-rest-wave: 30px;
+  align-items: flex-start;
+}
+.wavy-tech-ticker__row:not([data-animated="true"]) .wavy-tech-ticker__item:nth-child(4n + 1) {
+  transform: translateY(var(--wt-rest-wave)) rotate(10deg);
+}
+.wavy-tech-ticker__row:not([data-animated="true"]) .wavy-tech-ticker__item:nth-child(4n + 2) {
+  transform: translateY(calc(var(--wt-rest-wave) * 2)) scale(0.94);
+}
+.wavy-tech-ticker__row:not([data-animated="true"]) .wavy-tech-ticker__item:nth-child(4n + 3) {
+  transform: translateY(var(--wt-rest-wave)) rotate(-10deg);
+}
+.wavy-tech-ticker__row:not([data-animated="true"]) .wavy-tech-ticker__item:nth-child(4n) {
+  transform: scale(1.06);
+}
+.wavy-tech-ticker__row[data-animated="true"] .wavy-tech-ticker__item {
+  position: absolute;
+  top: 0;
+  left: 0;
   will-change: transform;
-  animation: skills-marquee-scroll 22s linear infinite;
+}
+.wavy-tech-ticker__tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wt-tile-size, 60px);
+  height: var(--wt-tile-size, 60px);
+  border-radius: 17px;
+  background: linear-gradient(160deg, #181818, #0a0a0a);
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.wavy-tech-ticker__logo { width: 52%; height: 52%; color: var(--wt-color); opacity: var(--wt-depth, 1); }
+@media (max-width: 559px) {
+  .wavy-tech-ticker__row { height: 126px; }
+  .wavy-tech-ticker__row:not([data-animated="true"]) {
+    --wt-rest-wave: 18px;
+    --wt-tile-size: 46px;
+    gap: 22px;
+  }
+  .wavy-tech-ticker__tile { border-radius: 13px; }
 }
 
-@keyframes skills-marquee-scroll {
-  to { transform: translate3d(-33.333%, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .motion-skills-marquee__track { animation: none; }
-}
 .motion-back-to-top-ring { width: 1rem; height: 1rem; transform: rotate(-90deg); }
 .motion-back-to-top-ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
 /* The oversized wordmark that closes the page. It is a faint watermark (12%
@@ -382,6 +387,41 @@ body::selection {
 }
 
 .about-capability-item:hover::before { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .about-capability-item::before {
+    border-radius: 0;
+    background: var(--card);
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .about-capability-item:hover::before { transform: scaleX(1); }
+
+  .about-capability-title,
+  .about-capability-description {
+    /* Keep hover motion separate from the row's GSAP scroll transform. */
+    translate: 0 0;
+    transition: translate 450ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  }
+
+  .about-capability-item:hover .about-capability-title,
+  .about-capability-item:hover .about-capability-description {
+    translate: 12px 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .about-capability-item .about-capability-title,
+  .about-capability-item .about-capability-description {
+    translate: none;
+    transition: none;
+  }
+
+  .about-capability-item::before { transition: none; }
+}
 
 .about-capability-line { position: absolute; top: -1px; right: 0; left: 0; height: 1px; background: var(--border); }
 .about-capability-item:last-child .about-capability-line { display: none; }
@@ -1103,8 +1143,7 @@ svg {
 }
 
 input,
-textarea,
-.theme-toggle {
+textarea {
   color: var(--yellow) !important;
 }
 
@@ -1434,6 +1473,21 @@ a:focus-visible {
   }
 }
 
+.site-brand-logo { display: inline-flex; align-items: center; gap: 0.55rem; max-width: 100%; background: none; }
+.site-brand-logo__mark { width: 52px; height: 48px; flex: none; object-fit: contain; }
+.site-brand-logo__copy { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.site-brand-logo__name { font-family: var(--font-display), sans-serif; font-size: 1.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; color: var(--text-primary); white-space: nowrap; }
+.site-brand-logo__name > span { color: var(--accent-text); }
+.site-brand-logo__tagline { font-size: 0.56rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
+.site-brand-logo--footer .site-brand-logo__mark { width: 64px; height: 64px; }
+.site-brand-logo--footer .site-brand-logo__name { font-size: 1.5rem; }
+@media (max-width: 380px) {
+  .site-brand-logo:not(.site-brand-logo--footer) { gap: 0.3rem; }
+  .site-brand-logo:not(.site-brand-logo--footer) .site-brand-logo__mark { width: 42px; }
+  .site-brand-logo:not(.site-brand-logo--footer) .site-brand-logo__name { font-size: 1.05rem; }
+  .site-brand-logo:not(.site-brand-logo--footer) .site-brand-logo__tagline { font-size: 0.48rem; }
+}
+
 .brand-mark {
   border: 1px solid rgba(var(--accent-rgb), 0.48);
   background:
@@ -1528,41 +1582,6 @@ a:focus-visible {
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.theme-toggle {
-  display: inline-flex;
-  width: 2.5rem;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(var(--accent-rgb), 0.48);
-  border-radius: var(--radius-md);
-  background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent-text) !important;
-  font-size: 1rem;
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.74);
-  background: rgba(var(--accent-rgb), 0.12);
-  color: var(--text-primary) !important;
-  transform: translateY(-1px) rotate(8deg);
-}
-
-.theme-toggle--mobile {
-  width: 100%;
-  margin-top: 0.5rem;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.theme-toggle--mobile:hover,
-.theme-toggle--mobile:focus-visible {
-  transform: none;
-}
-
 .navbar-cv-link:hover,
 .navbar-cv-link:focus-visible,
 .mobile-navbar-cv:hover,
@@ -1582,6 +1601,15 @@ a:focus-visible {
 .navbar-menu-button:hover,
 .navbar-menu-button:focus-visible {
   border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+:root[data-theme="light"] .navbar-menu-button {
+  background: var(--section);
+}
+
+:root[data-theme="light"] .navbar-menu-button:hover,
+:root[data-theme="light"] .navbar-menu-button:focus-visible {
   background: rgba(var(--accent-rgb), 0.14);
 }
 
@@ -2349,6 +2377,7 @@ a:focus-visible {
 
 .experience-v2 .section-shell {
   padding-block: clamp(3.25rem, 4.5vw, 4.5rem);
+  padding-bottom: 1rem;
 }
 
 .experience-webgl-background {
@@ -2452,6 +2481,35 @@ a:focus-visible {
   background: transparent;
   opacity: 0;
   transition: opacity 180ms ease;
+}
+
+/* These experience colors are separate from the project-card palette.
+   Local tokens also preserve the solid surfaces in the light theme. */
+.experience-timeline-card[data-experience-role="Junior Software Developer"] {
+  --card: #0F766E;
+}
+
+.experience-timeline-card[data-experience-role="Software Developer Intern"] {
+  --card: #B45309;
+}
+
+.experience-timeline-card[data-experience-role] {
+  --text-primary: #FFFFFF;
+  --text-secondary: #FFFFFF;
+  --accent-text: #FFFFFF;
+  --accent-rgb: 255, 255, 255;
+  --brand-blue: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.45);
+}
+
+:root .experience-timeline-card[data-experience-role] .experience-tag-list span {
+  color: var(--text-primary);
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.experience-timeline-card[data-experience-role] .experience-timeline-card__footer {
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .experience-timeline-card:hover {
@@ -2665,6 +2723,33 @@ a:focus-visible {
   transform-style: preserve-3d;
   backface-visibility: hidden;
   will-change: transform;
+}
+
+/* Education-only solid colors, distinct from the project/experience cards.
+   Local tokens keep the same colors and contrast in both themes. */
+.education-card[data-education-degree] {
+  --text-primary: #FFFFFF;
+  --text-secondary: #FFFFFF;
+  --accent-text: #FFFFFF;
+  --accent-rgb: 255, 255, 255;
+  --border: rgba(255, 255, 255, 0.45);
+}
+
+.education-card[data-education-degree="B.Tech in Electronics Engineering"] {
+  --card: #FF8A65;
+  --text-primary: #241735;
+  --text-secondary: #403647;
+  --accent-text: #241735;
+  --accent-rgb: 36, 23, 53;
+  --border: rgba(36, 23, 53, 0.4);
+}
+
+.education-card[data-education-degree="Higher Secondary Examination"] {
+  --card: #155E75;
+}
+
+.education-card[data-education-degree="Madhyamik Examination"] {
+  --card: #701A4B;
 }
 
 /* The flip is desktop-only. Keep mobile text out of 3D compositor layers. */
@@ -3825,11 +3910,15 @@ a.contact-details__item:focus-visible {
     var(--section);
 }
 
-:root[data-theme="light"] .skills-webgl-background,
-:root[data-theme="light"] .experience-webgl-background,
 :root[data-theme="light"] .education-webgl-background {
   filter: saturate(1.5) contrast(1.18);
   mix-blend-mode: multiply;
+  opacity: 0.82;
+}
+
+/* These particles provide their own theme-aware color and blending. */
+:root[data-theme="light"] .skills-webgl-background,
+:root[data-theme="light"] .experience-webgl-background {
   opacity: 0.82;
 }
 
@@ -3848,7 +3937,7 @@ a.contact-details__item:focus-visible {
     transparent;
 }
 
-/* The stack cards are a dark gradient by default. On light they become the
+/* The stack cards use a solid purple surface by default. On light they become the
    white card surface, so their copy — which uses the theme text tokens —
    stays readable instead of sitting dark-on-dark. */
 :root[data-theme="light"] .showcase-card__inner {
@@ -4206,8 +4295,12 @@ a.contact-details__item:focus-visible {
   color: var(--text-primary);
 }
 
-:root[data-theme="light"] .hero-birds-canvas canvas {
-  opacity: 0.78;
+:root[data-theme="light"] .hero-birds-canvas {
+  opacity: 0.4;
+}
+
+:root[data-theme="light"] .hero-photo-shell {
+  box-shadow: 0 24px 64px rgba(43, 23, 69, 0.16);
 }
 
 :root[data-theme="light"] .experience-tag-list span,
@@ -4331,9 +4424,30 @@ main > section#projects {
   border-radius: var(--radius-xl);
   /* Fully opaque: the cards now pass over the skills marquee, and any
      transparency here would let its text show through them. */
-  background: var(--card);
+  background: var(--card-elevated);
   padding: 0.9rem;
   box-shadow: var(--shadow-card);
+}
+
+/* Each project keeps its own solid surface and readable text in both themes. */
+:root .showcase-card--colored .showcase-card__inner {
+  --text-primary: #241735;
+  --text-secondary: #403647;
+  --accent-text: #92152b;
+  --border: #786b80;
+  background: var(--project-card-color);
+}
+
+:root .showcase-card--greenova .showcase-card__inner {
+  --text-secondary: #493b24;
+  --border: #a88622;
+}
+
+:root .showcase-card--dark-color .showcase-card__inner {
+  --text-primary: #FFFFFF;
+  --text-secondary: #F1F5F9;
+  --accent-text: #FEF08A;
+  --border: #CBD5E1;
 }
 
 /* Slots retain native scroll distance while GSAP pins each article.
@@ -4537,7 +4651,6 @@ main > section#projects {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 1.4rem;
     padding: 1rem;
-    background: var(--card);
     border: 2px solid var(--border);
   }
 
@@ -4597,7 +4710,6 @@ main > section#projects {
   .showcase-card__inner {
     gap: 0.7rem;
     padding: 0.7rem;
-    background: var(--card);
     border: 2px solid var(--border);
   }
 
@@ -5084,9 +5196,8 @@ button.project-link.project-link--primary {
  * These rules replace the Framer Motion `motion.div`/`AnimatePresence` tree
  * the loader used to render. The loader is the very first thing on screen,
  * so binding it to the animation library put framer-motion on the critical
- * path of every cold load. The timings below mirror the previous JS values
- * exactly: 0.58s exit, 0.5s backdrop, 0.62s content, with the
- * `[data-quick]` variants matching the old reduced-motion durations.
+ * path of every cold load. Exit transitions finish before the loader's
+ * 650ms close timer; the quick path finishes within 180ms.
  */
 .premium-loader__backdrop,
 .premium-loader__content {
@@ -5105,9 +5216,46 @@ button.project-link.project-link--primary {
   transform: scale(0.08);
 }
 
-/* Each greeting / name step re-mounts (React `key`), replaying this. */
+/* Start immediately from HTML/CSS, without waiting for React hydration.
+   All words share one grid cell, keeping the greeting centered and stable. */
 .premium-loader__hello {
-  animation: premium-loader-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: grid;
+}
+
+.premium-loader__greeting {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: premium-loader-greeting var(--greeting-duration) linear infinite;
+}
+
+.premium-loader__greeting:last-child {
+  animation-name: premium-loader-final-greeting;
+}
+
+.premium-loader[data-revealing="true"] .premium-loader__greeting {
+  animation-play-state: paused;
+}
+
+/* Each word gets 145ms of the 2100ms cycle; the final word holds to reveal. */
+@keyframes premium-loader-greeting {
+  0%, 5.7% { opacity: 1; }
+  6.9047%, 100% { opacity: 0; }
+}
+
+@keyframes premium-loader-final-greeting {
+  0%, 30.9523% { opacity: 1; }
+  30.9524%, 100% { opacity: 0; }
+}
+
+.premium-loader[data-quick="true"] .premium-loader__greeting,
+.premium-loader[data-complete="true"] .premium-loader__greeting {
+  animation: none;
+  opacity: 0;
+}
+
+.premium-loader[data-quick="true"] .premium-loader__greeting:last-child,
+.premium-loader[data-complete="true"] .premium-loader__greeting:last-child {
+  opacity: 1;
 }
 
 .premium-loader__word {
@@ -5134,6 +5282,12 @@ button.project-link.project-link--primary {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .premium-loader__greeting {
+    animation: none;
+    opacity: 0;
+  }
+  .premium-loader__greeting:last-child { opacity: 1; }
+
   .premium-loader__backdrop,
   .premium-loader__content,
   .premium-loader__hello,

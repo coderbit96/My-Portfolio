@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import PreloaderParticles from "@/components/animations/PreloaderParticles";
 import useReducedMotion from "@/hooks/useReducedMotion";
 
@@ -18,7 +18,8 @@ const GREETINGS = [
   { word: "你好", language: "中文" }
 ];
 
-const LETTER_STEPS = ["J", "JO", "JOY", "JOYD", "JOYDI", "JOYDIP", "JOYDIP G", "JOYDIP GH", "JOYDIP GHO", "JOYDIP GHOS", "JOYDIP GHOSH"];
+const GREETING_DURATION = 145;
+const INTRO_DURATION = 2100;
 
 /**
  * Devices that should skip the long cinematic intro: coarse pointers (phones
@@ -41,86 +42,57 @@ function prefersFastEntry() {
 }
 
 export default function PremiumLoader() {
+  const greetingRef = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = useReducedMotion();
   // Resolved after mount so server and client markup agree on the first pass.
   const [isFastEntry, setIsFastEntry] = useState(false);
   const [performanceProfileResolved, setPerformanceProfileResolved] = useState(false);
   const shouldReduceMotion = prefersReducedMotion || isFastEntry;
-  const [step, setStep] = useState(0);
-  const [nameStep, setNameStep] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [isRevealing, setIsRevealing] = useState(false);
 
   useEffect(() => {
     if (prefersFastEntry()) {
-      // Land on the closing frame directly: stepping through every greeting and
-      // letter would keep the overlay (and the hidden hero heading) on screen
-      // for seconds on exactly the devices that can least afford it.
       setIsFastEntry(true);
-      setStep(GREETINGS.length - 1);
-      setNameStep(LETTER_STEPS.length - 1);
-      setProgress(100);
     }
 
     setPerformanceProfileResolved(true);
   }, []);
 
   useEffect(() => {
-    if (isFastEntry) return;
-
-    // Keep the introduction recognisable on capable desktops without
-    // holding the LCP element behind a multi-second overlay.
-    const greetingDelay = shouldReduceMotion ? 70 : 145;
-
-    if (step < GREETINGS.length - 1) {
-      const nextStepTimer = window.setTimeout(
-        () => setStep((currentStep) => Math.min(currentStep + 1, GREETINGS.length - 1)),
-        greetingDelay
-      );
-      return () => window.clearTimeout(nextStepTimer);
-    }
-  }, [isFastEntry, shouldReduceMotion, step]);
-
-  useEffect(() => {
-    if (isFastEntry) return;
-
-    const nameDelay = shouldReduceMotion ? 65 : 165;
-
-    if (nameStep < LETTER_STEPS.length - 1) {
-      const nextNameTimer = window.setTimeout(
-        () => setNameStep((currentStep) => Math.min(currentStep + 1, LETTER_STEPS.length - 1)),
-        nameDelay
-      );
-      return () => window.clearTimeout(nextNameTimer);
-    }
-  }, [isFastEntry, nameStep, shouldReduceMotion]);
-
-  useEffect(() => {
-    if (isFastEntry) return;
-
-    setProgress(Math.round((nameStep / (LETTER_STEPS.length - 1)) * 80));
-  }, [isFastEntry, nameStep]);
-
-  useEffect(() => {
-    if (step !== GREETINGS.length - 1 || nameStep !== LETTER_STEPS.length - 1 || progress >= 100) {
+    if (!performanceProfileResolved) return;
+    if (isFastEntry) {
+      setProgress(100);
       return;
     }
 
-    const intervalId = window.setInterval(() => {
-      setProgress((currentProgress) => Math.min(100, currentProgress + (shouldReduceMotion ? 10 : 2)));
-    }, shouldReduceMotion ? 35 : 45);
+    // CSS starts the greetings in the server-rendered HTML, before hydration.
+    // Continue from that clock instead of replaying the intro once JS loads.
+    const animationTime = greetingRef.current?.getAnimations?.()[0]?.currentTime;
+    const alreadyElapsed = typeof animationTime === "number" ? animationTime : 0;
+    const startedAt = performance.now();
+    const duration = shouldReduceMotion ? 770 : INTRO_DURATION;
+    let timer: number;
+    const advance = () => {
+      const elapsed = alreadyElapsed + performance.now() - startedAt;
+      setProgress(Math.min(100, Math.floor((elapsed / duration) * 100)));
+      if (elapsed < duration) {
+        timer = window.setTimeout(advance, Math.min(GREETING_DURATION, duration - elapsed));
+      }
+    };
+    advance();
 
-    return () => window.clearInterval(intervalId);
-  }, [nameStep, progress, shouldReduceMotion, step]);
+    return () => window.clearTimeout(timer);
+  }, [isFastEntry, performanceProfileResolved, shouldReduceMotion]);
 
   useEffect(() => {
-    const revealDelay = shouldReduceMotion ? 60 : 100;
     /*
      * How long the reveal runs before the overlay unmounts. The hand-off is
      * intentionally brief so the visible hero is not delayed on a healthy
      * connection merely for a decorative transition.
      */
+    const revealDelay = shouldReduceMotion ? 60 : 100;
     const revealDuration = shouldReduceMotion ? 180 : 650;
 
     if (progress !== 100) {
@@ -177,14 +149,6 @@ export default function PremiumLoader() {
     };
   }, [isRevealing, shouldReduceMotion]);
 
-  /*
-   * Clamped rather than indexed directly: a timer queued before the
-   * fast-entry effect lands can still increment past the final index, and an
-   * out-of-range read here would throw while rendering the loader.
-   */
-  const greeting = GREETINGS[Math.min(step, GREETINGS.length - 1)];
-  const displayName = LETTER_STEPS[Math.min(nameStep, LETTER_STEPS.length - 1)];
-
   // AnimatePresence used to hold the node through its exit animation; the
   // equivalent here is simply not rendering it once the sequence is done.
   if (!isVisible) return null;
@@ -192,27 +156,30 @@ export default function PremiumLoader() {
   return (
     <div
       className="premium-loader"
+      data-complete={progress === 100 ? "true" : undefined}
       data-revealing={isRevealing ? "true" : undefined}
       data-quick={shouldReduceMotion ? "true" : undefined}
       role="status"
       aria-live="polite"
-      aria-label={`Welcome. ${greeting.word}`}
+      aria-label="Welcome. Loading portfolio."
+      style={{ "--greeting-duration": `${INTRO_DURATION}ms` } as CSSProperties}
     >
       <div className="premium-loader__backdrop" aria-hidden="true" />
       {performanceProfileResolved && !shouldReduceMotion && !isFastEntry ? (
         <PreloaderParticles progress={progress} visible={!isRevealing} />
       ) : null}
       <div className="premium-loader__content">
-        {/*
-          * `key` restarts the CSS entry animation on each new word, the same
-          * way remounting did under AnimatePresence.
-          */}
-        <p key={greeting.word} className="premium-loader__hello">
-          {greeting.word}
-        </p>
-        <p key={displayName} className="premium-loader__word">
-          {displayName}
-          <span className="premium-loader__cursor" aria-hidden="true" />
+        <p className="premium-loader__hello" aria-hidden="true">
+          {GREETINGS.map((greeting, index) => (
+            <span
+              key={greeting.word}
+              ref={index === 0 ? greetingRef : undefined}
+              className="premium-loader__greeting"
+              style={{ animationDelay: `${index * GREETING_DURATION}ms` }}
+            >
+              {greeting.word}
+            </span>
+          ))}
         </p>
       </div>
     </div>

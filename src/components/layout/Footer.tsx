@@ -1,5 +1,5 @@
 import { FaArrowUp, FaWhatsapp } from "react-icons/fa";
-import Image from "next/image";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { navItems } from "@/data/navigation";
 import { socials } from "@/data/socials";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
@@ -14,20 +14,8 @@ export default function Footer() {
         <div className="grid gap-8 border-b border-cyanGlow/30 pb-5 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-14">
           <section aria-labelledby="footer-brand-title">
             <div className="flex items-center gap-4">
-              <span className="grid h-[5rem] w-[5rem] shrink-0 place-items-center overflow-hidden rounded-2xl border border-goldGlow/80 bg-transparent shadow-neon">
-                <Image
-                  src="/images/logo.png"
-                  alt="Joydip Ghosh logo"
-                  width={80}
-                  height={80}
-                  loading="lazy"
-                  quality={75}
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              <div>
-                <h2 id="footer-brand-title" className="text-[1.8rem] font-extrabold text-white sm:text-[2.15rem]">Joydip Ghosh</h2>
-              </div>
+              <BrandLogo footer />
+              <h2 id="footer-brand-title" className="sr-only">Joydip Ghosh</h2>
             </div>
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-300">
               <span className="footer-role-badge inline-block rounded-md border border-goldGlow/60 bg-cyanGlow/30 px-2 py-0.5 font-extrabold tracking-wide text-goldGlow">

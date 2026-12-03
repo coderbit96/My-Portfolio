@@ -25,6 +25,37 @@ const fadeUp = {
 };
 const projectImageVersion = "20260902-2";
 
+const projectCardColors: Record<string, string> = {
+  greenova: "#FACC15",
+  healthcare: "#99F6E4",
+  showtime: "#FDA4AF",
+  "student-management-system": "#BFDBFE",
+  "turf-booking-demo": "#BEF264",
+  ecommerce: "#FDBA74",
+  "dynamic-portfolio": "#C4B5FD",
+  rasoigo: "#9F1239",
+  "employee-management": "#22D3EE",
+  "global-currency-converter": "#166534",
+  atmos: "#1E3A8A",
+  "tour-expenses": "#78350F",
+  "arcade-games": "#A21CAF",
+  durga: "#9A3412",
+  "ishani-riceceremony": "#FFF1D6",
+  "birthday-wish-website": "#FBCFE8",
+  "caira-automade": "#334155",
+  "career-pilot": "#4338CA",
+  "company-lead-form": "#4D5C16",
+  "education-site": "#581C87",
+  "classic-portfolio": "#A89984",
+  game1: "#F8FAFC"
+};
+
+const darkProjectCards = new Set([
+  "rasoigo", "global-currency-converter", "atmos", "tour-expenses",
+  "arcade-games", "durga", "caira-automade", "career-pilot",
+  "company-lead-form", "education-site"
+]);
+
 /**
  * Projects are rendered from the static data module (never fetched), so the
  * list is present in the server-rendered HTML for crawlers and for the
@@ -52,12 +83,15 @@ function ProjectCard({
 
   return (
     <article
-      className="showcase-card"
+      className={`showcase-card showcase-card--colored${project.slug === "greenova" ? " showcase-card--greenova" : ""}${darkProjectCards.has(project.slug) ? " showcase-card--dark-color" : ""}`}
       data-motion-project-card
       data-cursor="view"
       /* Drives the staggered sticky offset so each card parks a little
          lower than the one before it, leaving the stack's edges visible. */
-      style={{ "--card-index": index } as CSSProperties}
+      style={{
+        "--card-index": index,
+        "--project-card-color": projectCardColors[project.slug] ?? `hsl(${(index * 137.5) % 360} 75% 80%)`
+      } as CSSProperties}
       aria-labelledby={`showcase-card-title-${project.slug}`}
     >
       <div className="showcase-card__inner" data-motion-project-inner>
