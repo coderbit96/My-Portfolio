@@ -41,11 +41,11 @@ export function initProjectStack(section: HTMLElement) {
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
       /*
-       * Phones stack too. The floor is 360px wide / 480px tall so the very
+       * Phones stack too. The floor is 360px wide / 640px tall so the very
        * smallest and shortest viewports still fall back to a plain list,
        * where a pinned card would leave no room to read it.
        */
-      media.add("(min-width: 360px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)", (matchContext) => {
+      media.add("(min-width: 360px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", (matchContext) => {
         const cards = Array.from(stack.querySelectorAll<HTMLElement>("[data-motion-project-card]"));
         const slots = Array.from(stack.querySelectorAll<HTMLElement>(".showcase-card__slot"));
         const inners = cards.map((card) => card.querySelector<HTMLElement>("[data-motion-project-inner]")!);

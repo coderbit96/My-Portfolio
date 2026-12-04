@@ -143,7 +143,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.08 } } }}
           initial={shouldReduceMotion ? false : "hidden"}
           animate="visible"
-          className="relative z-10 max-w-3xl"
+          className="relative z-10 min-w-0 max-w-3xl"
         >
           <motion.div variants={fadeUp}>
             <AnimatedRole shouldReduceMotion={shouldReduceMotion} />
@@ -154,8 +154,8 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             data-hero-entry="heading"
             className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.02em] text-white"
           >
-            <span className="inline-block whitespace-nowrap">Joydip Ghosh</span>{" "}
-            <GradientText className="inline-block whitespace-nowrap">Full Stack Developer</GradientText>{" "}
+            <span className="inline-block">Joydip Ghosh</span>{" "}
+            <GradientText className="inline-block">Full Stack Developer</GradientText>{" "}
             <span className="hero-h1-line">in Kolkata, India</span>
           </motion.h1>
 
@@ -189,7 +189,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           <motion.div
             variants={fadeUp}
             data-hero-entry="links"
-            className="mt-8 flex flex-col gap-5 text-sm text-slate-300 sm:flex-row sm:items-center sm:gap-7"
+            className="mt-8 flex flex-col flex-wrap gap-5 text-sm text-slate-300 sm:flex-row sm:items-center sm:gap-7"
           >
             <div className="inline-flex items-center gap-2 font-semibold text-slate-200">
               <span className="availability-indicator h-2 w-2 rounded-full bg-success shadow-[0_0_18px_rgba(34,197,94,0.35)]" aria-hidden="true" />

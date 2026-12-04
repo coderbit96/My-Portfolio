@@ -330,14 +330,7 @@ body::selection {
   }
 }
 
-/* Only About's heading is short enough to guarantee a single line at every
-   width; the rest wrap rather than shrink. */
-@media (min-width: 860px) {
-  .about-reference-heading {
-    white-space: nowrap;
-    text-wrap: nowrap;
-  }
-}
+/* Long headings wrap at intermediate widths and when text is enlarged. */
 
 /* Section introductions share the reference's readable, full-width body font.
    Opacity belongs to the scroll animation, never a permanent text gradient. */
@@ -4043,6 +4036,9 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom));
   width: min(23rem, calc(100vw - 2rem));
   overflow: hidden;
   margin-bottom: 0.7rem;
@@ -4054,6 +4050,7 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -4107,6 +4104,8 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__body {
+  min-height: 0;
+  overscroll-behavior: contain;
   max-height: min(24rem, 48vh);
   overflow-y: auto;
   padding: 1rem;
@@ -4151,6 +4150,7 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__messages p {
+  overflow-wrap: anywhere;
   width: fit-content;
   max-width: 93%;
   margin: 0;
@@ -4172,6 +4172,7 @@ a.contact-details__item:focus-visible {
 }
 
 .portfolio-assistant__form {
+  flex-shrink: 0;
   display: flex;
   gap: 0.5rem;
   border-top: 1px solid var(--border);
@@ -4736,7 +4737,7 @@ main > section#projects {
 
 /* Below the pin's floor (see lib/motion/projects.ts) nothing stacks, so the
    cards must read as a plain vertical list at their natural height. */
-@media (max-width: 359px), (max-height: 479px) {
+@media (max-width: 359px), (max-height: 639px) {
   .showcase-card {
     position: static;
     height: auto;
@@ -5054,7 +5055,7 @@ button.project-link.project-link--primary {
   list-style: none;
   padding: 0;
   margin: 0;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 }
 
 .project-detail-page__related a {
@@ -5375,5 +5376,72 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     background-image: none;
     -webkit-text-fill-color: currentColor;
     color: inherit;
+  }
+}
+
+/* Keep intrinsic text widths from widening grid/flex tracks. */
+.section-heading,
+.about-reference-heading,
+.section-intro-copy,
+.project-detail-page__title,
+.resume-page__title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.showcase-card__inner,
+.showcase-card__body,
+.contact-details__item,
+.contact-details__item > div,
+.education-grid > div {
+  min-width: 0;
+}
+
+.hero-role-intro {
+  max-width: 100%;
+  flex-wrap: wrap;
+  column-gap: 0.55rem;
+  row-gap: 0;
+}
+
+.hero-role-viewport { max-width: 100%; }
+.hero-role-word { font-size: clamp(0.72rem, 2.8vw, 0.9rem); }
+
+@media (max-width: 767px) {
+  /* Avoid focus zoom on phones and keep form values readable. */
+  .contact-v2 input,
+  .contact-v2 textarea,
+  .contact-v2 select,
+  .portfolio-assistant__form input {
+    font-size: 1rem;
+  }
+
+  .site-brand-logo--footer .site-brand-logo__name {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+  }
+
+  .contact-details__value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-social-link,
+  .showcase-card__link,
+  .portfolio-assistant__header button,
+  .portfolio-assistant__form button {
+    min-height: 2.75rem;
+  }
+
+  .portfolio-assistant__header button,
+  .portfolio-assistant__form button { min-width: 2.75rem; }
+}
+
+@media (max-height: 639px) {
+  /* The JS pin uses the same height floor: let all card content be read. */
+  .showcase-card__title,
+  .showcase-card__description {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
   }
 }

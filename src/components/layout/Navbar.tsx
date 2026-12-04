@@ -20,6 +20,15 @@ export default function Navbar() {
   const { activeHref } = useScrollSpy();
 
   useEffect(() => {
+    const desktopNavigation = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = () => {
+      if (desktopNavigation.matches) setOpen(false);
+    };
+    desktopNavigation.addEventListener("change", closeOnDesktop);
+    return () => desktopNavigation.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
 
     onScroll();
@@ -71,7 +80,7 @@ export default function Navbar() {
           <BrandLogo />
         </a>
 
-        <div className="relative hidden items-center gap-1 lg:flex">
+        <div className="relative hidden items-center gap-1 xl:flex">
           <span className="motion-nav-pill" data-motion-nav-pill aria-hidden="true" />
           {navbarItems.map((item) => {
             const isActive = activeHref === item.href;
@@ -90,7 +99,7 @@ export default function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <a
             href={resumeHref}
             download="Joydip-Ghosh-Resume.pdf"
@@ -108,7 +117,7 @@ export default function Navbar() {
           ref={toggleButtonRef}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="navbar-menu-button grid h-10 w-10 place-items-center rounded-[10px] lg:hidden"
+          className="navbar-menu-button grid h-11 w-11 shrink-0 place-items-center rounded-[10px] xl:hidden"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -132,7 +141,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mobile-navbar-panel mx-auto mt-2 w-full max-w-[1180px] p-2 lg:hidden"
+            className="mobile-navbar-panel mx-auto mt-2 w-full max-w-[1180px] p-2 xl:hidden"
           >
             <div className="grid gap-1">
               {navbarItems.map((item) => {
