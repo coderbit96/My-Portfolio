@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { FaArrowLeft, FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import AuroraBackground from "@/components/animations/AuroraBackground";
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {};
 
   const title = `${project.title} Project`;
-  const description = `${project.shortDescription} Built by Joydip Ghosh, Full Stack Developer in Kolkata.`;
+  const description = `${project.shortDescription} Built by Joydip Ghosh, AI Full Stack Developer in Kolkata.`;
   const image = project.thumbnail || "/opengraph-image";
 
   return {
@@ -81,7 +80,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <Script
+      <script
         id={`project-json-ld-${project.slug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd) }}
@@ -108,7 +107,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <p className="case-study-kicker">{project.category} Project</p>
               <h1>{project.title}</h1>
               <p>
-                {project.shortDescription} Created by Joydip Ghosh, a full-stack developer based in Kolkata, India.
+                {project.shortDescription} Created by Joydip Ghosh, an AI Full Stack Developer based in Kolkata, India.
               </p>
             </div>
             <div className="project-detail-page__actions">
@@ -187,7 +186,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <aside className="project-detail-page__next" aria-label="Continue exploring">
             <div>
               <p className="case-study-kicker">Explore More</p>
-              <h2>Looking for a Full Stack Developer?</h2>
+              <h2>Looking for an AI Full Stack Developer?</h2>
               <p>Explore Joydip&apos;s skills, other projects, and contact options for freelance or full-time opportunities.</p>
             </div>
             <div className="project-detail-page__actions">

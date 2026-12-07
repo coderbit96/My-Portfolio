@@ -5,23 +5,25 @@ import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import AuroraBackground from "@/components/animations/AuroraBackground";
 import ScrollProgressBar from "@/components/animations/ScrollProgressBar";
 import { publicAssetUrl } from "@/lib/publicAssetUrl";
+import { siteConfig } from "@/data/site";
+import { serializeJsonLd } from "@/lib/structuredData";
 
 const resumeHref = publicAssetUrl("resume/Joydip-Ghosh-Resume.pdf");
 const resumePreviewHref = publicAssetUrl("resume/pdf");
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Joydip Ghosh Resume | Full Stack Developer"
+    absolute: "Joydip Ghosh Resume | AI Full Stack Developer"
   },
   description:
-    "Preview and download the resume of Joydip Ghosh, a Full Stack Developer based in Kolkata, India.",
+    "Preview and download the resume of Joydip Ghosh, an AI Full Stack Developer based in Kolkata, India.",
   alternates: {
     canonical: "/resume"
   },
   openGraph: {
-    title: "Joydip Ghosh Resume | Full Stack Developer",
+    title: "Joydip Ghosh Resume | AI Full Stack Developer",
     description:
-      "Preview the professional resume of Joydip Ghosh, Full Stack Developer in Kolkata.",
+      "Preview the professional resume of Joydip Ghosh, AI Full Stack Developer in Kolkata.",
     url: "/resume",
     siteName: "Joydip Ghosh Portfolio",
     locale: "en_IN",
@@ -32,21 +34,21 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Joydip Ghosh Full Stack Developer resume"
+        alt: "Joydip Ghosh AI Full Stack Developer resume"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joydip Ghosh Resume | Full Stack Developer",
+    title: "Joydip Ghosh Resume | AI Full Stack Developer",
     description:
-      "Preview the professional resume of Joydip Ghosh, Full Stack Developer in Kolkata.",
+      "Preview the professional resume of Joydip Ghosh, AI Full Stack Developer in Kolkata.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Joydip Ghosh Full Stack Developer resume"
+        alt: "Joydip Ghosh AI Full Stack Developer resume"
       }
     ]
   }
@@ -55,6 +57,28 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": `${siteConfig.url}/resume#page`,
+            url: `${siteConfig.url}/resume`,
+            name: "Joydip Ghosh Resume | AI Full Stack Developer",
+            description: "Professional resume of Joydip Ghosh, AI Full Stack Developer in Kolkata, India.",
+            about: { "@id": `${siteConfig.url}/#person` },
+            isPartOf: { "@id": `${siteConfig.url}/#website` },
+            inLanguage: "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+              { "@type": "ListItem", position: 2, name: "Resume", item: `${siteConfig.url}/resume` }
+            ]
+          }
+        ]
+      }) }} />
       <AuroraBackground />
       <ScrollProgressBar />
       <main className="resume-page relative z-10">
@@ -69,7 +93,7 @@ export default function ResumePage() {
               <p className="case-study-kicker">Resume / CV</p>
               <h1>Joydip Ghosh Resume</h1>
               <p>
-                Preview the current resume in your browser, or download the PDF
+                Preview Joydip Ghosh’s AI Full Stack Developer resume in your browser, or download the PDF
                 for offline review.
               </p>
             </div>

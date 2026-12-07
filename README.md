@@ -1,8 +1,10 @@
 # Joydip Ghosh | Dynamic Portfolio
 
-A responsive single-page portfolio for **Joydip Ghosh**, built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
+A responsive portfolio for **Joydip Ghosh, AI Full Stack Developer in Kolkata, India**, built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
 
-**Live portfolio:** [https://www.automade.in/](https://www.automade.in/)
+**Live portfolio:** [Joydip Ghosh — AI Full Stack Developer](https://joydip-ghosh.vercel.app/)
+
+**Official profiles:** [GitHub](https://github.com/coderbit96) · [LinkedIn](https://www.linkedin.com/in/joydip-ghosh-83073033a/) · [Instagram](https://www.instagram.com/joydip.88/) · [Facebook](https://www.facebook.com/joydip.ghosh.986227)
 
 The website always uses light mode, regardless of browser preferences or previously saved theme choices.
 
@@ -154,7 +156,7 @@ SEO metadata is included and should be kept in sync with the deployed domain:
 The current canonical and sitemap URL target the production domain:
 
 ```text
-https://www.automade.in/
+https://joydip-ghosh.vercel.app/
 ```
 
 When another domain is the public production URL, replace this URL in all files above.

@@ -16,7 +16,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who is Joydip Ghosh?",
     answer:
-      "Joydip Ghosh is a Full Stack Developer based in Kolkata, West Bengal, India. He builds AI-enabled web applications using React, Next.js, TypeScript, Node.js and MongoDB, covering both the frontend interface and the backend APIs that support it."
+      "Joydip Ghosh is an AI Full Stack Developer based in Kolkata, West Bengal, India. He builds AI-enabled web applications using React, Next.js, TypeScript, Node.js and MongoDB, covering both the frontend interface and the backend APIs that support it."
   },
   {
     question: "What technologies does Joydip Ghosh work with?",

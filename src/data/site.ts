@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "Joydip Ghosh Portfolio",
-  domain: "www.automade.in",
-  url: "https://www.automade.in",
-  title: "Joydip Ghosh | Full Stack Developer in Kolkata, India",
+  domain: "joydip-ghosh.vercel.app",
+  url: "https://joydip-ghosh.vercel.app",
+  title: "Joydip Ghosh | AI Full Stack Developer in Kolkata, India",
   description:
-    "Joydip Ghosh is a Full Stack Developer in Kolkata, India, specializing in AI-enabled web applications with React, Next.js, TypeScript, Node.js, and MongoDB.",
+    "Joydip Ghosh is an AI Full Stack Developer in Kolkata, India, specializing in AI-enabled web applications with React, Next.js, TypeScript, Node.js, and MongoDB.",
   author: "Joydip Ghosh",
   email: "joydip.work.mail@gmail.com",
   github: "https://github.com/coderbit96",

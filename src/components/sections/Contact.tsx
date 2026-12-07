@@ -11,6 +11,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 const ContactForm = dynamic(() => import("@/components/contact/ContactForm"), {
   loading: () => <div className="min-h-[26rem]" aria-hidden="true" />
 });
+const ContactWordSphere = dynamic(() => import("@/components/animations/ContactWordSphere"));
 import Reveal from "@/components/animations/Reveal";
 import { socials } from "@/data/socials";
 import { contactEmail, contactLocation } from "@/data/profile";
@@ -75,7 +76,7 @@ export default function Contact() {
           accent="Let’s build it."
           description="I’m open to job opportunities, collaborations, freelance projects, and technical conversations. Share a few details, and I’ll get back to you soon."
         />
-        <div className="mx-auto max-w-2xl">
+        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
           <Reveal amount={0.25} className="glass rounded-[8px] p-3 sm:p-4">
             <ContactForm />
 
@@ -114,6 +115,9 @@ export default function Contact() {
               })}
             </div>
           </Reveal>
+          <div className="min-w-0 lg:sticky lg:top-24">
+            <ContactWordSphere />
+          </div>
         </div>
       </div>
     </section>

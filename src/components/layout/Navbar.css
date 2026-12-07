@@ -1,0 +1,110 @@
+/* Keep the cursor highlight behind opaque labels and distinguish current section. */
+.site-navbar .motion-nav-pill { visibility: hidden; }
+
+.site-navbar .navbar-link,
+.mobile-navbar-panel .mobile-navbar-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--card);
+  box-shadow: 0 2px 5px rgba(45, 22, 69, 0.04);
+  font-weight: 600;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.site-navbar .navbar-link::before,
+.mobile-navbar-panel .mobile-navbar-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at var(--nav-light-x, 50%) var(--nav-light-y, 30%), #fce4ec, #ede0ff 70%);
+  opacity: 0;
+  filter: none;
+  transform: none;
+  transition: opacity 180ms ease;
+}
+
+.site-navbar .navbar-link::after,
+.mobile-navbar-panel .mobile-navbar-link::after { content: none; }
+
+.site-navbar .navbar-link .navbar-link-label,
+.mobile-navbar-panel .mobile-navbar-link .navbar-link-label {
+  position: relative;
+  z-index: 1;
+  color: var(--text-primary);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  visibility: visible;
+  text-shadow: none;
+}
+
+/* A persistent purple fill and coral marker identify the current section. */
+.site-navbar .navbar-link[aria-current="page"],
+.mobile-navbar-panel .mobile-navbar-link[aria-current="page"] {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.2);
+}
+
+.site-navbar .navbar-link[aria-current="page"] .navbar-link-label,
+.mobile-navbar-panel .mobile-navbar-link[aria-current="page"] .navbar-link-label {
+  color: var(--button-text);
+}
+
+.site-navbar .navbar-link[aria-current="page"]::before,
+.mobile-navbar-panel .mobile-navbar-link[aria-current="page"]::before {
+  background: radial-gradient(ellipse at var(--nav-light-x, 50%) var(--nav-light-y, 30%), #7c3aed, #6d28d9 75%);
+}
+
+.site-navbar .navbar-link[aria-current="page"]::after,
+.mobile-navbar-panel .mobile-navbar-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--yellow-accent);
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .site-navbar .navbar-link:hover,
+  .mobile-navbar-panel .mobile-navbar-link:hover {
+    border-color: var(--accent-purple);
+    box-shadow: 0 3px 9px rgba(109, 40, 217, 0.12);
+    transform: translateY(-1px);
+  }
+  .site-navbar .navbar-link:hover::before,
+  .mobile-navbar-panel .mobile-navbar-link:hover::before { opacity: 1; }
+}
+
+.site-navbar .navbar-link:focus-visible,
+.mobile-navbar-panel .mobile-navbar-link:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.site-navbar .navbar-link:focus-visible::before,
+.mobile-navbar-panel .mobile-navbar-link:focus-visible::before { opacity: 1; }
+.site-navbar .navbar-link:active,
+.mobile-navbar-panel .mobile-navbar-link:active { transform: translateY(1px); }
+.mobile-navbar-panel .mobile-navbar-link { min-height: 2.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar .navbar-link,
+  .mobile-navbar-panel .mobile-navbar-link,
+  .site-navbar .navbar-link::before,
+  .mobile-navbar-panel .mobile-navbar-link::before {
+    transition: none;
+    transform: none;
+  }
+}

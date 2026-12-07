@@ -155,7 +155,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.02em] text-white"
           >
             <span className="inline-block">Joydip Ghosh</span>{" "}
-            <GradientText className="inline-block">Full Stack Developer</GradientText>{" "}
+            <GradientText className="inline-block">AI Full Stack Developer</GradientText>{" "}
             <span className="hero-h1-line">in Kolkata, India</span>
           </motion.h1>
 
@@ -266,7 +266,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
               <div className="hero-photo-frame">
                 <Image
                   src="/images/joydip-ghosh-profile.jpeg"
-                  alt="Joydip Ghosh, Full Stack Developer in Kolkata, India"
+                  alt="Joydip Ghosh, AI Full Stack Developer in Kolkata, India"
                   width={520}
                   height={650}
                   priority

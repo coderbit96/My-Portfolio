@@ -7,8 +7,8 @@ import AppProviders from "@/providers/AppProviders";
 import GoogleTagManager from "@/components/seo/GoogleTagManager";
 import GoogleTagManagerNoScript from "@/components/seo/GoogleTagManagerNoScript";
 import { siteConfig } from "@/data/site";
-import { createFaqJsonLd, serializeJsonLd } from "@/lib/structuredData";
-import { faqs } from "@/data/faq";
+import { serializeJsonLd } from "@/lib/structuredData";
+import { identityStructuredData } from "@/lib/siteStructuredData";
 
 /*
  * Variable font: loading the wght axis as a range rather than fixed weights
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Joydip Ghosh — Full Stack Developer"
+        alt: "Joydip Ghosh — AI Full Stack Developer"
       },
       {
         // The original, crawlable hero portrait is included alongside the
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
         width: 900,
         height: 1600,
         type: "image/jpeg",
-        alt: "Joydip Ghosh, Full Stack Developer in Kolkata, India"
+        alt: "Joydip Ghosh, AI Full Stack Developer in Kolkata, India"
       }
     ]
   },
@@ -76,13 +76,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Joydip Ghosh — Full Stack Developer"
+        alt: "Joydip Ghosh — AI Full Stack Developer"
       },
       {
         url: "/images/joydip-ghosh-profile.jpeg",
         width: 900,
         height: 1600,
-        alt: "Joydip Ghosh, Full Stack Developer in Kolkata, India"
+        alt: "Joydip Ghosh, AI Full Stack Developer in Kolkata, India"
       }
     ]
   },
@@ -142,180 +142,6 @@ export const viewport: Viewport = {
   colorScheme: "light"
 };
 
-const profileImage = {
-  "@type": "ImageObject",
-  "@id": `${siteConfig.url}/#profile-image`,
-  url: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
-  contentUrl: `${siteConfig.url}/images/joydip-ghosh-profile.jpeg`,
-  name: "Joydip Ghosh — Full Stack Developer",
-  description: "Professional profile photo of Joydip Ghosh, a Full Stack Developer in Kolkata, India.",
-  caption: "Joydip Ghosh, Full Stack Developer in Kolkata, India.",
-  width: 900,
-  height: 1600,
-  encodingFormat: "image/jpeg",
-  representativeOfPage: true,
-  isPartOf: { "@id": `${siteConfig.url}/#profile` },
-  about: { "@id": `${siteConfig.url}/#person` },
-  creator: { "@id": `${siteConfig.url}/#person` },
-  copyrightHolder: { "@id": `${siteConfig.url}/#person` }
-};
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${siteConfig.url}/#person`,
-      name: siteConfig.author,
-      givenName: "Joydip",
-      familyName: "Ghosh",
-      alternateName: ["JoydipGhosh", "joydipghosh"],
-      url: siteConfig.url,
-      email: `mailto:${siteConfig.email}`,
-      image: { "@id": `${siteConfig.url}/#profile-image` },
-      description:
-        "Joydip Ghosh is a Full Stack Developer in Kolkata, India, specialising in AI-enabled web applications.",
-      disambiguatingDescription:
-        "Joydip Ghosh is a Kolkata-based AI Full Stack Developer, distinct from other people with the same name.",
-      jobTitle: "Full Stack Developer",
-      mainEntityOfPage: {
-        "@id": `${siteConfig.url}/#profile`
-      },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Kolkata",
-        addressRegion: "West Bengal",
-        addressCountry: "IN"
-      },
-      sameAs: siteConfig.socialProfiles,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "professional inquiries",
-        email: siteConfig.email,
-        availableLanguage: ["en", "bn", "hi"]
-      },
-      hasOccupation: {
-        "@type": "Occupation",
-        name: "Full Stack Developer",
-        occupationLocation: {
-          "@type": "City",
-          name: "Kolkata, India"
-        },
-        skills: "Next.js, React, TypeScript, Node.js, MongoDB, MERN stack, website development"
-      },
-      knowsLanguage: [
-        { "@type": "Language", name: "English", alternateName: "en" },
-        { "@type": "Language", name: "Bengali", alternateName: "bn" },
-        { "@type": "Language", name: "Hindi", alternateName: "hi" }
-      ],
-      nationality: { "@type": "Country", name: "India" },
-      seeks: {
-        "@type": "Demand",
-        name: "Freelance and full-time Full Stack Developer opportunities"
-      },
-      knowsAbout: [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "MERN stack",
-        "REST APIs",
-        "Tailwind CSS",
-        "WordPress",
-        "SEO",
-        "PHP",
-        "Laravel",
-        "Java",
-        "Python"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteConfig.url}/#website`,
-      name: siteConfig.name,
-      alternateName: ["JoydipGhosh", "joydipghosh"],
-      url: siteConfig.url,
-      description: siteConfig.description,
-      inLanguage: "en",
-      mainEntity: {
-        "@id": `${siteConfig.url}/#person`
-      },
-      publisher: {
-        "@id": `${siteConfig.url}/#person`
-      },
-      copyrightHolder: {
-        "@id": `${siteConfig.url}/#person`
-      }
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${siteConfig.url}/#profile`,
-      url: siteConfig.url,
-      name: "Joydip Ghosh | Full Stack Developer",
-      alternateName: ["JoydipGhosh", "joydipghosh"],
-      mainEntity: {
-        "@id": `${siteConfig.url}/#person`
-      },
-      isPartOf: {
-        "@id": `${siteConfig.url}/#website`
-      },
-      about: {
-        "@id": `${siteConfig.url}/#person`
-      },
-      primaryImageOfPage: {
-        "@id": `${siteConfig.url}/#profile-image`
-      }
-    },
-    createFaqJsonLd(faqs),
-    profileImage,
-    {
-      "@type": "ProfessionalService",
-      "@id": `${siteConfig.url}/#services`,
-      name: "Joydip Ghosh Web Development Services",
-      url: siteConfig.url,
-      provider: {
-        "@id": `${siteConfig.url}/#person`
-      },
-      areaServed: [
-        { "@type": "City", name: "Kolkata" },
-        { "@type": "Country", name: "India" }
-      ],
-      serviceType: [
-        "Full Stack Development",
-        "Website Development",
-        "Web Development",
-        "React and Next.js Development"
-      ],
-      image: { "@id": `${siteConfig.url}/#profile-image` },
-      email: siteConfig.email,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Kolkata",
-        addressRegion: "West Bengal",
-        addressCountry: "IN"
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Web Development Services",
-        itemListElement: [
-          "Full Stack Web Application Development",
-          "React and Next.js Frontend Development",
-          "Node.js and REST API Development",
-          "MERN Stack Development",
-          "Responsive Website Development",
-          "WordPress Development and SEO"
-        ].map((service) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: service }
-        }))
-      }
-    }
-  ]
-};
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
@@ -339,7 +165,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(identityStructuredData) }}
         />
         <AppProviders>{children}</AppProviders>
       </body>

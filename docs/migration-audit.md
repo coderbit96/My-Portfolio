@@ -185,7 +185,7 @@ These are public browser variables. Do not place private server secrets in them.
 - `index.html` includes title, description, keywords, author, robots, canonical URL, Open Graph metadata, Twitter card metadata, theme color, favicon, and `Person` JSON-LD.
 - `public/robots.txt` allows all crawlers and points to the sitemap.
 - `public/sitemap.xml` lists the current GitHub Pages URL.
-- SEO URLs should be updated to the production domain `automade.in` during migration if that is the intended canonical domain.
+- SEO URLs should be updated to the production domain `joydip-ghosh.vercel.app` during migration if that is the intended canonical domain.
 
 ## Existing Analytics and Tracking
 
@@ -231,7 +231,7 @@ These are public browser variables. Do not place private server secrets in them.
 ## Features That Appear Unused or Broken
 
 - The repository has no commits yet, so the initial migration branch preserves a staged working tree rather than a committed baseline.
-- Current SEO canonical/sitemap URLs point to GitHub Pages, not `automade.in`.
+- Current SEO canonical/sitemap URLs point to GitHub Pages, not `joydip-ghosh.vercel.app`.
 - Download filenames use `Reasult` instead of `Result`; this is intentional in current code and must not be renamed without updating references.
 - No analytics/tracking integration is present.
 - EmailJS is disabled until public environment variables are configured.

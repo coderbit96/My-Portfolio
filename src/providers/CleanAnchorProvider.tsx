@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * The section links are real anchors (`href="#skills"`, `href="/#skills"`)
  * because that is what crawlers, "open in new tab" and no-JS visitors need.
  * The cost is that a normal click makes the browser append the fragment, so
- * the URL turns into `automade.in/#home` and then keeps whichever section
+ * the URL turns into `joydip-ghosh.vercel.app/#home` and then keeps whichever section
  * was clicked last.
  *
  * This listener scrolls to the target itself and leaves the visible URL as

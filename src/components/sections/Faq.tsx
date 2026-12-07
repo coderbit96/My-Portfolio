@@ -15,7 +15,7 @@ export default function Faq() {
         eyebrow="FAQ"
         title="Frequently Asked"
         accent="Questions"
-        description="This section answers common questions about hiring Joydip Ghosh as a Full Stack Developer, the technologies he works with, and the projects he takes on."
+        description="This section answers common questions about hiring Joydip Ghosh as an AI Full Stack Developer, the technologies he works with, and the projects he takes on."
       />
 
       <Reveal amount={0.2} className="faq-list">

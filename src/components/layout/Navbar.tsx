@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
+import "./Navbar.css";
 import { FaBars, FaDownload, FaTimes } from "react-icons/fa";
 import InstallAppButton from "@/components/pwa/InstallAppButton";
 import ButtonSweepText from "@/components/ui/ButtonSweepText";
@@ -11,6 +13,19 @@ import { publicAssetUrl } from "@/lib/publicAssetUrl";
 import { useScrollSpy } from "@/providers/ScrollSpyProvider";
 
 const resumeHref = publicAssetUrl("resume/Joydip-Ghosh-Resume.pdf");
+
+function moveNavHighlight(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== "mouse") return;
+  const link = event.currentTarget;
+  const bounds = link.getBoundingClientRect();
+  link.style.setProperty("--nav-light-x", `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+  link.style.setProperty("--nav-light-y", `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+}
+
+function resetNavHighlight(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.removeProperty("--nav-light-x");
+  event.currentTarget.style.removeProperty("--nav-light-y");
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -92,8 +107,10 @@ export default function Navbar() {
                 aria-current={isActive ? "page" : undefined}
                 className={`navbar-link ${isActive ? "navbar-link--active" : ""}`}
                 data-motion-nav-link
+                onPointerMove={moveNavHighlight}
+                onPointerLeave={resetNavHighlight}
               >
-                {item.label}
+                <span className="navbar-link-label">{item.label}</span>
               </a>
             );
           })}
@@ -154,8 +171,10 @@ export default function Navbar() {
                     onClick={closeMobileMenu}
                     aria-current={isActive ? "page" : undefined}
                     className={`mobile-navbar-link ${isActive ? "mobile-navbar-link--active" : ""}`}
+                    onPointerMove={moveNavHighlight}
+                    onPointerLeave={resetNavHighlight}
                   >
-                    {item.label}
+                    <span className="navbar-link-label">{item.label}</span>
                   </a>
                 );
               })}

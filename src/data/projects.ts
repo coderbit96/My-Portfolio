@@ -205,7 +205,7 @@ export const projects: Project[] = [
     category: "Other",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js", "Vanta.js", "Lenis"],
     features: ["Motion-led sections", "Reusable portfolio sections", "Frontend-only contact flow"],
-    liveUrl: "https://dynamic-portfolio-liard.vercel.app",
+    liveUrl: "https://joydip-ghosh.vercel.app",
     githubUrl: "https://github.com/coderbit96/Dynamic-Portfolio",
     featured: true,
     year: "2026",

@@ -16,7 +16,7 @@ export function createProjectListJsonLd(items: Project[]) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${siteConfig.url}/#projects-list`,
-    name: "Full Stack Development Projects by Joydip Ghosh",
+    name: "AI and Full Stack Development Projects by Joydip Ghosh",
     description:
       "Web development projects built with React, Next.js, TypeScript and the MERN stack.",
     numberOfItems: items.length,
@@ -38,6 +38,17 @@ export function createProjectJsonLd(project: Project) {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${projectUrl}#page`,
+        url: projectUrl,
+        name: `${project.title} Project | Joydip Ghosh`,
+        description: project.shortDescription,
+        inLanguage: "en",
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        author: { "@id": `${siteConfig.url}/#person` },
+        mainEntity: { "@id": `${projectUrl}#project` }
+      },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -68,8 +79,8 @@ export function createProjectJsonLd(project: Project) {
 }
 
 /**
- * FAQPage schema. Mirrors the visible FAQ section — Google only grants the
- * rich result when the same question/answer text is rendered on the page.
+ * FAQPage schema mirrors the visible FAQ section. Markup does not guarantee
+ * a rich result; portfolio sites are not generally eligible for FAQ rich results.
  */
 export function createFaqJsonLd(items: FaqItem[]) {
   return {
