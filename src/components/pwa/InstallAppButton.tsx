@@ -18,13 +18,14 @@ function isAndroidMobileDevice() {
   return /Android/i.test(navigator.userAgent);
 }
 
-export default function InstallAppButton() {
+export default function InstallAppButton({ menuOpen }: { menuOpen: boolean }) {
   const deferredPrompt = useRef<BeforeInstallPromptEvent | null>(null);
   const [canInstall, setCanInstall] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isAppleMobile, setIsAppleMobile] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [promptOpen, setPromptOpen] = useState(false);
 
   useEffect(() => {
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -73,6 +74,7 @@ export default function InstallAppButton() {
       return;
     }
 
+    setPromptOpen(true);
     setShowInstructions(true);
   };
 
@@ -81,8 +83,27 @@ export default function InstallAppButton() {
     setDismissed(true);
   };
 
-  if (dismissed || (!isMobile && !canInstall)) {
+  const openInstructions = () => {
+    setPromptOpen(true);
+    setShowInstructions(true);
+  };
+
+  if (dismissed || !canInstall || !isMobile || !menuOpen) {
     return null;
+  }
+
+  if (!promptOpen) {
+    return (
+      <button
+        type="button"
+        className="pwa-install-launcher-compact"
+        onClick={isAppleMobile ? openInstructions : installApp}
+        aria-label={isAppleMobile ? "Show app install instructions" : "Install this app"}
+      >
+        <FaDownload aria-hidden="true" />
+        <span>Install app</span>
+      </button>
+    );
   }
 
   return (

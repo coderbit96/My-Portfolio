@@ -71,7 +71,7 @@ export default function CinematicScroll({
         }
       })
         .to(heroCopy, {
-          opacity: 0,
+          // Keep visible copy and controls readable throughout the scroll.
           y: -56,
           ease: "none"
         }, 0)
@@ -88,10 +88,8 @@ export default function CinematicScroll({
 
       if (nextSection) {
         gsap.fromTo(nextSection, {
-          y: 80,
           opacity: 0.82
         }, {
-          y: 0,
           opacity: 1,
           ease: "none",
           scrollTrigger: {

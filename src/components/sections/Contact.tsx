@@ -77,10 +77,10 @@ export default function Contact() {
           description="I’m open to job opportunities, collaborations, freelance projects, and technical conversations. Share a few details, and I’ll get back to you soon."
         />
         <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
-          <Reveal amount={0.25} className="glass rounded-[8px] p-3 sm:p-4">
+          <Reveal amount={0.25} className="contact-form-panel glass rounded-[8px] p-3 sm:p-4">
             <ContactForm />
 
-            <div className="contact-details mt-6 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
+            <div className="contact-details mt-6 grid gap-3 border-t border-white/10 pt-5">
               {contactDetails.map((detail) => {
                 const Icon = detail.icon;
                 const content = (
@@ -115,7 +115,7 @@ export default function Contact() {
               })}
             </div>
           </Reveal>
-          <div className="min-w-0 lg:sticky lg:top-24">
+          <div className="contact-animation-column min-w-0 lg:sticky lg:top-24">
             <ContactWordSphere />
           </div>
         </div>

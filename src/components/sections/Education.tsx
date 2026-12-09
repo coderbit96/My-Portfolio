@@ -19,6 +19,7 @@ import useDesktopMotion from "@/hooks/useDesktopMotion";
 import useReducedMotion from "@/hooks/useReducedMotion";
 
 const fadeUp = revealItem();
+const fadeIn = revealItem("fade");
 
 interface EducationCardProps {
   item: EducationItem;
@@ -181,7 +182,7 @@ export default function Education() {
 
         <Reveal stagger amount={0.18} className="education-grid mt-10">
           {education.map((item) => (
-            <motion.div key={item.degree} variants={fadeUp} data-motion-education-card>
+            <motion.div key={item.degree} variants={fadeIn} data-motion-education-card>
               <EducationCard
                 item={item}
                 shouldReduceMotion={shouldReduceMotion}

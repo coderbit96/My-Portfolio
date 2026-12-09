@@ -1,4 +1,5 @@
 import Reveal from "@/components/animations/Reveal";
+import FaqAccordion from "@/components/sections/FaqAccordion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { faqs } from "@/data/faq";
 
@@ -19,17 +20,7 @@ export default function Faq() {
       />
 
       <Reveal amount={0.2} className="faq-list">
-        {faqs.map((faq) => (
-          <details key={faq.question} className="faq-item" name="portfolio-faq">
-            <summary className="faq-item__question" data-cursor="link">
-              <span>{faq.question}</span>
-              <i className="faq-item__marker" aria-hidden="true" />
-            </summary>
-            <div className="faq-item__answer">
-              <p>{faq.answer}</p>
-            </div>
-          </details>
-        ))}
+        <FaqAccordion items={faqs} />
       </Reveal>
     </div>
   );

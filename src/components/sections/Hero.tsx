@@ -143,7 +143,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.08 } } }}
           initial={shouldReduceMotion ? false : "hidden"}
           animate="visible"
-          className="relative z-10 min-w-0 max-w-3xl"
+          className="hero-copy relative z-10 min-w-0 max-w-3xl"
         >
           <motion.div variants={fadeUp}>
             <AnimatedRole shouldReduceMotion={shouldReduceMotion} />
@@ -155,7 +155,7 @@ export default function Hero({ nextSectionRef }: HeroProps) {
             className="mt-7 max-w-4xl font-display text-[clamp(2.3rem,5.25vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.02em] text-white"
           >
             <span className="inline-block">Joydip Ghosh</span>{" "}
-            <GradientText className="inline-block">AI Full Stack Developer</GradientText>{" "}
+            <GradientText className="hero-role-heading">AI Full Stack Developer</GradientText>{" "}
             <span className="hero-h1-line">in Kolkata, India</span>
           </motion.h1>
 
@@ -207,11 +207,15 @@ export default function Hero({ nextSectionRef }: HeroProps) {
                     target={item.href.startsWith("mailto:") ? undefined : "_blank"}
                     rel={item.href.startsWith("mailto:") ? undefined : "me noreferrer"}
                     className="hero-social-link"
+                    data-social={item.label.toLowerCase()}
                     aria-label={item.label}
                     data-cursor="link"
                   >
-                    <Icon aria-hidden="true" />
-                    {item.label}
+                    <span className="hero-social-link__content" aria-hidden="true">
+                      <Icon />
+                      <span>{item.label}</span>
+                    </span>
+                    <Icon className="hero-social-link__reveal" aria-hidden="true" />
                   </a>
                 );
               })}

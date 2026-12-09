@@ -143,7 +143,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <InstallAppButton />
+      <InstallAppButton menuOpen={open} />
 
       <AnimatePresence>
         {open ? (
