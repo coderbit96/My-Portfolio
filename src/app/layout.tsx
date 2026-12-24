@@ -10,6 +10,21 @@ import { siteConfig } from "@/data/site";
 import { serializeJsonLd } from "@/lib/structuredData";
 import { identityStructuredData } from "@/lib/siteStructuredData";
 
+const themeBootstrap = `(() => {
+  const key = "joydip-portfolio-theme";
+  const root = document.documentElement;
+  let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "dark" || saved === "light") theme = saved;
+  } catch {
+    // Keep the system preference when browser storage is unavailable.
+  }
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0A0910" : "#FAF7FF");
+})();`;
+
 /*
  * Variable font: loading the wght axis as a range rather than fixed weights
  * ships one file for every weight the site uses. The wdth axis comes with
@@ -139,13 +154,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: siteConfig.themeColor,
-  colorScheme: "light"
+  colorScheme: "light dark"
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         {/* Open Graph profile fields give social crawlers the same stable
             identity signals as the Person schema. */}
         <meta property="profile:first_name" content="Joydip" />

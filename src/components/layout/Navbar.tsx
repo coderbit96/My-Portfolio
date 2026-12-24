@@ -5,7 +5,7 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import "./Navbar.css";
-import { FaBars, FaDownload, FaTimes } from "react-icons/fa";
+import { FaBars, FaDownload, FaMoon, FaSun, FaTimes } from "react-icons/fa";
 import InstallAppButton from "@/components/pwa/InstallAppButton";
 import ButtonSweepText from "@/components/ui/ButtonSweepText";
 import { navbarItems } from "@/data/navigation";
@@ -13,6 +13,43 @@ import { publicAssetUrl } from "@/lib/publicAssetUrl";
 import { useScrollSpy } from "@/providers/ScrollSpyProvider";
 
 const resumeHref = publicAssetUrl("resume/Joydip-Ghosh-Resume.pdf");
+const THEME_STORAGE_KEY = "joydip-portfolio-theme";
+type ColorTheme = "light" | "dark";
+
+function getSavedTheme(): ColorTheme | null {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === "dark" || saved === "light" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(theme: ColorTheme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
+    "content",
+    theme === "dark" ? "#0A0910" : "#FAF7FF"
+  );
+}
+
+function ThemeToggleButton({ theme, onToggle }: { theme: ColorTheme; onToggle: () => void }) {
+  const nextTheme = theme === "dark" ? "light" : "dark";
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle-button"
+      onClick={onToggle}
+      aria-label={`Switch to ${nextTheme} mode`}
+      aria-pressed={theme === "dark"}
+      title={`Switch to ${nextTheme} mode`}
+    >
+      {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+    </button>
+  );
+}
 
 function moveNavHighlight(event: PointerEvent<HTMLAnchorElement>) {
   if (event.pointerType !== "mouse") return;
@@ -30,6 +67,7 @@ function resetNavHighlight(event: PointerEvent<HTMLAnchorElement>) {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<ColorTheme>("light");
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const { activeHref } = useScrollSpy();
@@ -41,6 +79,30 @@ export default function Navbar() {
     };
     desktopNavigation.addEventListener("change", closeOnDesktop);
     return () => desktopNavigation.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
+    const syncTheme = () => {
+      const nextTheme = getSavedTheme() ?? (systemPreference.matches ? "dark" : "light");
+      applyTheme(nextTheme);
+      setTheme(nextTheme);
+    };
+    const onSystemPreferenceChange = () => {
+      if (!getSavedTheme()) syncTheme();
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === THEME_STORAGE_KEY || event.key === null) syncTheme();
+    };
+
+    syncTheme();
+    systemPreference.addEventListener("change", onSystemPreferenceChange);
+    window.addEventListener("storage", onStorage);
+
+    return () => {
+      systemPreference.removeEventListener("change", onSystemPreferenceChange);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   useEffect(() => {
@@ -73,6 +135,17 @@ export default function Navbar() {
   }, [open]);
 
   const closeMobileMenu = () => setOpen(false);
+  const toggleTheme = () => {
+    const nextTheme: ColorTheme = theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    setTheme(nextTheme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // The active session still changes theme when browser storage is blocked.
+    }
+  };
+
   return (
     <motion.header
       initial={{ y: -16, opacity: 0 }}
@@ -117,6 +190,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 xl:flex">
+          <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
           <a
             href={resumeHref}
             download="Joydip-Ghosh-Resume.pdf"
@@ -130,17 +204,20 @@ export default function Navbar() {
           </a>
         </div>
 
-        <button
-          ref={toggleButtonRef}
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="navbar-menu-button grid h-11 w-11 shrink-0 place-items-center rounded-[10px] xl:hidden"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
-        </button>
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
+          <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
+          <button
+            ref={toggleButtonRef}
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="navbar-menu-button grid h-11 w-11 shrink-0 place-items-center rounded-[10px]"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+          </button>
+        </div>
       </nav>
 
       <InstallAppButton menuOpen={open} />

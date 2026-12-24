@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Purple and red on light surfaces, with separate readable text and button pairs. */
+/* Theme tokens keep light and dark surfaces readable with the same components. */
 :root {
-  color-scheme: only light;
+  color-scheme: light;
   --font-display: var(--font-bricolage);
 }
 
@@ -15,7 +15,7 @@
  * later steps.
  */
 :root {
-  color-scheme: only light;
+  color-scheme: light;
 
   --background: #FAF7FF;
   --section: #F1EBF7;
@@ -78,6 +78,41 @@
   --blue: var(--brand-blue);
   --blue-light: var(--accent-cyan);
   --yellow: var(--yellow-accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0A0910;
+  --section: #100E19;
+  --card: #171522;
+  --card-elevated: #1D1929;
+  --border: #3B334A;
+
+  --text-primary: #F7F2FF;
+  --text-secondary: #C9BED8;
+  --text-muted: #9A8EAA;
+
+  --yellow-accent: #FB7185;
+  --yellow-ink: #160D26;
+  --accent-text: #FDA4AF;
+  --button-background: #E11D48;
+  --button-text: #FFFFFF;
+  --ambient-accent: #A78BFA;
+  --ambient-rgb: 167, 139, 250;
+  --accent-rgb: 167, 139, 250;
+
+  --brand-blue: #60A5FA;
+  --accent-cyan: #67E8F9;
+  --accent-purple: #7C3AED;
+  --success: #34D399;
+  --brand-gradient: #A78BFA;
+  --success-text: #6EE7B7;
+  --error-text: #FDA4AF;
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.38);
+  --shadow-focus: 0 0 0 3px var(--accent-text);
 }
 
 
@@ -5630,4 +5665,77 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-social-links .hero-social-link::before { transition: none; }
+}
+
+/* Dark-theme atmosphere and animation contrast. */
+:root[data-theme="dark"] .cosmic-aurora {
+  opacity: 0.14;
+}
+
+:root[data-theme="dark"] .hero-birds-canvas {
+  opacity: 0.46;
+  filter: saturate(1.22) brightness(1.12);
+}
+
+:root[data-theme="dark"] .skills-webgl-background,
+:root[data-theme="dark"] .experience-webgl-background {
+  opacity: 0.88;
+  filter: saturate(1.28) brightness(1.15) contrast(1.04);
+}
+
+:root[data-theme="dark"] .education-webgl-background {
+  opacity: 0.84;
+  filter: saturate(1.35) brightness(1.14) contrast(1.05);
+}
+
+:root[data-theme="dark"] .experience-v2::before {
+  background: linear-gradient(
+    112deg,
+    transparent 37%,
+    rgba(167, 139, 250, 0.2) 48%,
+    rgba(103, 232, 249, 0.13) 53%,
+    transparent 66%
+  );
+  opacity: 0.72;
+}
+
+:root[data-theme="dark"] .contact-form-panel.glass {
+  border-color: rgba(167, 139, 250, 0.48) !important;
+}
+
+:root[data-theme="dark"] .contact-form-panel::after {
+  background: conic-gradient(
+    from var(--contact-border-angle, 0deg),
+    transparent 0deg 285deg,
+    #7c3aed 300deg,
+    #22d3ee 318deg,
+    #fb7185 330deg,
+    #a78bfa 342deg,
+    #7c3aed 354deg,
+    transparent 360deg
+  );
+}
+
+:root[data-theme="dark"] .skills-sound-toggle,
+:root[data-theme="dark"] .project-category-tab,
+:root[data-theme="dark"] .case-study-back-link {
+  border-color: var(--border);
+  background: rgba(29, 25, 41, 0.88);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-soft);
+}
+
+:root[data-theme="dark"] .mobile-navbar-panel {
+  border: 1px solid var(--border);
+  background: rgba(16, 14, 25, 0.97);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+}
+
+:root[data-theme="dark"] .portfolio-assistant__panel {
+  border-color: var(--border);
+  background: var(--card-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
 }

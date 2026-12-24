@@ -99,11 +99,65 @@
 .mobile-navbar-panel .mobile-navbar-link:active { transform: translateY(1px); }
 .mobile-navbar-panel .mobile-navbar-link { min-height: 2.75rem; }
 
+.theme-toggle-button {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+  color: var(--accent-purple);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle-button:hover {
+  border-color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.theme-toggle-button svg {
+  transition: transform 220ms ease;
+}
+
+.theme-toggle-button:hover svg {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+:root[data-theme="dark"] .theme-toggle-button {
+  color: #FBBF24;
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.16);
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-link::before,
+:root[data-theme="dark"] .mobile-navbar-panel .mobile-navbar-link::before {
+  background: radial-gradient(
+    ellipse at var(--nav-light-x, 50%) var(--nav-light-y, 30%),
+    rgba(167, 139, 250, 0.3),
+    rgba(251, 113, 133, 0.16) 70%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-navbar .navbar-link,
   .mobile-navbar-panel .mobile-navbar-link,
   .site-navbar .navbar-link::before,
   .mobile-navbar-panel .mobile-navbar-link::before {
+    transition: none;
+    transform: none;
+  }
+
+  .theme-toggle-button,
+  .theme-toggle-button svg {
     transition: none;
     transform: none;
   }
