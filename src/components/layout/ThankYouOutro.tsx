@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import OutroLeafPile from "@/components/animations/OutroLeafPile";
+import WorldClockBoard from "@/components/layout/WorldClockBoard";
 import "./ThankYouOutro.css";
+import "./WorldClockBoard.css";
 
 /**
  * Place this as the next sibling right after <Footer />. Scrolling past the
- * footer reveals a black screen that rises to cover the viewport, with the
- * closing message fading in on top of it.
+ * footer reveals a closing screen that rises to cover the viewport, with the
+ * world clocks and closing message fading in on top of it.
  */
 export default function ThankYouOutro() {
   const spacerRef = useRef<HTMLDivElement>(null);
@@ -73,6 +75,7 @@ export default function ThankYouOutro() {
       <div ref={spacerRef} className="ty-spacer" aria-hidden="true" />
       <div ref={rootRef} className="ty-root" data-state="off">
         <div className="ty-panel">
+          <WorldClockBoard />
           <div className="ty-type">
             <span className="ty-line">
               <span>Thank you</span>

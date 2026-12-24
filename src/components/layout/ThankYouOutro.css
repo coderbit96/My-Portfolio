@@ -29,8 +29,9 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 0 clamp(1.5rem, 6vw, 6rem);
+  padding-top: clamp(0.75rem, 1.8svh, 1.5rem);
   border-top: 1px solid rgba(var(--accent-rgb), 0.45);
   background: var(--ty-bg);
   will-change: transform;
@@ -42,7 +43,8 @@
 }
 .ty-type {
   position: relative;
-  top: calc(-1 * min(8svh, 6rem));
+  top: 0;
+  margin-top: clamp(0.65rem, 1.8svh, 1.5rem);
   z-index: 1;
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
@@ -142,6 +144,7 @@
   }
 }
 @media (max-width: 640px) {
+  .ty-panel { padding-inline: clamp(0.5rem, 3vw, 1.25rem); }
   .ty-type {
     font-size: clamp(2rem, 13.5vw, 3.25rem);
   }
@@ -157,6 +160,6 @@
 }
 
 @media (max-height: 479px) {
-  .ty-type { font-size: min(9vw, 16svh); }
+  .ty-type { font-size: min(9vw, 12svh); }
   .ty-line.ty-2 { padding-left: 12%; }
 }

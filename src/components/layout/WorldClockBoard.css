@@ -1,0 +1,124 @@
+.ty-clocks {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: min(100%, 1500px);
+  margin: 0 auto;
+}
+
+.ty-clocks-title {
+  margin: 0 0 clamp(0.45rem, 1.2svh, 0.9rem);
+  text-align: center;
+  font-size: clamp(0.72rem, 1.15vw, 1rem);
+  font-weight: 900;
+  letter-spacing: clamp(0.16rem, 0.35vw, 0.32rem);
+  background: linear-gradient(90deg, #ffd166, #ff4d6d, #a77bff, #4cc9f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ty-clocks-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.35rem, 0.8vw, 0.8rem);
+}
+
+.ty-clock-card {
+  min-width: 0;
+  padding: clamp(0.4rem, 0.7vw, 0.7rem) 0.35rem clamp(0.45rem, 0.8vw, 0.8rem);
+  border: 1.5px solid var(--clock-color);
+  border-radius: clamp(0.75rem, 1.2vw, 1.25rem);
+  background: transparent;
+  box-shadow: 0 0 18px -8px var(--clock-color);
+  text-align: center;
+  animation: ty-clock-pulse 4s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.ty-clock-card:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.ty-clock-name {
+  min-height: 2.2em;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: clamp(0.52rem, 0.75vw, 0.78rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ty-clock-city {
+  margin: 0.25rem 0 0.15rem;
+  color: var(--clock-color);
+  font-size: clamp(0.46rem, 0.62vw, 0.65rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.ty-clock-card svg {
+  display: block;
+  width: clamp(4.5rem, 11svh, 8.75rem);
+  height: auto;
+  margin: 0 auto 0.35rem;
+  overflow: visible;
+  filter: drop-shadow(0 0 7px var(--clock-color));
+}
+
+.ty-clock-time {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem;
+  max-width: 100%;
+  padding: 0.22rem clamp(0.35rem, 0.65vw, 0.65rem);
+  border: 1px solid var(--clock-color);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: 0 0 14px -4px currentColor;
+  color: var(--clock-color);
+  font: 700 clamp(0.53rem, 0.88vw, 1rem) "Consolas", "Courier New", monospace;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ty-clock-time small {
+  font: 800 0.56em "Segoe UI", Arial, sans-serif;
+}
+
+@keyframes ty-clock-pulse {
+  50% { box-shadow: 0 0 28px -5px var(--clock-color); }
+}
+
+@media (max-width: 1000px) {
+  .ty-clocks { width: min(100%, 760px); }
+  .ty-clocks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ty-clock-card { padding-inline: 0.45rem; }
+  .ty-clock-name { font-size: clamp(0.62rem, 1.5vw, 0.8rem); }
+  .ty-clock-city { font-size: clamp(0.55rem, 1.2vw, 0.68rem); }
+  .ty-clock-card svg { width: clamp(3.5rem, 8svh, 6.25rem); }
+  .ty-clock-time { font-size: clamp(0.62rem, 1.5vw, 0.85rem); }
+}
+
+@media (max-width: 640px) {
+  .ty-clocks-title { margin-bottom: 0.35rem; font-size: 0.68rem; }
+  .ty-clocks-grid { gap: 0.35rem; }
+  .ty-clock-card { padding: 0.35rem 0.2rem 0.4rem; border-radius: 0.75rem; }
+  .ty-clock-name { min-height: 2.3em; font-size: clamp(0.5rem, 2.15vw, 0.68rem); }
+  .ty-clock-city { margin: 0.18rem 0 0.1rem; font-size: clamp(0.46rem, 1.9vw, 0.6rem); }
+  .ty-clock-card svg { width: clamp(3.1rem, 9svh, 4.4rem); margin-bottom: 0.2rem; }
+  .ty-clock-time { gap: 0.12rem; padding: 0.18rem 0.28rem; font-size: clamp(0.48rem, 2.15vw, 0.68rem); }
+}
+
+@media (max-height: 520px) {
+  .ty-clocks-title { margin-bottom: 0.25rem; }
+  .ty-clock-card { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  .ty-clock-card svg { width: clamp(3.25rem, 13svh, 5.3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-clock-card { animation: none; transition: none; }
+}
