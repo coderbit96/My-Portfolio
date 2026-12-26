@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/data/site";
 import { homeStructuredData } from "@/lib/siteStructuredData";
 import { serializeJsonLd } from "@/lib/structuredData";
 import PortfolioPage from "@/components/layout/PortfolioPage";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     absolute: "Joydip Ghosh | AI Full Stack Developer in Kolkata, India"
   },
   description:
-    "Joydip Ghosh (joydipghosh) is an AI Full Stack Developer in Kolkata, India, building AI-enabled web applications with React, Next.js, TypeScript, Node.js and MongoDB.",
+    "Explore projects, technical case studies and the resume of Joydip Ghosh, an AI Full Stack Developer in Kolkata, India, working with React, Next.js and Node.js.",
   alternates: {
     canonical: "/"
   },
@@ -17,9 +18,12 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Joydip Ghosh, an AI Full Stack Developer in Kolkata building AI web applications with React, Next.js, TypeScript and MongoDB.",
     url: "/",
-    siteName: "Joydip Ghosh Portfolio",
+    siteName: siteConfig.author,
     locale: "en_IN",
     type: "profile",
+    firstName: "Joydip",
+    lastName: "Ghosh",
+    username: "joydipghosh",
     images: [
       {
         url: "/opengraph-image",

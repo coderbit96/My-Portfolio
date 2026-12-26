@@ -12,7 +12,8 @@ export async function GET() {
     headers: {
       "Cache-Control": "public, max-age=3600, must-revalidate",
       "Content-Disposition": `inline; filename="${resumeFileName}"`,
-      "Content-Type": "application/pdf"
+      "Content-Type": "application/pdf",
+      "X-Robots-Tag": "noindex, follow"
     }
   });
 }

@@ -97,8 +97,8 @@ export const portfolioStructuredData = {
     {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
-      name: siteConfig.name,
-      alternateName: ["JoydipGhosh", "joydipghosh"],
+      name: siteConfig.author,
+      alternateName: [siteConfig.name, siteConfig.domain],
       url: siteConfig.url,
       description: siteConfig.description,
       inLanguage: "en",

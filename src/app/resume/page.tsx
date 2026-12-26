@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Preview the professional resume of Joydip Ghosh, AI Full Stack Developer in Kolkata.",
     url: "/resume",
-    siteName: "Joydip Ghosh Portfolio",
+    siteName: siteConfig.author,
     locale: "en_IN",
     type: "profile",
     images: [

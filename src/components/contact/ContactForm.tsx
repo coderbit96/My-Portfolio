@@ -142,7 +142,7 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <MagneticButton magnetic type="submit" disabled={isSubmitting} className="!min-h-10 !w-40 !gap-0 !bg-cyanGlow/15 !px-4 !py-2 sm:!px-4">
+        <MagneticButton magnetic type="submit" disabled={!mounted || isSubmitting} className="!min-h-10 !w-40 !gap-0 !bg-cyanGlow/15 !px-4 !py-2 sm:!px-4">
           {isSubmitting ? "Sending" : "Send message"}
         </MagneticButton>
         {status.message ? (

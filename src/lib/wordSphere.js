@@ -1,19 +1,18 @@
 // Adapted from the supplied Word Sphere; scoped to the contact panel.
 export function mountWordSphere(stage, cv) {
 var DEFAULT=["INTERNET","DATA","THE","automation","apps","cyber","Web","Knowledge","Startups","USA","NETWORK","CLOUD","tEcH","sOfTwArE","finAnCe","sEo","mObIlE","Security","privacy","Gadgets","Blogging","code","digital","al"];
-var theme=getComputedStyle(stage);
+var theme=window.getComputedStyle(stage);
 function themeColor(name,fallback){return theme.getPropertyValue(name).trim()||fallback;}
 var COLORS=[themeColor("--accent-purple","#6D28D9"),themeColor("--ambient-accent","#7C3AED"),themeColor("--text-primary","#2D1645"),themeColor("--text-secondary","#665575"),themeColor("--accent-text","#B91C3B")];
 var ctx=cv.getContext("2d", { alpha: true });
 if (!ctx) return { destroy() {}, setPaused(value) { void value; } };
 var frameId=0, paused=false, inView=false, previousTime=0;
-var events=new AbortController();
+var events=new window.AbortController();
 var W=0,H=0,R=0,DPR=Math.min(window.devicePixelRatio||1,2);
 var items=[];
 var rotX=0.25,rotY=0,velX=0,velY=0.006,dragging=false,lx=0,ly=0;
 var hover=false,mx=0,my=0,MAXV=0.018,IDLEV=0.006;
 
-function scramble(w){var o="",f=Math.random()<0.5;for(var i=0;i<w.length;i++){o+=(i%2===(f?0:1))?w[i].toUpperCase():w[i].toLowerCase();}return o;}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 
 function build(words){
@@ -32,7 +31,7 @@ function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
   R=Math.min(W,H)*0.34;
 }
-var sizeObserver=new ResizeObserver(function(){resize();draw();});
+var sizeObserver=new window.ResizeObserver(function(){resize();draw();});
 sizeObserver.observe(stage);
 
 function draw(step=0){
@@ -83,11 +82,11 @@ stage.addEventListener("pointerup",up,{signal:events.signal});stage.addEventList
 
 function frame(time){
   var step=previousTime?Math.min((time-previousTime)/16.667,2):1;
-  previousTime=time;draw(step);frameId=requestAnimationFrame(frame);
+  previousTime=time;draw(step);frameId=window.requestAnimationFrame(frame);
 }
 function sync(){
-  cancelAnimationFrame(frameId);previousTime=0;
-  if(!paused && inView && !document.hidden)frameId=requestAnimationFrame(frame);
+  window.cancelAnimationFrame(frameId);previousTime=0;
+  if(!paused && inView && !document.hidden)frameId=window.requestAnimationFrame(frame);
 }
 var visibilityObserver=new IntersectionObserver(function(entries){inView=entries[0].isIntersecting;sync();});
 visibilityObserver.observe(stage);
@@ -95,6 +94,6 @@ document.addEventListener("visibilitychange",sync,{signal:events.signal});
 resize();build(DEFAULT);draw();
 return {
   setPaused(value){paused=value;sync();},
-  destroy(){cancelAnimationFrame(frameId);events.abort();sizeObserver.disconnect();visibilityObserver.disconnect();stage.classList.remove("contact-word-sphere--dragging");}
+  destroy(){window.cancelAnimationFrame(frameId);events.abort();sizeObserver.disconnect();visibilityObserver.disconnect();stage.classList.remove("contact-word-sphere--dragging");}
 };
 }

@@ -33,7 +33,12 @@ export function createProjectListJsonLd(items: Project[]) {
 
 export function createProjectJsonLd(project: Project) {
   const projectUrl = `${siteConfig.url}/projects/${project.slug}`;
-  const image = project.thumbnail ? `${siteConfig.url}${project.thumbnail}` : `${siteConfig.url}/opengraph-image`;
+  const imageUrl = project.thumbnail ? `${siteConfig.url}${project.thumbnail}` : undefined;
+  const imageId = `${projectUrl}#primary-image`;
+  const breadcrumbId = `${projectUrl}#breadcrumb`;
+  const programmingLanguages = project.technologies.filter((technology) =>
+    ["JavaScript", "TypeScript", "Java", "Python", "PHP", "SQL"].includes(technology)
+  );
 
   return {
     "@context": "https://schema.org",
@@ -47,10 +52,13 @@ export function createProjectJsonLd(project: Project) {
         inLanguage: "en",
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         author: { "@id": `${siteConfig.url}/#person` },
-        mainEntity: { "@id": `${projectUrl}#project` }
+        mainEntity: { "@id": `${projectUrl}#project` },
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: imageUrl ? { "@id": imageId } : undefined
       },
       {
         "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
           { "@type": "ListItem", position: 2, name: "Projects", item: `${siteConfig.url}/#projects` },
@@ -63,17 +71,33 @@ export function createProjectJsonLd(project: Project) {
         name: project.title,
         url: projectUrl,
         description: project.description,
-        image,
+        image: imageUrl ? { "@id": imageId } : undefined,
         dateCreated: project.year,
         author: { "@id": `${siteConfig.url}/#person` },
         creator: { "@id": `${siteConfig.url}/#person` },
         codeRepository: project.githubUrl,
-        programmingLanguage: project.technologies,
-        keywords: project.technologies.join(", "),
-        mainEntityOfPage: projectUrl,
+        programmingLanguage: programmingLanguages.length
+          ? programmingLanguages
+          : undefined,
+        keywords: project.technologies,
+        mainEntityOfPage: { "@id": `${projectUrl}#page` },
         isBasedOn: project.githubUrl,
         sameAs: project.liveUrl || undefined
-      }
+      },
+      ...(imageUrl
+        ? [{
+            "@type": "ImageObject",
+            "@id": imageId,
+            url: imageUrl,
+            contentUrl: imageUrl,
+            name: `${project.title} project preview`,
+            description: project.shortDescription,
+            caption: `${project.title}, a project by Joydip Ghosh`,
+            creator: { "@id": `${siteConfig.url}/#person` },
+            about: { "@id": `${projectUrl}#project` },
+            isPartOf: { "@id": `${projectUrl}#page` }
+          }]
+        : [])
     ]
   };
 }

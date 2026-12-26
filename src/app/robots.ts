@@ -9,10 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         /*
          * /api/ holds the assistant and GitHub-stars endpoints — no indexable
-         * content, and crawling them just burns budget. /resume/pdf is the
-         * streamed PDF; the /resume page is the indexable version of it.
+         * content, and crawling them just burns budget. The streamed resume
+         * PDF stays crawlable so its X-Robots-Tag can keep it out of the index
+         * while the HTML /resume page remains the canonical search result.
          */
-        disallow: ["/api/", "/resume/pdf"]
+        disallow: ["/api/"]
       },
       {
         /*

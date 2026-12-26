@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     url: "/",
-    siteName: siteConfig.name,
+    siteName: siteConfig.author,
     type: "website",
     locale: siteConfig.locale,
     images: [
@@ -162,11 +162,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
-        {/* Open Graph profile fields give social crawlers the same stable
-            identity signals as the Person schema. */}
-        <meta property="profile:first_name" content="Joydip" />
-        <meta property="profile:last_name" content="Ghosh" />
-        <meta property="profile:username" content="joydipghosh" />
         <GoogleTagManager />
       </head>
       <body className={bricolage.variable}>

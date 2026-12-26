@@ -8,6 +8,7 @@ import AuroraBackground from "@/components/animations/AuroraBackground";
 import ScrollProgressBar from "@/components/animations/ScrollProgressBar";
 import Footer from "@/components/layout/Footer";
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import { createProjectJsonLd, serializeJsonLd } from "@/lib/structuredData";
 
 interface ProjectPageProps {
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       title: `${title} | Joydip Ghosh`,
       description,
       url: `/projects/${project.slug}`,
-      siteName: "Joydip Ghosh Portfolio",
+      siteName: siteConfig.author,
       locale: "en_IN",
       type: "article",
       images: [{ url: image, alt: `${project.title} project by Joydip Ghosh` }]
@@ -65,10 +66,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
    * equity flowing between them. Same-category projects come first, then
    * whatever else is needed to fill three slots.
    */
-  const relatedProjects = [
+  const nextProject = projects[(projects.indexOf(project) + 1) % projects.length];
+  const relatedProjects = Array.from(new Set([
+    nextProject,
     ...projects.filter((item) => item.slug !== project.slug && item.category === project.category),
     ...projects.filter((item) => item.slug !== project.slug && item.category !== project.category)
-  ].slice(0, 3);
+  ])).slice(0, 3);
   const implementationSummary = project.solution || project.problem;
   const projectFeatures = project.features.length
     ? project.features

@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/resume/Joydip-Ghosh-Resume.pdf",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }]
+      },
+      {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }]
       },
