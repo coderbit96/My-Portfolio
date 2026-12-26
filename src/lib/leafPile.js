@@ -86,13 +86,13 @@ export function mountLeafPile(host,opts){
   cvs.style.cssText='position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:5;display:block';
   host.appendChild(cvs);
   const ctx=cvs.getContext('2d');
-  if(!ctx){cvs.remove();return {destroy(){}};}
+  if(!ctx){cvs.remove();return {setActive(){},destroy(){}};}
 
   let W=0,H=0,u=1,dpr=1,P=128,sprites=[],leaves=[],raf=0,last=0,awake=0;
   const trail=[], ptr={x:0,y:0,vx:0,vy:0,t:0,on:false};
 
   function buildSprites(){
-    dpr=Math.min(window.devicePixelRatio||1,2);P=Math.round(88*dpr);
+    dpr=Math.min(window.devicePixelRatio||1,1.5);P=Math.round(88*dpr);
     /* sprites[set][palette][kind][variant] */
     sprites=[0,1].map(set=>PALETTE.map((p,pi)=>[0,1].map(k=>[0,1].map(v=>makeSprite(p[set],k,P,pi*7+k*3+v+set*11)))));
   }
@@ -193,7 +193,13 @@ export function mountLeafPile(host,opts){
     update(dt,now/1000);draw(now);
     raf=(!reduce||awake||trail.length||Math.hypot(ptr.vx,ptr.vy)>30)?window.requestAnimationFrame(frame):0;
   }
-  const wake=()=>{if(!raf){last=window.performance.now();raf=window.requestAnimationFrame(frame);}};
+  let active=false;
+  const wake=()=>{if(active&&!reduce&&!raf){last=window.performance.now();raf=window.requestAnimationFrame(frame);}};
+  const setActive=value=>{
+    active=value;
+    if(active){wake();return;}
+    window.cancelAnimationFrame(raf);raf=0;ptr.on=false;ptr.vx=ptr.vy=0;trail.length=0;
+  };
 
   /* ---------- input scoped to the decorative bottom strip ---------- */
   function onMove(e){
@@ -211,14 +217,13 @@ export function mountLeafPile(host,opts){
   const onLeave=()=>{ptr.on=false;};
 
   buildSprites();build();
-  let rt;const ro=new window.ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{build();},120);});
+  let rt;const ro=new window.ResizeObserver(()=>{clearTimeout(rt);if(host.clientWidth!==W||host.clientHeight!==H)rt=setTimeout(build,120);});
   ro.observe(host);
   if(!reduce){
-    wake();
     host.addEventListener('pointermove',onMove,{passive:true});
     document.addEventListener('mouseleave',onLeave);window.addEventListener('blur',onLeave);
   }
-  return{destroy(){
+  return{setActive,destroy(){
     window.cancelAnimationFrame(raf);clearTimeout(rt);ro.disconnect();
     host.removeEventListener('pointermove',onMove);document.removeEventListener('mouseleave',onLeave);
     window.removeEventListener('blur',onLeave);cvs.remove();

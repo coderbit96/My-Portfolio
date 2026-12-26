@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import useReducedMotion from "@/hooks/useReducedMotion";
 import { mountWordSphere } from "@/lib/wordSphere";
+import { useTheme } from "@/providers/ThemeProvider";
 import "./ContactWordSphere.css";
 
 export default function ContactWordSphere() {
@@ -10,9 +11,10 @@ export default function ContactWordSphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sphereRef = useRef<ReturnType<typeof mountWordSphere> | null>(null);
   const reducedMotion = useReducedMotion();
+  const { theme } = useTheme();
 
   useEffect(() => {
-    if (!stageRef.current || !canvasRef.current) return;
+    if (!theme || !stageRef.current || !canvasRef.current) return;
     const sphere = mountWordSphere(stageRef.current, canvasRef.current);
     sphereRef.current = sphere;
     sphere.setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -20,7 +22,7 @@ export default function ContactWordSphere() {
       sphere.destroy();
       sphereRef.current = null;
     };
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     sphereRef.current?.setPaused(reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches);

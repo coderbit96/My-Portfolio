@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeProvider } from "./ThemeProvider";
 import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import ServiceWorkerRegistration from "@/components/pwa/ServiceWorkerRegistration";
@@ -14,9 +15,11 @@ type AppProvidersProps = {
 export default function AppProviders({ children }: AppProvidersProps) {
   return (
     <MotionConfig reducedMotion="user">
+      <ThemeProvider>
       <ServiceWorkerRegistration />
       <CleanAnchorProvider />
       <SmoothScrollProvider><MotionProvider>{children}</MotionProvider></SmoothScrollProvider>
+    </ThemeProvider>
     </MotionConfig>
   );
 }

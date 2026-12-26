@@ -1,3 +1,4 @@
+import { ThemeToggleButton } from "@/providers/ThemeProvider";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,10 +101,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <span aria-current="page">{project.title}</span>
           </nav>
 
+          <div className="flex items-center justify-between gap-3">
           <Link href="/#projects" className="case-study-back-link">
             <FaArrowLeft aria-hidden="true" />
             Back to Projects
           </Link>
+            <ThemeToggleButton />
+          </div>
 
           <header className="project-detail-page__header">
             <div>

@@ -11,32 +11,42 @@ export default function OutroLeafPile() {
     const host = hostRef.current;
     const outro = host?.closest(".ty-root");
     if (!host || !outro) return;
-    let disposed = false;
+    const spacer = outro.previousElementSibling;
+    if (!spacer) return;
+    let near = false;
+    let visible = false;
     let generation = 0;
-    let active = false;
-    let pile: { destroy: () => void } | undefined;
-    const sync = () => {
-      const nextActive = outro.getAttribute("data-state") === "full" && !document.hidden;
-      if (nextActive === active) return;
-      active = nextActive;
+    let pile: ReturnType<typeof import("@/lib/leafPile").mountLeafPile> | undefined;
+
+    const sync = () => pile?.setActive(visible && !document.hidden);
+    const prepare = new IntersectionObserver(([entry]) => {
+      if (near === entry.isIntersecting) return;
+      near = entry.isIntersecting;
       const current = ++generation;
-      pile?.destroy();
-      pile = undefined;
-      if (!active) return;
+      if (!near) {
+        pile?.destroy();
+        pile = undefined;
+        return;
+      }
       void import("@/lib/leafPile").then(({ mountLeafPile }) => {
-        if (disposed || current !== generation) return;
+        if (current !== generation || !near) return;
         pile = mountLeafPile(host, { layers: 6 });
+        sync();
       }).catch(() => {
-        // The closing message remains usable if canvas is unavailable.
+        // Canvas is decorative.
       });
-    };
-    const observer = new MutationObserver(sync);
-    observer.observe(outro, { attributes: true, attributeFilter: ["data-state"] });
+    }, { rootMargin: "600px 0px" });
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRect.height > 0;
+      sync();
+    }, { threshold: [0, 0.01] });
+    prepare.observe(spacer);
+    visibility.observe(host);
     document.addEventListener("visibilitychange", sync);
-    sync();
     return () => {
-      disposed = true;
-      observer.disconnect();
+      ++generation;
+      prepare.disconnect();
+      visibility.disconnect();
       document.removeEventListener("visibilitychange", sync);
       pile?.destroy();
     };

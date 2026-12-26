@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/providers/ThemeProvider";
 import useReducedMotion from "@/hooks/useReducedMotion";
 
 /**
@@ -31,6 +32,7 @@ const FLOCK = {
 } as const;
 const BIRD_SIZES = [0.55, 0.8, 1, 1.25, 1.55] as const;
 export default function HeroBirdsBackground() {
+  const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -73,7 +75,7 @@ export default function HeroBirdsBackground() {
   }, []);
 
   useEffect(() => {
-    if (shouldReduceMotion || !portalReady) return undefined;
+    if (!theme || shouldReduceMotion || !portalReady) return undefined;
 
     const container = containerRef.current;
     if (!container) return undefined;
@@ -106,8 +108,8 @@ export default function HeroBirdsBackground() {
         gyroControls: false,
         backgroundColor: 0xfaf7ff,
         backgroundAlpha: 0,
-        color1: 0x6d28d9,
-        color2: 0xb91c3b,
+        color1: theme === "dark" ? 0xa78bfa : 0x6d28d9,
+        color2: theme === "dark" ? 0xfb7185 : 0xb91c3b,
         colorMode: "lerp",
         quantity: flock.quantity,
         birdSize: flock.birdSize,
@@ -172,7 +174,7 @@ export default function HeroBirdsBackground() {
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, [isTouch, portalReady, shouldReduceMotion]);
+  }, [isTouch, portalReady, shouldReduceMotion, theme]);
 
   if (shouldReduceMotion) return null;
 

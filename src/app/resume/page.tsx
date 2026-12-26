@@ -1,3 +1,4 @@
+import { ThemeToggleButton } from "@/providers/ThemeProvider";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowLeft, FaDownload, FaExternalLinkAlt } from "react-icons/fa";
@@ -83,10 +84,13 @@ export default function ResumePage() {
       <ScrollProgressBar />
       <main className="resume-page relative z-10">
         <section className="section-shell">
+          <div className="flex items-center justify-between gap-3">
           <Link href="/#about" className="case-study-back-link">
             <FaArrowLeft aria-hidden="true" />
             Back to portfolio
           </Link>
+            <ThemeToggleButton />
+          </div>
 
           <div className="resume-page__header">
             <div>
