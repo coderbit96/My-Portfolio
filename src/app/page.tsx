@@ -31,6 +31,13 @@ export const metadata: Metadata = {
         height: 630,
         type: "image/png",
         alt: "Joydip Ghosh, AI Full Stack Developer in Kolkata, India"
+      },
+      {
+        url: "/images/joydip-ghosh-profile.jpeg",
+        width: 900,
+        height: 1600,
+        type: "image/jpeg",
+        alt: "Joydip Ghosh, AI Full Stack Developer in Kolkata, India"
       }
     ]
   },
@@ -38,7 +45,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Joydip Ghosh | AI Full Stack Developer in Kolkata, India",
     description: "Portfolio of Joydip Ghosh, an AI Full Stack Developer in Kolkata, India, building AI web applications with React and Next.js.",
-    images: ["/opengraph-image"]
+    images: [
+      "/opengraph-image",
+      "/images/joydip-ghosh-profile.jpeg"
+    ]
   }
 };
 
